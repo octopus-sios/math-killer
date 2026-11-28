@@ -682,6 +682,24 @@
         "StanleyJackNearPieri.threeRookIdentity",
         "StanleyJackNearPieri.micklerWindowIdentity"
       ]
+    },
+    {
+      "slug": "schrijver-eulerian-orientation-degree-bound",
+      "title": "Schrijver’s 1983 Eulerian orientation bound is sharp through degree six",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Alexander Schrijver; Srinjoy Srimani, Jacques Verstraëte, Jason Yang",
+        "paper": "Bounds on the number of Eulerian orientations (Combinatorica 3 (1983), 375–380); Counting Eulerian Orientations in Regular Graphs (arXiv:2611.29726v1)",
+        "arxiv_id": "2611.29726v1",
+        "url": "https://ir.cwi.nl/pub/10053/10053D.pdf",
+        "target": "Schrijver, Eq. (22); Srimani–Verstraëte–Yang, Conjecture B and the degree-six question in §7"
+      },
+      "summary": "A simple graph with even degrees at most six has at most 2^(n₂/3) 24^(n₄/5) 2640^(n₆/7) Eulerian orientations, where nⱼ counts the vertices of degree j. Equality holds exactly for disjoint unions of K₁, K₃, K₅ and K₇. A four-phase balance identity and vertex deletion reduce the bound, for graphs of every order, to 6,154 exact local inequalities. The verifier checks all of them, the strict inequalities that force the equality cases, and a mutation that reverses one inequality.",
+      "proof_file": "results/schrijver-eulerian-orientation-degree-bound/PROOF.md",
+      "source_file": "results/schrijver-eulerian-orientation-degree-bound/SOURCE.tex",
+      "verify_script": "results/schrijver-eulerian-orientation-degree-bound/verify.py"
     }
   ]
 }
