@@ -1,5 +1,7 @@
 import Conjectures.Schrijver.Local
 
+set_option maxRecDepth 16384
+
 namespace SchrijverEulerianOrientations
 
 set_option maxHeartbeats 0 in

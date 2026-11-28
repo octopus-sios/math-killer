@@ -13,6 +13,8 @@ are therefore integers. A local comparison uses four rational shares of one unit
 Taking powers back verifies each share; the search for them is not trusted.
 -/
 
+set_option maxRecDepth 16384
+
 namespace SchrijverEulerianOrientations
 
 open scoped BigOperators
@@ -134,9 +136,20 @@ theorem P_nonneg (k : ℕ) (v : Weight) : 0 ≤ P k v :=
 theorem P_pow (k : ℕ) (v : Weight) : P k v ^ 420 = (K k v : ℝ) :=
   Real.rpow_inv_natCast_pow (Nat.cast_nonneg _) (by decide : (420 : ℕ) ≠ 0)
 
--- This scale is a common multiple of all rational denominators in the equality
--- cases and leaves slack in every strictly subunit sum. Its adequacy is checked.
-def scale : ℕ := 39279240
+-- Try short grids first. Each comparison supplies its own denominator; no
+-- division or rounding is trusted by the comparison that certifies a row.
+def grid (i : Fin 8) : ℕ :=
+  match i.val with
+  | 0 => 1
+  | 1 => 12
+  | 2 => 60
+  | 3 => 420
+  | 4 => 13
+  | 5 => 109
+  | 6 => 165
+  | _ => 2520
+
+theorem grid_pos : ∀ i, 0 < grid i := by decide +kernel
 
 private def bisect (n d : ℕ) : ℕ → ℕ → ℕ → ℕ
   | 0, _, hi => hi
@@ -146,46 +159,55 @@ private def bisect (n d : ℕ) : ℕ → ℕ → ℕ → ℕ
     if n ≤ mid^420 * d then bisect n d fuel lo mid
     else bisect n d fuel (mid+1) hi
 
-def share (a : ℕ) (u : Weight) (b : ℕ) (v : Weight) (x : Color) : ℕ :=
+def share (scale a : ℕ) (u : Weight) (b : ℕ) (v : Weight) (x : Color) : ℕ :=
   let n := (scale*u.get x)^420 * K (b-1) (pin v x)^a
   let d := K a u * K b v^a
-  bisect n d 26 0 scale
+  if n = 0 then 0 else bisect n d 12 0 scale
 
 /-- Validity is checked independently of how the candidate share was obtained. -/
-abbrev Row (a : ℕ) (u : Weight) (b : ℕ) (v : Weight) : Prop :=
-  (∑ x : Color, share a u b v x) ≤ scale ∧
+abbrev RowOn (scale a : ℕ) (u : Weight) (b : ℕ) (v : Weight) : Prop :=
+  (∑ x : Color, share scale a u b v x) ≤ scale ∧
   ∀ x : Color, (scale*u.get x)^420 * K (b-1) (pin v x)^a ≤
-    share a u b v x ^ 420 * (K a u * K b v^a)
+    share scale a u b v x ^ 420 * (K a u * K b v^a)
+
+abbrev Row (a : ℕ) (u : Weight) (b : ℕ) (v : Weight) : Prop :=
+  ∃ i : Fin 8, RowOn (grid i) a u b v
 
 private theorem P_pow_pow (k a : ℕ) (v : Weight) :
     (P k v^a)^420 = (K k v : ℝ)^a := by
   rw [← pow_mul, Nat.mul_comm, pow_mul, P_pow]
 
-theorem local_of_row {a b : ℕ} {u v : Weight} (hr : Row a u b v) :
+theorem local_of_grid {scale a b : ℕ} {u v : Weight} (hscale : 0 < scale)
+    (hr : RowOn scale a u b v) :
     (∑ x : Color, (u.get x : ℝ) * P (b-1) (pin v x)^a) ≤ P a u * P b v^a := by
   have hx (x : Color) :
       ((scale : ℝ) * (u.get x : ℝ)) * P (b-1) (pin v x)^a ≤
-      (share a u b v x : ℝ) * (P a u * P b v^a) := by
+      (share scale a u b v x : ℝ) * (P a u * P b v^a) := by
     apply (pow_le_pow_iff_left₀
       (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
         (pow_nonneg (P_nonneg _ _) _))
       (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (P_nonneg _ _) (pow_nonneg (P_nonneg _ _) _)))
       (by decide : (420 : ℕ) ≠ 0)).mp
-    rw [mul_pow, P_pow_pow, mul_pow (share a u b v x : ℝ), mul_pow (P a u), P_pow, P_pow_pow]
+    rw [mul_pow, P_pow_pow, mul_pow (share scale a u b v x : ℝ), mul_pow (P a u), P_pow, P_pow_pow]
     exact_mod_cast hr.2 x
-  have hs : (∑ x : Color, (share a u b v x : ℝ)) ≤ (scale : ℝ) := by
+  have hs : (∑ x : Color, (share scale a u b v x : ℝ)) ≤ (scale : ℝ) := by
     exact_mod_cast hr.1
   have h := calc
     (scale : ℝ) * (∑ x : Color, (u.get x : ℝ) * P (b-1) (pin v x)^a) =
         ∑ x : Color, ((scale : ℝ) * (u.get x : ℝ)) * P (b-1) (pin v x)^a := by
           rw [Finset.mul_sum]; simp only [mul_assoc]
-    _ ≤ ∑ x : Color, (share a u b v x : ℝ) * (P a u * P b v^a) :=
+    _ ≤ ∑ x : Color, (share scale a u b v x : ℝ) * (P a u * P b v^a) :=
       Finset.sum_le_sum fun x _ => hx x
     _ ≤ (scale : ℝ) * (P a u * P b v^a) := by
       rw [← Finset.sum_mul]
       exact mul_le_mul_of_nonneg_right hs (mul_nonneg (P_nonneg _ _) (pow_nonneg (P_nonneg _ _) _))
-  exact le_of_mul_le_mul_left h (by norm_num [scale] : (0 : ℝ) < scale)
+  exact le_of_mul_le_mul_left h (by exact_mod_cast hscale : (0 : ℝ) < scale)
 
+
+theorem local_of_row {a b : ℕ} {u v : Weight} (hr : Row a u b v) :
+    (∑ x : Color, (u.get x : ℝ) * P (b-1) (pin v x)^a) ≤ P a u * P b v^a := by
+  obtain ⟨i,hi⟩ := hr
+  exact local_of_grid (grid_pos i) hi
 
 theorem zero_list_sum {v : Weight} (hv : v ∈ family 0) :
     (∑ x : Color, (v.get x : ℝ)) = P 0 v := by
