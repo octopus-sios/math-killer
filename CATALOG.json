@@ -518,7 +518,7 @@
       "slug": "barranca-induced-subgraph-spectral-determination",
       "title": "Barranca's Conjecture 2.1.2: the only graphs recognizable by spectrum as induced subgraphs are K1, 2K1, K2, K3 and P3",
       "verdict": "proved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-11-28",
       "source": {
         "authors": "Emily Barranca",
@@ -526,10 +526,15 @@
         "url": "https://doi.org/10.23860/diss-1678",
         "target": "Conjecture 2.1.2 (p. 26): K1, 2K1, K2, K3 and P3 are the only graphs recognizable by spectrum (Definition 2.1.1)"
       },
-      "summary": "Proves Barranca's conjecture in full: among nonempty finite simple graphs, exactly K1, 2K1, K2, K3 and P3 have the property that adjacency-cospectral hosts always agree on containing them as induced subgraphs. An integral spectral trade (every integral-spectrum graph plus cliques/stars/isolates is cospectral with a union of cliques and stars), applied to the F_2^n Cayley hull of any pattern, excludes every connected pattern other than cliques and stars; explicit cospectral pairs exclude K_m (m >= 4) and K_{1,m} (m >= 3); an induced-embedding cancellation lemma reduces disconnected patterns to ten explicit seed pairs on at most 8 vertices, checked by exact integer characteristic polynomials and induced-injection search in verify.py (with mutation controls); and the five positive cases follow from trace counts and positive semidefiniteness of A + I on unions of cliques.",
+      "summary": "Proves Barranca's conjecture in full: among nonempty finite simple graphs, exactly K1, 2K1, K2, K3 and P3 have the property that adjacency-cospectral hosts always agree on containing them as induced subgraphs. An integral spectral trade (every integral-spectrum graph plus cliques/stars/isolates is cospectral with a union of cliques and stars), applied to the F_2^n Cayley hull of any pattern, excludes every connected pattern other than cliques and stars; explicit cospectral pairs exclude K_m (m >= 4) and K_{1,m} (m >= 3); an induced-embedding cancellation lemma reduces disconnected patterns to ten explicit seed pairs on at most 8 vertices, checked by exact integer characteristic polynomials and induced-injection search in verify.py (with mutation controls); and the five positive cases follow from trace counts and positive semidefiniteness of A + I on unions of cliques. Formalized end-to-end in Lean 4 as Barranca.recognizable_iff (both directions, arbitrary finite hosts with equal integer adjacency characteristic polynomials, induced embeddings), with rs_iff_listed covering the null pattern; the ten seed certificates are kernel-checked in Lean, and verify.py remains an independent exact check with mutation controls.",
       "proof_file": "results/barranca-induced-subgraph-spectral-determination/PROOF.md",
       "source_file": "results/barranca-induced-subgraph-spectral-determination/SOURCE.tex",
-      "verify_script": "results/barranca-induced-subgraph-spectral-determination/verify.py"
+      "verify_script": "results/barranca-induced-subgraph-spectral-determination/verify.py",
+      "lean_file": "lean/Conjectures/BarrancaInducedSubgraphSpectral.lean",
+      "lean_theorem": "Barranca.recognizable_iff",
+      "lean_supporting_theorems": [
+        "Barranca.rs_iff_listed"
+      ]
     },
     {
       "slug": "guralnick-tongviet-tracey-baer-suzuki",
@@ -653,6 +658,66 @@
       "proof_file": "results/solus-circulant-symmetric-polytope-unimodality/PROOF.md",
       "source_file": "results/solus-circulant-symmetric-polytope-unimodality/SOURCE.tex",
       "verify_script": "results/solus-circulant-symmetric-polytope-unimodality/verify.py"
+    },
+    {
+      "slug": "stanley-jack-lr-positivity",
+      "title": "Stanley's 1989 Jack Littlewood–Richardson positivity conjecture (Conjecture 8.3) for near-Pieri hooks with LR multiplicity at most 3, and Mickler's three-box window rule (Conjecture 3.3)",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Richard P. Stanley (1989); Ryan Mickler",
+        "paper": "Some combinatorial properties of Jack symmetric functions (Adv. Math. 77 (1989), 76-115), Conjecture 8.3; Mickler, The Stanley conjecture revisited (arXiv:2401.01582v3), Conjecture 3.3",
+        "arxiv_id": "2401.01582v3",
+        "url": "https://doi.org/10.1016/0001-8708(89)90015-7",
+        "target": "Stanley Conjecture 8.3 (near-Pieri case); Mickler Conjecture 3.3"
+      },
+      "summary": "Proves that g^lambda_{mu nu}(alpha) = <J_mu J_nu, J_lambda> (Stanley's alpha-scalar product, J normalized by [m_{1^n}] J = n!) lies in Z_{>=0}[alpha] whenever nu = (2,1^{m-2}) or (m-1,1), m >= 2, and the Schur LR multiplicity is at most 3, with no bound on |mu|, |lambda| or m; in particular Stanley's positivity holds without restriction for products by J_21, J_31 and J_211. Two vertical Pieri steps reduce g to positive hook products times a universal kernel K_t in indeterminate column heights and gaps; K_1..K_4 are expanded exactly (0, 59, 4,006 and 524,730 monomials, all with positive coefficients), and Jack duality handles the near-row case. Also proves Mickler's Conjecture 3.3: the 26-term three-box window rule holds as an identity of rational functions for all four spacing parameters and has weight zero. verify.py replays the kernels and cellwise Pieri checks with a corrupted-kernel control; Lean 4 proves only the supporting ring identities. General Stanley positivity, the strong single-diagram form, and Mickler's seven-parameter extension remain open.",
+      "proof_file": "results/stanley-jack-lr-positivity/PROOF.md",
+      "source_file": "results/stanley-jack-lr-positivity/SOURCE.tex",
+      "verify_script": "results/stanley-jack-lr-positivity/verify.py",
+      "lean_partial_file": "lean/Conjectures/StanleyJackNearPieri.lean",
+      "lean_partial_theorems": [
+        "StanleyJackNearPieri.twoColumnIdentity",
+        "StanleyJackNearPieri.threeRookIdentity",
+        "StanleyJackNearPieri.micklerWindowIdentity"
+      ]
+    },
+    {
+      "slug": "schrijver-eulerian-orientation-degree-bound",
+      "title": "Schrijver’s 1983 Eulerian orientation bound is sharp through degree six",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Alexander Schrijver; Srinjoy Srimani, Jacques Verstraëte, Jason Yang",
+        "paper": "Bounds on the number of Eulerian orientations (Combinatorica 3 (1983), 375–380); Counting Eulerian Orientations in Regular Graphs (arXiv:2611.29726v1)",
+        "arxiv_id": "2611.29726v1",
+        "url": "https://ir.cwi.nl/pub/10053/10053D.pdf",
+        "target": "Schrijver, Eq. (22); Srimani–Verstraëte–Yang, Conjecture B and the degree-six question in §7"
+      },
+      "summary": "A simple graph with even degrees at most six has at most 2^(n₂/3) 24^(n₄/5) 2640^(n₆/7) Eulerian orientations, where nⱼ counts the vertices of degree j. Equality holds exactly for disjoint unions of K₁, K₃, K₅ and K₇. A four-phase balance identity and vertex deletion reduce the bound, for graphs of every order, to 6,154 exact local inequalities. The verifier checks all of them, the strict inequalities that force the equality cases, and a mutation that reverses one inequality.",
+      "proof_file": "results/schrijver-eulerian-orientation-degree-bound/PROOF.md",
+      "source_file": "results/schrijver-eulerian-orientation-degree-bound/SOURCE.tex",
+      "verify_script": "results/schrijver-eulerian-orientation-degree-bound/verify.py"
+    },
+    {
+      "slug": "schroeder-robinson-pi-centralizer-character",
+      "title": "Schroeder’s prime-set character conjecture: the missing rows of finite simple groups",
+      "verdict": "partially_proved",
+      "status": "⬜",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Christopher A. Schroeder",
+        "paper": "Refining invariants of finite groups with class functions",
+        "arxiv_id": "2609.26464v1",
+        "url": "https://arxiv.org/abs/2609.26464v1",
+        "target": "Conjecture 3.5: the centralizer function supported on π-elements is a character"
+      },
+      "summary": "For every irreducible character of a nonabelian finite simple group whose full row sum vanishes, the sum over classes of π-elements is nonnegative for every prime set π. The missing rows are Weil characters of PSUₙ(q) with n odd and gcd(n,q+1)=1. Schroeder proved nonnegativity for n=3; this proof covers all odd n≥5 and determines exactly when the local sum vanishes: every prime factor of q^d+1 lies in π for every positive odd d≤n. The proof also treats all rows of SL₂(q) and PSL₂(q), alternating groups when 2∈π, and closure under prime cyclic wreath products. The separate sporadic and library sweeps require GAP/CTblLib. The conjecture for arbitrary finite groups and prime sets remains open.",
+      "proof_file": "results/schroeder-robinson-pi-centralizer-character/PROOF.md",
+      "source_file": "results/schroeder-robinson-pi-centralizer-character/SOURCE.tex",
+      "verify_script": "results/schroeder-robinson-pi-centralizer-character/verify.py"
     }
   ]
 }
