@@ -127,16 +127,21 @@ This polynomial has degree $m$ with leading coefficient 1 (also immediate from (
 
 ## Lean verification scope
 
-The formalization on this review branch targets the **window-subset
-counts**, not the construction of the Ehrhart numerator. The two statements
-are `SolusStableHypersimplex.windowCount_logConcave` (consecutive triples)
-and `SolusStableHypersimplex.windowCount_pos_of_le` (positive support is
-downward closed). The objects counted are subsets of the labelled cycle,
-including the tests on windows that cross the cut at zero. The proof uses a
-finite-box midpoint inequality for natural-valued functions. For support,
-scaling a prefix vector from endpoint $2k$ to $2j$ and rounding down
-preserves the window bounds and the zero-or-one steps.
+For every window width satisfying $r+1\le n$, the Lean statements concern
+`windowCount n r k`: the number of subsets of $2k$ sites on the **labelled**
+$n$-cycle with at most $k$ selected sites in each cyclic window of width
+$r+1$. Windows crossing the cut at zero are included.
 
-Step (A), the identity of these counts with the coefficients of the actual
-polytope's Ehrhart numerator, remains a written proof. Neither that identity
-nor the optional real-root and binomial formulas are formalized here.
+* `SolusStableHypersimplex.windowCount_logConcave` gives the log-concavity
+  inequality for every triple of consecutive layers.
+* `SolusStableHypersimplex.windowCount_pos_of_le` gives downward-closed
+  positive support: a positive count at $k$ implies a positive count at
+  every $j\le k$.
+
+The formal argument bijects the subsets with prefix paths and proves the
+natural-weight rounded-midpoint inequality on finite boxes. For the support
+statement it rescales a path to the smaller endpoint and rounds down.
+The identification of these counts with the coefficients of the Ehrhart
+numerator is the written argument in steps 1–4 above, **not a Lean
+theorem**. The appendix's binomial and real-root statements are also
+outside the formalization.

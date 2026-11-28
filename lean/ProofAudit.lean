@@ -10,7 +10,10 @@ and any custom axiom transitively across `Warmup`, `Conjectures`, and all
 `Conjectures.*` modules. -/
 open Lean Elab Command in
 run_cmd do
-  let required : Array Name := #[`math_killer_warmup]
+  let required : Array Name := #[
+    `math_killer_warmup,
+    `SolusStableHypersimplex.windowCount_logConcave,
+    `SolusStableHypersimplex.windowCount_pos_of_le]
   for name in required do
     let _ ← getConstInfo name
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
@@ -43,3 +46,6 @@ run_cmd do
               throwError "Unapproved axiom {axiomName} in definition {name}"
       | _ => pure ()
   logInfo m!"PASS: {thmCount} project theorem(s) and {defCount} definition(s) use only propext, Classical.choice, Quot.sound"
+
+#print axioms SolusStableHypersimplex.windowCount_logConcave
+#print axioms SolusStableHypersimplex.windowCount_pos_of_le
