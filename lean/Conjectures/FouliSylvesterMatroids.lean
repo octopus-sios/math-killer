@@ -1,148 +1,124 @@
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-
-/-!
-# A degree-four Koszul class for the 15-point Sylvester matroid
-
-We certify the linear-algebra obstruction, not the identification of the polynomial
-presentation with the graded Möbius algebra. Points 0,...,7 are affine; 7+h is
-the direction h. The zero product of equal points is not a line. A 2-chain
-is recorded by its evaluations on alternating 2-cochains. The first map is
-tested against arbitrary rational functionals on the degree-four 1-chains.
--/
+import Conjectures.FouliSylvesterMatroids.GMA
+import Conjectures.FouliSylvesterMatroids.Syzygy
+import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
 namespace FouliSylvesterMatroids
+noncomputable section
 
-abbrev Point := Fin 15
+/-- The point presentation of §2.4: quotient by all polynomial relations
+of the graded flat basis over the rationals. -/
+def mobiusIdeal (N : Matroid Point) : Ideal S :=
+  Ideal.span (LinearMap.ker (flatEvaluation N) : Set S)
 
-/-- The third constructor stores two affine endpoints in increasing order.
-Only actual pair-lines are produced by the differential. -/
-inductive Row where
-  | zeroProduct
-  | infinity
-  | secant (x y : Nat)
-deriving DecidableEq
+abbrev GradedMobiusAlgebra (N : Matroid Point) := S ⧸ mobiusIdeal N
 
-private def sec (x y : Nat) := Row.secant (min x y) (max x y)
+theorem mobiusIdeal_eq : mobiusIdeal M = quadrics := by
+  unfold mobiusIdeal
+  rw [← presentation_exact]
+  exact Submodule.span_eq _
 
-/-- Flat multiplication of two degree-one generators. -/
-def through (t a : Point) : Row :=
-  if t = a then .zeroProduct
-  else if t.val < 8 then
-    if a.val < 8 then sec t.val a.val
-    else sec t.val (Nat.xor t.val (a.val - 7))
-  else if a.val < 8 then sec a.val (Nat.xor a.val (t.val - 7))
-  else .infinity
+theorem range_differential : LinearMap.range differential = mobiusIdeal M := by
+  rw [mobiusIdeal_eq]
+  exact Finsupp.range_linearCombination S
 
-/-- Coefficient of the top flat after multiplication by a point. -/
-def outside : Row → Point → ℤ
-  | .zeroProduct, _ => 0
-  | .infinity, i => if i.val < 8 then 1 else 0
-  | .secant x y, i =>
-    if i.val = x ∨ i.val = y ∨ i.val = 7 + Nat.xor x y then 0 else 1
+/-- Read the coefficient of the nonstandard monomial that labels a generator. -/
+private def columnDual (g : Generator) : S →ₗ[ℚ] ℚ := by
+  classical
+  exact onMon (onPair (fun a b => if relation a b = g.val then 1 else 0))
 
-private def inT (i : Point) : Prop := i.val < 4 ∨ (8 ≤ i.val ∧ i.val ≤ 10)
-private instance (i : Point) : Decidable (inT i) := by unfold inT; infer_instance
+private theorem relation_symm (a b : Point) : relation a b = relation b a := by
+  unfold relation
+  rw [through_comm a b, mul_comm (var a) (var b)]
 
-private def u (i : Point) : ℤ := if i.val < 4 then 1 else 0
+private theorem columnDual_pair (g : Generator) (a b : Point) :
+    columnDual g (var a * var b) = if relation a b = g.val then 1 else 0 := by
+  classical
+  have e : var a * var b = mon ({a} + {b}) := by simp only [mon_add, mon_point, var]
+  rw [e,columnDual,onMon_mon,onPair_two]
+  intro i j
+  rw [relation_symm i j]
 
-/-- Indicator of T minus L for the six unaltered lines, zero otherwise. -/
-private def r : Row → Point → ℤ
-  | .secant x y, i =>
-    if x < 4 ∧ y < 4 ∧ inT i then outside (.secant x y) i else 0
-  | _, _ => 0
+private theorem columnDual_rep (g : Generator) (a b : Point) :
+    columnDual g (pairRep (through a b)) = 0 := by
+  classical
+  by_cases hab : a = b
+  · subst b; simp [through,pairRep]
+  obtain ⟨hn,_,he⟩ := ends_spec a b hab
+  have hz : relation (ends (through a b)).1 (ends (through a b)).2 = 0 := by
+    simp [relation,he,pairRep,hn]
+  rw [pairRep, if_neg hn,columnDual_pair,hz,if_neg (Ne.symm g.property.1)]
 
-private def det2 (L : Row) (a b : Point) : ℤ := r L a * u b - r L b * u a
-
-/-- The restriction has one additional line: the three internal directions. -/
-private def exceptional (t a : Point) : ℤ :=
-  if t ≠ a ∧ 8 ≤ t.val ∧ t.val ≤ 10 ∧ 8 ≤ a.val ∧ a.val ≤ 10 then 1 else 0
-
-private def tr (t a b : Point) : ℤ :=
-  r (through t a) b + exceptional t a * u b
-
--- Only this three-point incidence check is enumerated. Cancellation on
--- four points and separation from every rational combination are symbolic.
-set_option maxRecDepth 12000 in
-set_option maxHeartbeats 4000000 in
-private theorem tr_symm : ∀ (t a b : Point), tr t a b = tr t b a := by decide +kernel
-
-private theorem det_through (t a b c : Point) :
-    det2 (through t a) b c = tr t a b * u c - tr t a c * u b := by
-  unfold det2 tr
-  ring
-
-private theorem cancellation (t a b c : Point) :
-    det2 (through t a) b c - det2 (through t b) a c + det2 (through t c) a b = 0 := by
-  rw [det_through, det_through, det_through, tr_symm t b a, tr_symm t c a,
-    tr_symm t c b]
-  ring
-
-/-- An alternating functional on line ⊗ wedge-pair symbols; the zero
-product must contribute nothing. Superfluous secant labels are never used. -/
-structure Test where
-  coeff : Row → Point → Point → ℚ
-  swap : ∀ L a b, coeff L a b = -coeff L b a
-  zeroRow : ∀ a b, coeff .zeroProduct a b = 0
-
-private def alt (s : Row → Point → ℚ) (h : Point → ℚ)
-    (hs : ∀ a, s .zeroProduct a = 0) : Test where
-  coeff L a b := s L a * h b - s L b * h a
-  swap := by intros; ring
-  zeroRow := by intro a b; simp [hs]
-
-/-- Pull back an arbitrary functional on the 1-chain (top flat, point)
-along the Koszul differential d₂. -/
-def d2Pull (g : Point → ℚ) : Test :=
-  alt (fun L a => (outside L a : ℚ)) g (by intro a; rfl)
-
-def separator : Test :=
-  alt (fun L a => (r L a : ℚ)) (fun b => (u b : ℚ)) (by intro a; rfl)
-
-private theorem separator_coeff (L : Row) (a b : Point) :
-    separator.coeff L a b = (det2 L a b : ℚ) := by
-  simp [separator, alt, det2]
-
-/-- Evaluation of a column of d₃ against an arbitrary 2-cochain. -/
-def face (t a b c : Point) (f : Test) : ℚ :=
-  f.coeff (through t a) b c - f.coeff (through t b) a c + f.coeff (through t c) a b
-
-theorem separator_kills_column (t a b c : Point) : face t a b c separator = 0 := by
+private theorem columnDual_gen (g k : Generator) :
+    columnDual g k.val = if k = g then 1 else 0 := by
+  classical
+  obtain ⟨a,b,hk⟩ := k.property.2
   calc
-    _ = ((det2 (through t a) b c - det2 (through t b) a c +
-          det2 (through t c) a b : ℤ) : ℚ) := by simp [face, separator_coeff]
-    _ = 0 := by simp [cancellation]
+    columnDual g k.val = columnDual g (var a * var b - pairRep (through a b)) :=
+      congrArg (columnDual g) hk
+    _ = _ := by
+      rw [map_sub,columnDual_pair,columnDual_rep,sub_zero,← hk]
+      by_cases h : k = g
+      · subst k; simp
+      · rw [if_neg h,if_neg (fun hv => h (Subtype.ext hv))]
 
-def cycle (f : Test) : ℚ :=
-  f.coeff (through 0 1) 9 2 - f.coeff (through 4 5) 9 2
+/-- No degree-zero relation: the distinct quadratic generators are independent in degree two. -/
+theorem generators_independent : LinearIndependent ℚ (fun g : Generator => g.val) := by
+  classical
+  apply linearIndependent_iff'.mpr
+  intro t q he g hg
+  have h := congrArg (columnDual g) he
+  simpa [map_sum,map_smul,columnDual_gen,smul_ite,hg] using h
 
-theorem cycle_closed (g : Point → ℚ) : cycle (d2Pull g) = 0 := by
-  change ((1 : ℚ) * g 2 - 1 * g 9) - (1 * g 2 - 1 * g 9) = 0
-  exact sub_self _
+/-- Linear-coefficient vectors are exactly those whose every coordinate is homogeneous of degree one. -/
+theorem mem_linearTerms_iff (s : F) :
+    s ∈ linearTerms ↔ ∀ g : Generator, (s g).IsHomogeneous 1 := by
+  classical
+  let H := MvPolynomial.homogeneousSubmodule Point ℚ 1
+  constructor
+  · intro h
+    apply Submodule.span_induction (p := fun s _ => ∀ g : Generator, s g ∈ H) _ _ _ _ h
+    · rintro _ ⟨i,j,rfl⟩ g
+      by_cases he : j = g
+      · subst g; rw [Finsupp.single_eq_same]; exact MvPolynomial.isHomogeneous_X ℚ i
+      · rw [Finsupp.single_eq_of_ne (Ne.symm he)]; exact H.zero_mem
+    · intro g; exact H.zero_mem
+    · intro x y _ _ hx hy g; exact H.add_mem (hx g) (hy g)
+    · intro q x _ hx g; exact H.smul_mem q (hx g)
+  · intro hs
+    have hs' (g : Generator) : s g ∈ MvPolynomial.homogeneousSubmodule Point ℚ 1 := hs g
+    have each (g : Generator) : Finsupp.single g (s g) ∈ linearTerms := by
+      have h := hs' g
+      rw [MvPolynomial.homogeneousSubmodule_one_eq_span_X] at h
+      apply Submodule.span_induction (p := fun v _ => Finsupp.single g v ∈ linearTerms) _ _ _ _ h
+      · rintro _ ⟨i,rfl⟩; exact Submodule.subset_span ⟨i,g,rfl⟩
+      · simp
+      · intro x y _ _ hx hy; rw [Finsupp.single_add]; exact linearTerms.add_mem hx hy
+      · intro q x _ hx; rw [← Finsupp.smul_single]; exact linearTerms.smul_mem q hx
+    rw [← Finsupp.sum_single s]
+    exact linearTerms.sum_mem (fun g _ => each g)
 
-theorem unit_pairing : cycle separator = 1 := by
-  have first : det2 (through 0 1) 9 2 = 1 := by decide +kernel
-  have second : det2 (through 4 5) 9 2 = 0 := by decide +kernel
-  simp [cycle, separator_coeff, first, second]
-
-/-- A finite rational linear combination of the actual signed d₃ columns;
-allowing all wedge orders does not restrict the span. -/
-def boundary : List (ℚ × Point × Point × Point × Point) → Test → ℚ
-  | [], _ => 0
-  | (q, t, a, b, c) :: rest, f => q * face t a b c f + boundary rest f
-
-private theorem boundary_zero (s) : boundary s separator = 0 := by
-  induction s with
-  | nil => rfl
-  | cons v rest ih =>
-    rcases v with ⟨q, t, a, b, c⟩
-    simp [boundary, separator_kills_column, ih]
-
-theorem cycle_not_boundary (s) : boundary s ≠ cycle := by
+/-- Even taking *all* homogeneous degree-one coefficient syzygies in the minimal
+quadratic presentation does not generate the kernel over the polynomial ring. -/
+theorem not_linearly_presented :
+    ¬ LinearMap.ker differential ≤ Submodule.span S
+      {s : F | (∀ g : Generator, (s g).IsHomogeneous 1) ∧ differential s = 0} := by
   intro h
-  have e := congrFun h separator
-  rw [boundary_zero, unit_pairing] at e
-  norm_num at e
+  obtain ⟨z,_,hz,hn⟩ := nonlinear_syzygy
+  apply hn
+  have hz' := h (LinearMap.mem_ker.mpr hz)
+  simpa only [linearSyzygies,mem_linearTerms_iff] using hz'
 
+/-- Counterexample to Conjecture 4.1, in its first-syzygy formulation:
+a simple Sylvester matroid, its quadratic flat-algebra ideal, and a
+degree-four relation outside the submodule of linear first syzygies. -/
+theorem conjecture_4_1_false :
+    M.E = Set.univ ∧ Fintype.card Point = 15 ∧ M.eRank = 3 ∧
+    (∀ a b : Point, M.Indep {a,b}) ∧
+    (∀ a b : Point, a ≠ b → ∃ c : Point, c ≠ a ∧ c ≠ b ∧ M.IsCircuit {c,a,b}) ∧
+    mobiusIdeal M = quadrics ∧
+    (∀ g : Generator, g.val.IsHomogeneous 2) ∧
+    ∃ z ∈ quadraticTerms, differential z = 0 ∧ z ∉ linearSyzygies :=
+  ⟨ground,by decide,rank_three,simple,sylvester,mobiusIdeal_eq,quadratic_generators,nonlinear_syzygy⟩
+
+end
 end FouliSylvesterMatroids
