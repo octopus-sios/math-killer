@@ -700,6 +700,24 @@
       "proof_file": "results/schrijver-eulerian-orientation-degree-bound/PROOF.md",
       "source_file": "results/schrijver-eulerian-orientation-degree-bound/SOURCE.tex",
       "verify_script": "results/schrijver-eulerian-orientation-degree-bound/verify.py"
+    },
+    {
+      "slug": "schroeder-robinson-pi-centralizer-character",
+      "title": "Schroeder’s prime-set character conjecture: the missing rows of finite simple groups",
+      "verdict": "partially_proved",
+      "status": "⬜",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Christopher A. Schroeder",
+        "paper": "Refining invariants of finite groups with class functions",
+        "arxiv_id": "2609.26464v1",
+        "url": "https://arxiv.org/abs/2609.26464v1",
+        "target": "Conjecture 3.5: the centralizer function supported on π-elements is a character"
+      },
+      "summary": "For every irreducible character of a nonabelian finite simple group whose full row sum vanishes, the sum over classes of π-elements is nonnegative for every prime set π. The missing rows are Weil characters of PSUₙ(q) with n odd and gcd(n,q+1)=1. Schroeder proved nonnegativity for n=3; this proof covers all odd n≥5 and determines exactly when the local sum vanishes: every prime factor of q^d+1 lies in π for every positive odd d≤n. The proof also treats all rows of SL₂(q) and PSL₂(q), alternating groups when 2∈π, and closure under prime cyclic wreath products. The separate sporadic and library sweeps require GAP/CTblLib. The conjecture for arbitrary finite groups and prime sets remains open.",
+      "proof_file": "results/schroeder-robinson-pi-centralizer-character/PROOF.md",
+      "source_file": "results/schroeder-robinson-pi-centralizer-character/SOURCE.tex",
+      "verify_script": "results/schroeder-robinson-pi-centralizer-character/verify.py"
     }
   ]
 }
