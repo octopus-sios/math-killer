@@ -685,7 +685,7 @@
     },
     {
       "slug": "schrijver-eulerian-orientation-degree-bound",
-      "title": "Schrijver’s 1983 Eulerian orientation bound is sharp through degree six",
+      "title": "Schrijver’s sharp Eulerian-orientation bound for mixed even degrees through eight and for 10-regular simple graphs",
       "verdict": "partially_proved",
       "status": "🟢",
       "date": "2026-11-28",
@@ -696,9 +696,9 @@
         "url": "https://ir.cwi.nl/pub/10053/10053D.pdf",
         "target": "Schrijver, Eq. (22); Srimani–Verstraëte–Yang, Conjecture B and the degree-six question in §7"
       },
-      "summary": "A simple graph with even degrees at most six has at most 2^(n₂/3) 24^(n₄/5) 2640^(n₆/7) Eulerian orientations, where nⱼ counts the vertices of degree j. Equality holds exactly for disjoint unions of K₁, K₃, K₅ and K₇. A four-phase balance identity and vertex deletion reduce the bound, for graphs of every order, to 6,154 exact local inequalities. The verifier checks all of them, the strict inequalities that force the equality cases, and a mutation that reverses one inequality.",
-      "proof_file": "results/schrijver-eulerian-orientation-degree-bound/PROOF.md",
-      "source_file": "results/schrijver-eulerian-orientation-degree-bound/SOURCE.tex",
+      "summary": "Schrijver’s product bound holds for simple graphs of mixed even degrees at most eight, with equality precisely for disjoint unions of K₁, K₃, K₅, K₇ and K₉. Among 10-regular simple graphs the maximizers are exactly the disjoint unions of K₁₁. For even degrees at most ten the bound is strict in triangle-free graphs with any edges; it also holds when the cut between degree-ten vertices and the others is a matching, with equality only for unions of odd cliques. The unrestricted mixed degree-ten case remains open.",
+      "proof_file": "results/schrijver-eulerian-orientation-degree-bound/degree-eight/PROOF.md",
+      "source_file": "results/schrijver-eulerian-orientation-degree-bound/degree-eight/SOURCE.tex",
       "verify_script": "results/schrijver-eulerian-orientation-degree-bound/verify.py"
     },
     {
@@ -718,6 +718,58 @@
       "proof_file": "results/schroeder-robinson-pi-centralizer-character/PROOF.md",
       "source_file": "results/schroeder-robinson-pi-centralizer-character/SOURCE.tex",
       "verify_script": "results/schroeder-robinson-pi-centralizer-character/verify.py"
+    },
+    {
+      "slug": "balanced-arrays-uniform-matroid-real-rooted",
+      "title": "Strict consecutive interlacing for four-column balanced arrays",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Per Alexandersson",
+        "paper": "Open problems on real-rootedness (SymCat)",
+        "url": "https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays",
+        "target": "Balanced arrays of uniform matroids; stronger consecutive-row question in RealRooted issue 2005"
+      },
+      "summary": "Consecutive balanced-array polynomials strictly interlace at every height for every cap in two, three and four columns. The newly settled case is interlacing for U_{2,4}, whose single-row real-rootedness was known. At every width d >= 2, the first two available roots strictly alternate; two explicit parameter sectors give full interlacing.",
+      "proof_file": "results/balanced-arrays-uniform-matroid-real-rooted/PROOF.md",
+      "source_file": "results/balanced-arrays-uniform-matroid-real-rooted/SOURCE.tex",
+      "verify_script": "results/balanced-arrays-uniform-matroid-real-rooted/verify.py"
+    },
+    {
+      "slug": "chatterjee-zhang-ramsey-chains",
+      "title": "Full Ramsey chains through order ten, in almost all colourings, and with prescribed linear-forest links",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Gary Chartrand and Ping Zhang; R. Chatterjee and Ping Zhang",
+        "paper": "The Ascending Ramsey Index of a Graph (2023); On Ramsey indexes of graphs (2026)",
+        "doi": "10.61091/jcmcc129-01",
+        "url": "https://doi.org/10.61091/jcmcc129-01",
+        "target": "Chartrand–Zhang §4; Chatterjee–Zhang Conjecture 2.6"
+      },
+      "summary": "Every red/blue colouring of K_n has a full Ramsey chain for 3 <= n <= 10, by exhaustive exact verification. Independently audited written proofs give full chains in almost all fixed-p independent colourings and in bounded-degree colour-class regimes. At every order n >= 3, the nonempty prescribed links possible in a Hamilton-path-ending decomposition are exactly the linear forests.",
+      "proof_file": "results/chatterjee-zhang-ramsey-chains/PROOF.md",
+      "source_file": "results/chatterjee-zhang-ramsey-chains/SOURCE.tex",
+      "verify_script": "results/chatterjee-zhang-ramsey-chains/verify.py"
+    },
+    {
+      "slug": "alexandersson-nested-matroid-z-polynomial",
+      "title": "A common Legendre interlacer for wide Schubert matroids",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Per Alexandersson",
+        "paper": "Open problems on real-rootedness (SymCat)",
+        "url": "https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjNestedMatroidZ",
+        "target": "Real-rootedness of the Z-polynomials of nested matroids"
+      },
+      "summary": "For rank r >= 2 and m = r-1, a single degree-m polynomial strictly interlaces the Z-polynomials of straight shapes with bottom row of length at least 2m+1. The proof gives terminal-row exceptions and skew-shape extensions. Separate exact certificates establish real-rootedness for thin shapes in bounded rank. The unrestricted nested-matroid conjecture remains open.",
+      "proof_file": "results/alexandersson-nested-matroid-z-polynomial/PROOF.md",
+      "source_file": "results/alexandersson-nested-matroid-z-polynomial/SOURCE.tex",
+      "verify_script": "results/alexandersson-nested-matroid-z-polynomial/verify.py"
     }
   ]
 }
