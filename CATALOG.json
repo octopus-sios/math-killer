@@ -658,6 +658,30 @@
       "proof_file": "results/solus-circulant-symmetric-polytope-unimodality/PROOF.md",
       "source_file": "results/solus-circulant-symmetric-polytope-unimodality/SOURCE.tex",
       "verify_script": "results/solus-circulant-symmetric-polytope-unimodality/verify.py"
+    },
+    {
+      "slug": "stanley-jack-lr-positivity",
+      "title": "Stanley's 1989 Jack Littlewood–Richardson positivity conjecture (Conjecture 8.3) for near-Pieri hooks with LR multiplicity at most 3, and Mickler's three-box window rule (Conjecture 3.3)",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Richard P. Stanley (1989); Ryan Mickler",
+        "paper": "Some combinatorial properties of Jack symmetric functions (Adv. Math. 77 (1989), 76-115), Conjecture 8.3; Mickler, The Stanley conjecture revisited (arXiv:2401.01582v3), Conjecture 3.3",
+        "arxiv_id": "2401.01582v3",
+        "url": "https://doi.org/10.1016/0001-8708(89)90015-7",
+        "target": "Stanley Conjecture 8.3 (near-Pieri case); Mickler Conjecture 3.3"
+      },
+      "summary": "Proves that g^lambda_{mu nu}(alpha) = <J_mu J_nu, J_lambda> (Stanley's alpha-scalar product, J normalized by [m_{1^n}] J = n!) lies in Z_{>=0}[alpha] whenever nu = (2,1^{m-2}) or (m-1,1), m >= 2, and the Schur LR multiplicity is at most 3, with no bound on |mu|, |lambda| or m; in particular Stanley's positivity holds without restriction for products by J_21, J_31 and J_211. Two vertical Pieri steps reduce g to positive hook products times a universal kernel K_t in indeterminate column heights and gaps; K_1..K_4 are expanded exactly (0, 59, 4,006 and 524,730 monomials, all with positive coefficients), and Jack duality handles the near-row case. Also proves Mickler's Conjecture 3.3: the 26-term three-box window rule holds as an identity of rational functions for all four spacing parameters and has weight zero. verify.py replays the kernels and cellwise Pieri checks with a corrupted-kernel control; Lean 4 proves only the supporting ring identities. General Stanley positivity, the strong single-diagram form, and Mickler's seven-parameter extension remain open.",
+      "proof_file": "results/stanley-jack-lr-positivity/PROOF.md",
+      "source_file": "results/stanley-jack-lr-positivity/SOURCE.tex",
+      "verify_script": "results/stanley-jack-lr-positivity/verify.py",
+      "lean_partial_file": "lean/Conjectures/StanleyJackNearPieri.lean",
+      "lean_partial_theorems": [
+        "StanleyJackNearPieri.twoColumnIdentity",
+        "StanleyJackNearPieri.threeRookIdentity",
+        "StanleyJackNearPieri.micklerWindowIdentity"
+      ]
     }
   ]
 }
