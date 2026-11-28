@@ -1,8 +1,8 @@
 # Jack positivity for near-Pieri hooks and Mickler's three-box window rule
 
-Write $g^\lambda_{\mu\nu}=\langle J_\mu J_\nu,J_\lambda\rangle_a$ for the **integral-form scalar product**, and $c^\lambda_{\mu\nu}$ for the ordinary Schur Littlewood–Richardson multiplicity.
+Write $g^\lambda_{\mu\nu}=\langle J_\mu J_\nu,J_\lambda\rangle_a$, where $\langle\cdot,\cdot\rangle_a$ is Stanley's $a$-scalar product $\langle p_\rho,p_\sigma\rangle_a=\delta_{\rho\sigma}z_\rho a^{\ell(\rho)}$ and $J_\lambda$ is the integral form normalized by $[m_{1^n}]J_\lambda=n!$ (see `SOURCE.tex`). Equivalently $g^\lambda_{\mu\nu}=j_\lambda\,[J_\lambda](J_\mu J_\nu)$ with $j_\lambda=\langle J_\lambda,J_\lambda\rangle_a$. Write $c^\lambda_{\mu\nu}$ for the ordinary Schur Littlewood–Richardson multiplicity.
 
-**Theorem.** If $\nu=(2,1^{m-2})$ or $\nu=(m-1,1)$, $m\ge2$, and $c^\lambda_{\mu\nu}\le3$, then $g^\lambda_{\mu\nu}\in\mathbb Z_{\ge0}[a]$. There is no bound on the sizes of $\mu,\lambda$ or on $m$. In particular the coefficientwise positivity conjecture holds without any restriction on the output for multiplication by $J_{21},J_{31}$ or $J_{211}$.
+**Theorem.** If $\nu=(2,1^{m-2})$ or $\nu=(m-1,1)$, $m\ge2$, and $c^\lambda_{\mu\nu}\le3$, then $g^\lambda_{\mu\nu}\in\mathbb Z_{\ge0}[a]$. There is no bound on the sizes of $\mu,\lambda$ or on $m$. In particular the coefficientwise positivity conjecture holds without any restriction on the output for multiplication by $J_{21},J_{31}$ or $J_{211}$. Indeed, for $\nu=(2,1^{m-2})$ the multiplicity is $c^\lambda_{\mu\nu}=t-1\le m-1$ when $\lambda/\mu$ is a vertical strip with $t\le m$ column groups (§2), and $c^\lambda_{\mu\nu}\le1$ otherwise (§1); so $c\le3$ holds automatically when $m\le4$, covering $J_{21}$ and $J_{211}$, and $J_{31}$ follows by duality. For $J_{2111}$ and larger near-Pieri shapes the result covers only outputs with $c\le3$. This is a statement about the polynomials $g^\lambda_{\mu\nu}$, not the strong single-diagram form of the conjecture.
 
 **Window rule.** [Mickler, Conjecture 3.3](https://arxiv.org/html/2401.01582v3#S3.Thmtheorem3) holds: his specified 26-term sum evaluates to the windowed coefficient for **all** four nonnegative spacing parameters and has weight zero. We prove equality of rational functions, not just agreement of residues at a list of poles. We do not assert the later seven-parameter extension.
 
@@ -34,7 +34,7 @@ $$
 g^{\lambda'}_{\mu'\nu'}(a)=a^{2|\lambda|}g^\lambda_{\mu\nu}(1/a)
 $$
 
-([Bravi–Gandini, Proposition 24](https://arxiv.org/abs/2107.00453)). Thus it suffices to handle vertical strips. The same duality and invariance of Schur multiplicities give the near-row theorem at the end: reversing coefficients preserves nonnegativity (polynomiality follows from the [Knop–Sahi integrality theorem](https://arxiv.org/abs/q-alg/9610016)).
+([Bravi–Gandini, Proposition 24](https://arxiv.org/abs/2107.00453)). Thus it suffices to handle vertical strips. The same duality and invariance of Schur multiplicities give the near-row theorem at the end: reversing coefficients preserves nonnegativity (polynomiality of the reversed coefficient is elementary here, since the degree of $g^\lambda_{\mu\nu}$ is at most $2|\lambda|$; it also follows from the [Knop–Sahi integrality theorem](https://arxiv.org/abs/q-alg/9610016)).
 
 ## 2. Strip coordinates and the bulk hooks
 
