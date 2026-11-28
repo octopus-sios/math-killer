@@ -770,6 +770,26 @@
       "proof_file": "results/alexandersson-nested-matroid-z-polynomial/PROOF.md",
       "source_file": "results/alexandersson-nested-matroid-z-polynomial/SOURCE.tex",
       "verify_script": "results/alexandersson-nested-matroid-z-polynomial/verify.py"
+    },
+    {
+      "slug": "unique-maximum-colouring-open-neighbourhood-planar",
+      "title": "Five colours do not suffice for unique maxima on open neighbourhoods of planar graphs",
+      "verdict": "disproved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Igor Fabrici, Borut Lužar, Simona Rindošová, and Roman Soták",
+        "paper": "Proper conflict-free and unique-maximum colorings of planar graphs with respect to neighborhoods",
+        "journal": "Discrete Applied Mathematics 324 (2023), 80–92",
+        "doi": "10.1016/j.dam.2022.09.011",
+        "arxiv_id": "2202.02570v2",
+        "url": "https://arxiv.org/abs/2202.02570v2",
+        "target": "Conjecture 9.1(c); restated by Sedlar–Škrekovski as Conjecture 1(ii), arXiv:2611.23478"
+      },
+      "summary": "A connected simple planar graph on 394 vertices requires exactly six colours for a unique maximum on every open neighbourhood, even when adjacent vertices may share a colour. A separate proof gives seven colours for every isolate-free planar graph, leaving the class maximum at six or seven.",
+      "proof_file": "results/unique-maximum-colouring-open-neighbourhood-planar/PROOF.md",
+      "source_file": "results/unique-maximum-colouring-open-neighbourhood-planar/SOURCE.tex",
+      "verify_script": "results/unique-maximum-colouring-open-neighbourhood-planar/verify.py"
     }
   ]
 }

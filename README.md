@@ -10,9 +10,9 @@ Every entry below links directly to its verbatim primary source (`SOURCE.tex`), 
 
 | Metric | Count |
 |---|---:|
-| **Total Published Results** | **34** |
+| **Total Published Results** | **35** |
 | `✅` Lean 4 Verified (zero `sorry`, kernel-replayed) | 9 |
-| `🟢` Exact Computational Proof + Independent Audit | 18 |
+| `🟢` Exact Computational Proof + Independent Audit | 19 |
 | `🟡` Lean 4 Formalization In Progress | 0 |
 | `⬜` Written Proof Independently Audited (queued for Lean) | 7 |
 
@@ -54,6 +54,7 @@ Every entry below links directly to its verbatim primary source (`SOURCE.tex`), 
 | 32 | **Strict consecutive interlacing for four-column balanced arrays.** All heights and caps, including $U_{2,4}$; first-two-root interlacing at every width $d \ge 2$. | `🟢` Exact certificates + audited proof | [Proof](results/balanced-arrays-uniform-matroid-real-rooted/PROOF.md) · [Source](results/balanced-arrays-uniform-matroid-real-rooted/SOURCE.tex) · [Verify](results/balanced-arrays-uniform-matroid-real-rooted/verify.py) · [Consecutive-row question](https://github.com/PerAlexandersson/RealRooted/issues/2005) |
 | 33 | **Full Ramsey chains through $K_{10}$, in almost all colourings, and with prescribed linear-forest links.** The finite census checked 6,002,584 representatives at order ten. | `🟢` Exact census through $K_{10}$; infinite families by audited written proof | [Proof](results/chatterjee-zhang-ramsey-chains/PROOF.md) · [Source](results/chatterjee-zhang-ramsey-chains/SOURCE.tex) · [Verify](results/chatterjee-zhang-ramsey-chains/verify.py) · [Chatterjee–Zhang, Conj. 2.6](https://doi.org/10.61091/jcmcc129-01) · [Chartrand–Zhang, §4](https://doi.org/10.3390/sym15020523) |
 | 34 | **A common Legendre interlacer for wide Schubert matroids**, with terminal-row, skew and bounded-thin extensions. The unrestricted nested-matroid conjecture remains open. | `🟢` Exact Compute + Audited | [Proof](results/alexandersson-nested-matroid-z-polynomial/PROOF.md) · [Source](results/alexandersson-nested-matroid-z-polynomial/SOURCE.tex) · [Verify](results/alexandersson-nested-matroid-z-polynomial/verify.py) · [Alexandersson’s conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjNestedMatroidZ) |
+| 35 | **[A 394-vertex planar graph disproves the five-colour unique-maximum conjecture.](results/unique-maximum-colouring-open-neighbourhood-planar/PROOF.md)** Making the highest colour in each open neighbourhood appear exactly once requires six colours on this graph, even when adjacent vertices may share a colour. Seven suffice for every isolate-free planar graph. | `🟢` Exact certificate + audited proof | [Proof](results/unique-maximum-colouring-open-neighbourhood-planar/PROOF.md) · [Source](results/unique-maximum-colouring-open-neighbourhood-planar/SOURCE.tex) · [Verify](results/unique-maximum-colouring-open-neighbourhood-planar/verify.py) · [Fabrici et al., Conj. 9.1(c)](https://arxiv.org/abs/2202.02570v2) · [Sedlar–Škrekovski, Conj. 1(ii)](https://arxiv.org/abs/2611.23478) |
 
 ## Verification Standard
 

@@ -1,0 +1,71 @@
+% Verbatim excerpts from numcol.tex, arXiv:2202.02570v2 (11 July 2022).
+% Fabrici, Lužar, Rindošová, Soták. Discrete Applied Mathematics 324 (2023), 80–92.
+% Source: https://arxiv.org/src/2202.02570v2
+
+\newcommand{\set}[1]{\ensuremath{\left\{#1 \right\}}}
+\newcommand{\cf}{\ensuremath{\chi_{\mathrm{iCFo}}}}
+\newcommand{\cfc}{\ensuremath{\chi_{\mathrm{iCFc}}}}
+\newcommand{\um}{\ensuremath{\chi_{\mathrm{iUMo}}}}
+\newcommand{\pum}{\ensuremath{\chi_{\mathrm{pUMo}}}}
+\newcommand{\umc}{\ensuremath{\chi_{\mathrm{iUMc}}}}
+\newcommand{\pumc}{\ensuremath{\chi_{\mathrm{pUMc}}}}
+
+	A {\em conflict-free coloring} of a graph $G$ {\em with respect to open} (resp., {\em closed}) {\em neighborhood}, 
+	or an {\em $\mathrm{iCFo}$-coloring} (resp., an {\em $\mathrm{iCFc}$-coloring}) for short,
+	is a coloring of the vertices such that in the open (resp., closed) neighborhood of every vertex
+	there is at least one color appearing exactly on one vertex.
+	The minimum number $k$ of colors such that $G$ admits an iCFo-coloring (resp., an iCFc-coloring) with $k$ colors is
+	denoted by $\cf(G)$ (resp., $\cfc(G)$).
+
+	A {\em unique-maximum coloring} of a graph $G$ {\em with respect to open} (resp., {\em closed}) {\em neighborhood}, 
+	or an {\em $\mathrm{iUMo}$-coloring} (resp., an {\em $\mathrm{iUMc}$-coloring}) for short,
+	is a coloring of the vertices such that in the open (resp., closed) neighborhood of every vertex
+	the maximum color appears exactly on one vertex.
+	The minimum number $k$ of colors such that $G$ admits an iUMo-coloring (resp., an iUMc-coloring) with $k$ colors is
+	denoted by $\um(G)$ (resp., $\umc(G)$).
+
+	This motivated us to consider conflict-free and unique-maximum colorings with respect to neighborhood in a proper setting.
+	We therefore define a {\em proper conflict-free coloring} of a graph $G$ {\em with respect to open} (resp., {\em closed}) {\em neighborhood}, 
+	or a {\em $\mathrm{pCFo}$-coloring} (resp., a {\em $\mathrm{pCFc}$-coloring}) for short,
+	as a proper coloring of the vertices such that in the open (resp., closed) neighborhood of every vertex
+	there is at least one color appearing exactly on one vertex.
+	The minimum number $k$ of colors such that $G$ admits a pCFo-coloring (resp., a pCFc-coloring) with $k$ colors is
+	denoted by $\pcf(G)$ (resp., $\pcfc(G)$).
+	Similarly, we define 
+	a {\em proper unique-maximum coloring} of a graph $G$ {\em with respect to open} (resp., {\em closed}) {\em neighborhood}, 
+	or a {\em $\mathrm{pUMo}$-coloring} (resp., a {\em $\mathrm{pUMc}$-coloring}) for short,
+	as a proper coloring of the vertices such that in the open (resp., closed) neighborhood of every vertex
+	the maximum color appears exactly on one vertex.
+	The minimum number $k$ of colors such that $G$ admits a pUMo-coloring (resp., a pUMc-coloring) with $k$ colors is
+	denoted by $\pum(G)$ (resp., $\pumc(G)$).
+
+	Note that for the open neighborhood variants of colorings presented in this paper, graphs with isolated vertices cannot be colored. 
+	Therefore in those cases we restrict to graphs without isolated vertices, but we do not explicitly state it.
+
+	Let $\mathcal{P}$ be the set of all planar graphs, 
+	and let $\mathcal{O}$ be the set of all outerplanar graphs.
+	Moreover, for an invariant $\chi_{.}$ and a graph class $\mathcal{C}$ define 
+	$$
+		\chi_{.}(\mathcal{C}) = \max \set{\chi_{.}(G) \ | \ G \in \mathcal{C}}\,.
+	$$
+
+\begin{conjecture}
+	\label{conj:im-pla}
+	For the classes of planar graphs $\mathcal{P}$ and outerplanar graphs $\mathcal{O}$, it holds
+	\begin{itemize}
+		\item[$(a)$] $\cf(\mathcal{P}) = 4$;
+		\item[$(b)$] $\cfc(\mathcal{P}) = 3$;
+		\item[$(c)$] $\um(\mathcal{P}) = 5$;
+		\item[$(d)$] $\umc(\mathcal{P}) = 4$;
+		\item[$(e)$] $\cf(\mathcal{O}) = 3$;
+		\item[$(f)$] $\um(\mathcal{O}) = 4$;
+		\item[$(g)$] $\umc(\mathcal{O}) = 3$;		
+	\end{itemize}
+\end{conjecture}
+
+\begin{conjecture}
+	For the class of planar graphs $\mathcal{P}$, it holds
+	$$
+		\pum(\mathcal{P}) \le 7\,.
+	$$
+\end{conjecture}
