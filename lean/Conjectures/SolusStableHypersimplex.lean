@@ -33,9 +33,13 @@ private def cum (s : Finset ℕ) (j : ℕ) := (s ∩ range j).card
 
 private theorem cum_step (s : Finset ℕ) (j : ℕ) :
     cum s (j+1) = cum s j + if j ∈ s then 1 else 0 := by
+  have hr : range (j+1) = insert j (range j) := by
+    ext t
+    simp only [mem_range, mem_insert]
+    omega
   by_cases hj : j∈s
   · have he : s ∩ range (j+1) = insert j (s ∩ range j) := by
-      ext t; rw [range_succ]; simp only [mem_inter, mem_insert]
+      ext t; rw [hr]; simp only [mem_inter, mem_insert]
       constructor
       · rintro ⟨h,h'|h'⟩
         · exact Or.inl h'
@@ -45,7 +49,7 @@ private theorem cum_step (s : Finset ℕ) (j : ℕ) :
         · exact ⟨h, Or.inr h'⟩
     simp [cum, he, hj]
   · have he : s ∩ range (j+1) = s ∩ range j := by
-      ext t; rw [range_succ]; simp only [mem_inter, mem_insert]
+      ext t; rw [hr]; simp only [mem_inter, mem_insert]
       grind
     simp [cum, he, hj]
 
