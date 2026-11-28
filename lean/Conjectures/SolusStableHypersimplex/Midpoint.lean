@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Tactic.Linarith
@@ -8,7 +9,7 @@ import Mathlib.Tactic.Zify
 /-!
 # Rounded midpoint inequality in finite integer boxes
 
-The integer-weighted, half-way case of the discrete four-functions inequality of
+The natural-weighted, half-way case of the discrete four-functions inequality of
 Halikias, Klartag and Slomka (arXiv:1911.04392). The one-dimensional proof
 compares sums on each antidiagonal. Inside an interval it either discards one
 endpoint or compares both endpoints at once, then recurses on the interior.
@@ -176,6 +177,7 @@ private theorem sum_mass {M : ℕ} (f g : Fin (M+1) → ℕ) :
   simp_rw [sum_filter]
   rw [sum_comm]
   simp [Fintype.sum_prod_type, sum_mul, mul_sum]
+  exact sum_comm
 
 /-- One-dimensional rounded-midpoint four-functions inequality. -/
 theorem line_four_functions {M : ℕ} (f g h k : Fin (M+1) → ℕ)
@@ -190,7 +192,8 @@ theorem line_four_functions {M : ℕ} (f g h k : Fin (M+1) → ℕ)
   let m := min z.val M - a + 1
   have b : a+m ≤ z.val+1 := by dsimp [m,a]; omega
   have e : (z.val-(m-1))/2 = a := by dsimp [m,a]; omega
-  exact e ▸ diagonal hyp z.val a m b
+  have d := diagonal hyp z.val a m b
+  rwa [e] at d
 
 private theorem split_sum {n M : ℕ} (f : (Fin (n+1) → Fin (M+1)) → ℕ) :
     (∑ p, f p) = ∑ i, ∑ q : Fin n → Fin (M+1), f (Fin.cons i q) := by
@@ -207,19 +210,30 @@ theorem box_four_functions {n M : ℕ} (f g h k : (Fin n → Fin (M+1)) → ℕ)
   classical
   induction n with
   | zero =>
-    simpa [Fintype.sum_unique] using hyp default default
+    let p : Fin 0 → Fin (M+1) := default
+    have sum0 (u : (Fin 0 → Fin (M+1)) → ℕ) (q : Fin 0 → Fin (M+1)) :
+        (∑ x, u x) = u q := by
+      rw [Fintype.sum_unique]
+      exact congrArg u (Subsingleton.elim _ _)
+    rw [sum0 f p, sum0 g p, sum0 h (fun i => lo (p i) (p i)),
+      sum0 k (fun i => hi (p i) (p i))]
+    exact hyp p p
   | succ n ih =>
     rw [split_sum f, split_sum g, split_sum h, split_sum k]
     apply line_four_functions
     intro i j
     apply ih
     intro a b
-    have hL : (fun t => lo ((Fin.cons i a) t) ((Fin.cons j b) t)) =
+    let x : Fin (n+1) → Fin (M+1) := Fin.cons i a
+    let y : Fin (n+1) → Fin (M+1) := Fin.cons j b
+    have hL : (fun t => lo (x t) (y t)) =
         Fin.cons (lo i j) (fun t => lo (a t) (b t)) := by
-      funext t; refine Fin.cases ?_ (fun s => ?_) t <;> simp
-    have hU : (fun t => hi ((Fin.cons i a) t) ((Fin.cons j b) t)) =
+      funext t
+      refine Fin.cases ?_ (fun s => ?_) t <;> simp [x, y]
+    have hU : (fun t => hi (x t) (y t)) =
         Fin.cons (hi i j) (fun t => hi (a t) (b t)) := by
-      funext t; refine Fin.cases ?_ (fun s => ?_) t <;> simp
-    simpa only [hL,hU] using hyp (Fin.cons i a) (Fin.cons j b)
+      funext t
+      refine Fin.cases ?_ (fun s => ?_) t <;> simp [x, y]
+    simpa only [hL, hU] using hyp x y
 
 end SolusStableHypersimplex.Midpoint
