@@ -10,9 +10,9 @@ Every entry below links directly to its verbatim primary source (`SOURCE.tex`), 
 
 | Metric | Count |
 |---|---:|
-| **Total Published Results** | **35** |
+| **Total Published Results** | **36** |
 | `✅` Lean 4 Verified (zero `sorry`, kernel-replayed) | 10 |
-| `🟢` Exact Computational Proof + Independent Audit | 18 |
+| `🟢` Exact Computational Proof + Independent Audit | 19 |
 | `🟡` Lean 4 Formalization In Progress | 0 |
 | `⬜` Written Proof Independently Audited (queued for Lean) | 7 |
 
@@ -55,6 +55,7 @@ Every entry below links directly to its verbatim primary source (`SOURCE.tex`), 
 | 33 | **Full Ramsey chains through $K_{10}$, in almost all colourings, and with prescribed linear-forest links.** The finite census checked 6,002,584 representatives at order ten. | `🟢` Exact census through $K_{10}$; infinite families by audited written proof | [Proof](results/chatterjee-zhang-ramsey-chains/PROOF.md) · [Source](results/chatterjee-zhang-ramsey-chains/SOURCE.tex) · [Verify](results/chatterjee-zhang-ramsey-chains/verify.py) · [Chatterjee–Zhang, Conj. 2.6](https://doi.org/10.61091/jcmcc129-01) · [Chartrand–Zhang, §4](https://doi.org/10.3390/sym15020523) |
 | 34 | **A common Legendre interlacer for wide Schubert matroids**, with terminal-row, skew and bounded-thin extensions. The unrestricted nested-matroid conjecture remains open. | `🟢` Exact Compute + Audited | [Proof](results/alexandersson-nested-matroid-z-polynomial/PROOF.md) · [Source](results/alexandersson-nested-matroid-z-polynomial/SOURCE.tex) · [Verify](results/alexandersson-nested-matroid-z-polynomial/verify.py) · [Alexandersson’s conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjNestedMatroidZ) |
 | 35 | **[A 394-vertex planar graph disproves the five-colour unique-maximum conjecture.](results/unique-maximum-colouring-open-neighbourhood-planar/PROOF.md)** Making the highest colour in each open neighbourhood appear exactly once requires six colours on this graph, even when adjacent vertices may share a colour. Seven suffice for every isolate-free planar graph. | `🟢` Exact certificate + audited proof | [Proof](results/unique-maximum-colouring-open-neighbourhood-planar/PROOF.md) · [Source](results/unique-maximum-colouring-open-neighbourhood-planar/SOURCE.tex) · [Verify](results/unique-maximum-colouring-open-neighbourhood-planar/verify.py) · [Fabrici et al., Conj. 9.1(c)](https://arxiv.org/abs/2202.02570v2) · [Sedlar–Škrekovski, Conj. 1(ii)](https://arxiv.org/abs/2611.23478) |
+| 36 | **[The binary q-analog of the Fano plane: a hyperplane section has at most 19 β-flats, down from Kurz's 22.](results/q-fano-packing/PROOF.md)** Equivalently $\lvert X_H\rvert \ge 44$ (Kurz: 41), with no spanning hypothesis. So if the design exists, it has at least 92 non-α-points and at most 35 α-points (Kurz: 85 and 42). Kurz exhibits a section with 15 β-flats, so the maximum now lies between 15 and 19. | `🟢` Exact Compute + Audited | [Proof](results/q-fano-packing/PROOF.md) · [Source](results/q-fano-packing/SOURCE.tex) · [Verify](results/q-fano-packing/verify.py) · [Kurz, Thm 6.10 & Problems 8.1–8.2](https://arxiv.org/abs/2611.30333v1) |
 
 ## Verification Standard
 

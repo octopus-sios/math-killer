@@ -793,6 +793,24 @@
       "proof_file": "results/unique-maximum-colouring-open-neighbourhood-planar/PROOF.md",
       "source_file": "results/unique-maximum-colouring-open-neighbourhood-planar/SOURCE.tex",
       "verify_script": "results/unique-maximum-colouring-open-neighbourhood-planar/verify.py"
+    },
+    {
+      "slug": "q-fano-packing",
+      "title": "At most 19 beta-flats in a hyperplane section of a putative binary q-Fano plane",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Sascha Kurz",
+        "paper": "Alpha-points of a putative binary q-analog of the Fano plane",
+        "arxiv_id": "2611.30333v1",
+        "url": "https://arxiv.org/abs/2611.30333v1",
+        "target": "Theorem 6.10 and Problems 8.1-8.2 (upper side)"
+      },
+      "summary": "Every hyperplane section of a putative binary q-analog of the Fano plane has at most 19 beta-flats, i.e. |X_H| >= 44, improving Kurz's bounds of 22 and 41 without his spanning hypothesis. Via Kurz's Griesmer lemma, such a design would have at least 92 non-alpha points, at most 35 alpha points, and at most 19 alpha points in any hyperplane. The proof is a hand case analysis with two finite lemmas over F_2^5 checked by exact enumeration. Kurz exhibits a section with 15 beta-flats, so the maximum lies between 15 and 19.",
+      "proof_file": "results/q-fano-packing/PROOF.md",
+      "source_file": "results/q-fano-packing/SOURCE.tex",
+      "verify_script": "results/q-fano-packing/verify.py"
     }
   ]
 }
