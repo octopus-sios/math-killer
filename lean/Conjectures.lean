@@ -14,6 +14,13 @@ import Conjectures.EggertNilpotentAlgebraKourovka1752
 import Conjectures.Erdos86FlagAlgebra
 import Conjectures.Erdos86Obstructions
 import Conjectures.FouliSylvesterMatroids
+import Conjectures.FouliSylvesterMatroids.Base
+import Conjectures.FouliSylvesterMatroids.GMA
+import Conjectures.FouliSylvesterMatroids.Geometry
+import Conjectures.FouliSylvesterMatroids.Key
+import Conjectures.FouliSylvesterMatroids.Poly
+import Conjectures.FouliSylvesterMatroids.Quadrics
+import Conjectures.FouliSylvesterMatroids.Syzygy
 import Conjectures.GuanTransversalAchievement
 import Conjectures.HerzogSchonheimNonSolvable
 import Conjectures.KashimaOzekiKtreeOddColoring

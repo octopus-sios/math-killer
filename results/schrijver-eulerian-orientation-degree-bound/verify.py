@@ -177,3 +177,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+    # Replay the extension as well: the catalog runner calls one script per result.
+    from pathlib import Path
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("degree-eight") / "verify.py")], check=True)

@@ -176,8 +176,8 @@
       "slug": "fouli-sylvester-matroids-linear-presentation",
       "title": "Counterexamples to the Sylvester characterization of linearly presented graded Möbius algebras (Fouli et al., Conjecture 4.1)",
       "verdict": "disproved",
-      "status": "🟢",
-      "date": "2026-11-27",
+      "status": "✅",
+      "date": "2026-11-28",
       "source": {
         "authors": "Louiza Fouli, Sean Grate, Selvi Kara, Adam LaClair, Jason McCullough, Vinh Nguyen, Aleksandra Sobieska, and Prajwal Udanshive",
         "paper": "Graded Betti numbers of graded Möbius algebras of uniform matroids",
@@ -185,12 +185,15 @@
         "url": "https://arxiv.org/abs/2609.03827v1",
         "target": "Conjecture 4.1 (conj:Sylv_iff_lin_pres)"
       },
-      "summary": "Disproves the Sylvester-to-linear-presentation direction of Conjecture 4.1 of Fouli et al. (arXiv:2609.03827v1) via an infinite rank-3 family of quadratic Sylvester matroids indexed by F_2^m (m >= 3, starting at 15 points with beta_{2,4} = 20 and lower bound beta_{2,4} >= 2^{m-2}(2^m-1)(2^m-2)/6) and a 15-point quadratic Steiner triple system with every pair in a unique 3-circuit (beta_{2,4} = 4), each certified over Q by an explicit Koszul 2-cycle and separating boundary-killing functional. Proposition 4.4 of the paper proves the forward direction.",
+      "summary": "Disproves the Sylvester-to-linear-presentation direction of Conjecture 4.1 of Fouli et al. (arXiv:2609.03827v1) via an infinite rank-3 family of quadratic Sylvester matroids indexed by F_2^m (m >= 3, starting at 15 points with beta_{2,4} = 20 and lower bound beta_{2,4} >= 2^{m-2}(2^m-1)(2^m-2)/6) and a 15-point quadratic Steiner triple system with every pair in a unique 3-circuit (beta_{2,4} = 4), each certified over Q by an explicit Koszul 2-cycle and separating boundary-killing functional. Proposition 4.4 of the paper proves the forward direction. The ✅ badge covers only the 15-point example with eight affine points and seven direction points: FouliSylvesterMatroids.conjecture_4_1_false (8 Lean 4 modules: FouliSylvesterMatroids and its Base, GMA, Geometry, Key, Poly, Quadrics, Syzygy submodules) proves that this rank-3 simple Sylvester matroid (28 secants plus a 7-point direction line, Sylvester in the Section 4 existence sense) has a quadratic graded Möbius ideal over Q, identified as the kernel of the flat-evaluation map, that is not linearly presented. The exact value beta_{2,4} = 20, the Steiner triple system example (beta_{2,4} = 4) and the infinite F_2^m family remain exact computation / written proof.",
       "proof_file": "results/fouli-sylvester-matroids-linear-presentation/PROOF.md",
       "source_file": "results/fouli-sylvester-matroids-linear-presentation/SOURCE.tex",
       "verify_script": "results/fouli-sylvester-matroids-linear-presentation/verify.py",
-      "lean_partial_file": "lean/Conjectures/FouliSylvesterMatroids.lean",
-      "lean_partial_theorems": [
+      "lean_file": "lean/Conjectures/FouliSylvesterMatroids.lean",
+      "lean_theorem": "FouliSylvesterMatroids.conjecture_4_1_false",
+      "lean_supporting_theorems": [
+        "FouliSylvesterMatroids.presentation_exact",
+        "FouliSylvesterMatroids.mem_linearTerms_iff",
         "FouliSylvesterMatroids.cycle_not_boundary",
         "FouliSylvesterMatroids.cycle_closed",
         "FouliSylvesterMatroids.unit_pairing",
@@ -685,7 +688,7 @@
     },
     {
       "slug": "schrijver-eulerian-orientation-degree-bound",
-      "title": "Schrijver’s 1983 Eulerian orientation bound is sharp through degree six",
+      "title": "Schrijver’s sharp Eulerian-orientation bound for mixed even degrees through eight and for 10-regular simple graphs",
       "verdict": "partially_proved",
       "status": "🟢",
       "date": "2026-11-28",
@@ -696,9 +699,9 @@
         "url": "https://ir.cwi.nl/pub/10053/10053D.pdf",
         "target": "Schrijver, Eq. (22); Srimani–Verstraëte–Yang, Conjecture B and the degree-six question in §7"
       },
-      "summary": "A simple graph with even degrees at most six has at most 2^(n₂/3) 24^(n₄/5) 2640^(n₆/7) Eulerian orientations, where nⱼ counts the vertices of degree j. Equality holds exactly for disjoint unions of K₁, K₃, K₅ and K₇. A four-phase balance identity and vertex deletion reduce the bound, for graphs of every order, to 6,154 exact local inequalities. The verifier checks all of them, the strict inequalities that force the equality cases, and a mutation that reverses one inequality.",
-      "proof_file": "results/schrijver-eulerian-orientation-degree-bound/PROOF.md",
-      "source_file": "results/schrijver-eulerian-orientation-degree-bound/SOURCE.tex",
+      "summary": "Schrijver’s product bound holds for simple graphs of mixed even degrees at most eight, with equality precisely for disjoint unions of K₁, K₃, K₅, K₇ and K₉. Among 10-regular simple graphs the maximizers are exactly the disjoint unions of K₁₁. For even degrees at most ten the bound is strict in triangle-free graphs with any edges; it also holds when the cut between degree-ten vertices and the others is a matching, with equality only for unions of odd cliques. The unrestricted mixed degree-ten case remains open.",
+      "proof_file": "results/schrijver-eulerian-orientation-degree-bound/degree-eight/PROOF.md",
+      "source_file": "results/schrijver-eulerian-orientation-degree-bound/degree-eight/SOURCE.tex",
       "verify_script": "results/schrijver-eulerian-orientation-degree-bound/verify.py"
     },
     {
@@ -718,6 +721,96 @@
       "proof_file": "results/schroeder-robinson-pi-centralizer-character/PROOF.md",
       "source_file": "results/schroeder-robinson-pi-centralizer-character/SOURCE.tex",
       "verify_script": "results/schroeder-robinson-pi-centralizer-character/verify.py"
+    },
+    {
+      "slug": "balanced-arrays-uniform-matroid-real-rooted",
+      "title": "Strict consecutive interlacing for four-column balanced arrays",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Per Alexandersson",
+        "paper": "Open problems on real-rootedness (SymCat)",
+        "url": "https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays",
+        "target": "Balanced arrays of uniform matroids; stronger consecutive-row question in RealRooted issue 2005"
+      },
+      "summary": "Consecutive balanced-array polynomials strictly interlace at every height for every cap in two, three and four columns. The newly settled case is interlacing for U_{2,4}, whose single-row real-rootedness was known. At every width d >= 2, the first two available roots strictly alternate; two explicit parameter sectors give full interlacing.",
+      "proof_file": "results/balanced-arrays-uniform-matroid-real-rooted/PROOF.md",
+      "source_file": "results/balanced-arrays-uniform-matroid-real-rooted/SOURCE.tex",
+      "verify_script": "results/balanced-arrays-uniform-matroid-real-rooted/verify.py"
+    },
+    {
+      "slug": "chatterjee-zhang-ramsey-chains",
+      "title": "Full Ramsey chains through order ten, in almost all colourings, and with prescribed linear-forest links",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Gary Chartrand and Ping Zhang; R. Chatterjee and Ping Zhang",
+        "paper": "The Ascending Ramsey Index of a Graph (2023); On Ramsey indexes of graphs (2026)",
+        "doi": "10.61091/jcmcc129-01",
+        "url": "https://doi.org/10.61091/jcmcc129-01",
+        "target": "Chartrand–Zhang §4; Chatterjee–Zhang Conjecture 2.6"
+      },
+      "summary": "Every red/blue colouring of K_n has a full Ramsey chain for 3 <= n <= 10, by exhaustive exact verification. Independently audited written proofs give full chains in almost all fixed-p independent colourings and in bounded-degree colour-class regimes. At every order n >= 3, the nonempty prescribed links possible in a Hamilton-path-ending decomposition are exactly the linear forests.",
+      "proof_file": "results/chatterjee-zhang-ramsey-chains/PROOF.md",
+      "source_file": "results/chatterjee-zhang-ramsey-chains/SOURCE.tex",
+      "verify_script": "results/chatterjee-zhang-ramsey-chains/verify.py"
+    },
+    {
+      "slug": "alexandersson-nested-matroid-z-polynomial",
+      "title": "A common Legendre interlacer for wide Schubert matroids",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Per Alexandersson",
+        "paper": "Open problems on real-rootedness (SymCat)",
+        "url": "https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjNestedMatroidZ",
+        "target": "Real-rootedness of the Z-polynomials of nested matroids"
+      },
+      "summary": "For rank r >= 2 and m = r-1, a single degree-m polynomial strictly interlaces the Z-polynomials of straight shapes with bottom row of length at least 2m+1. The proof gives terminal-row exceptions and skew-shape extensions. Separate exact certificates establish real-rootedness for thin shapes in bounded rank. The unrestricted nested-matroid conjecture remains open.",
+      "proof_file": "results/alexandersson-nested-matroid-z-polynomial/PROOF.md",
+      "source_file": "results/alexandersson-nested-matroid-z-polynomial/SOURCE.tex",
+      "verify_script": "results/alexandersson-nested-matroid-z-polynomial/verify.py"
+    },
+    {
+      "slug": "unique-maximum-colouring-open-neighbourhood-planar",
+      "title": "Five colours do not suffice for unique maxima on open neighbourhoods of planar graphs",
+      "verdict": "disproved",
+      "status": "🟢",
+      "date": "2026-11-28",
+      "source": {
+        "authors": "Igor Fabrici, Borut Lužar, Simona Rindošová, and Roman Soták",
+        "paper": "Proper conflict-free and unique-maximum colorings of planar graphs with respect to neighborhoods",
+        "journal": "Discrete Applied Mathematics 324 (2023), 80–92",
+        "doi": "10.1016/j.dam.2022.09.011",
+        "arxiv_id": "2202.02570v2",
+        "url": "https://arxiv.org/abs/2202.02570v2",
+        "target": "Conjecture 9.1(c); restated by Sedlar–Škrekovski as Conjecture 1(ii), arXiv:2611.23478"
+      },
+      "summary": "A connected simple planar graph on 394 vertices requires exactly six colours for a unique maximum on every open neighbourhood, even when adjacent vertices may share a colour. A separate proof gives seven colours for every isolate-free planar graph, leaving the class maximum at six or seven.",
+      "proof_file": "results/unique-maximum-colouring-open-neighbourhood-planar/PROOF.md",
+      "source_file": "results/unique-maximum-colouring-open-neighbourhood-planar/SOURCE.tex",
+      "verify_script": "results/unique-maximum-colouring-open-neighbourhood-planar/verify.py"
+    },
+    {
+      "slug": "q-fano-packing",
+      "title": "At most 19 beta-flats in a hyperplane section of a putative binary q-Fano plane",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Sascha Kurz",
+        "paper": "Alpha-points of a putative binary q-analog of the Fano plane",
+        "arxiv_id": "2611.30333v1",
+        "url": "https://arxiv.org/abs/2611.30333v1",
+        "target": "Theorem 6.10 and Problems 8.1-8.2 (upper side)"
+      },
+      "summary": "Every hyperplane section of a putative binary q-analog of the Fano plane has at most 19 beta-flats, i.e. |X_H| >= 44, improving Kurz's bounds of 22 and 41 without his spanning hypothesis. Via Kurz's Griesmer lemma, such a design would have at least 92 non-alpha points, at most 35 alpha points, and at most 19 alpha points in any hyperplane. The proof is a hand case analysis with two finite lemmas over F_2^5 checked by exact enumeration. Kurz exhibits a section with 15 beta-flats, so the maximum lies between 15 and 19.",
+      "proof_file": "results/q-fano-packing/PROOF.md",
+      "source_file": "results/q-fano-packing/SOURCE.tex",
+      "verify_script": "results/q-fano-packing/verify.py"
     }
   ]
 }
