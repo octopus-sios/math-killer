@@ -33,7 +33,7 @@ private lemma commute_block {i : B} (b : List B) (h : ∀ j ∈ b, M i j = 2) :
     rw [wordProd_cons,← mul_assoc,commute_simple cs (h j (by simp)),mul_assoc,
       ih (fun k hk => h k (by simp [hk])),mul_assoc]
 
-private lemma no_repeat {a : List B} (ra : cs.IsReduced a) (l b r : List B) (i : B)
+lemma no_repeat {a : List B} (ra : cs.IsReduced a) (l b r : List B) (i : B)
     (e : a = l ++ i :: (b ++ i :: r)) (comm : ∀ j ∈ b, M i j = 2) : False := by
   rw [e,CoxeterSystem.IsReduced] at ra
   have le := cs.length_wordProd_le (l ++ b ++ r)
@@ -42,7 +42,7 @@ private lemma no_repeat {a : List B} (ra : cs.IsReduced a) (l b r : List B) (i :
     ← mul_assoc] at ra
   omega
 
-private lemma no_triple {a : List B} (ra : cs.IsReduced a)
+lemma no_triple {a : List B} (ra : cs.IsReduced a)
     (fc : FullyCommutative cs (π a)) (l b c r : List B) (i j : B) (h : M i j = 3)
     (e : a = l ++ i :: (b ++ j :: (c ++ i :: r)))
     (hb : ∀ k ∈ b, M i k = 2) (hc : ∀ k ∈ c, M i k = 2) : False := by
