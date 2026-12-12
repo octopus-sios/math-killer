@@ -1,3 +1,5 @@
+import Conjectures.Alspach.Main
+import Conjectures.Alspach.Scale
 import Conjectures.Alspach.Finite
 import Conjectures.Alspach.Bridge
 import Conjectures.Alspach.Prepare
