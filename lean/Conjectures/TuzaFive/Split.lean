@@ -323,4 +323,3 @@ theorem Split.nine (p : Split G S T) (b : Two (J G T)) : #(J G T) ≤ 9 := by
   omega
 end
 end TuzaFive
-

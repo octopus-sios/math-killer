@@ -243,7 +243,7 @@ Here are some features of the remaining finite arguments, all carried out on arb
 
 ### An alternative to the exchanges in Case 2
 
-The formalization uses a **fixed** maximum cut. Let $B\ge4$ with $n^2+12k\le4e(G)+4Bk$, and put $L=2B+2$. The [intermediate estimate](../../lean/Conjectures/TuzaFive/Middle.lean) works for $n\ge12$ and $100L^3k\le n^2$. For $k\ge cn$ one can take $B=4$, yielding the stated threshold $100000k\le n^2$. For $n/100\le k<cn$ use $B=100c+4$ for a fixed nonnegative integer $c$ and sufficiently large $n$.
+The formalization uses a **fixed** maximum cut. Let $B\ge4$ with $n^2+12k\le4e(G)+4Bk$, and put $L=2B+2$. The [intermediate estimate](../../lean/Conjectures/TuzaFive/Middle.lean) works for $n\ge12$ and $100L^3k\le n^2$. Under $e(G)\ge n^2/4-cn$, for $k\ge cn$ one can take $B=4$, yielding the stated threshold $100000k\le n^2$. For $n/100\le k<cn$ use $B=100c+4$ for a fixed nonnegative integer $c$ and sufficiently large $n$.
 
 Initially each vertex has internal degree at most its crossing degree. Peel a mixed triangle (delete all three edges) only if the vertex alone on its side has crossing degree at least two larger than its internal degree. This preserves the local degree inequality. Every peel deletes one internal edge, and the peeled triangles are edge-disjoint. Reoptimizing the cut is unnecessary.
 

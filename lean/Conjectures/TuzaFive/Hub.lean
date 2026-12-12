@@ -153,4 +153,3 @@ theorem Split.noLeaf (p : Split G S T) (b : Two (J G T))
 
 end
 end TuzaFive
-

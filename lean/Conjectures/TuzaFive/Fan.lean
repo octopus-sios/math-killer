@@ -245,4 +245,3 @@ theorem twoBonus (s : Simple F) (o : On F S) (five : #S = 5)
   omega
 end
 end TuzaFive
-

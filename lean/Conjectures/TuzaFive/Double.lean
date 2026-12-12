@@ -174,4 +174,3 @@ theorem Split.double (p : Split G S T) (b : Two (J G T))
   omega
 end
 end TuzaFive
-

@@ -138,4 +138,3 @@ theorem Split.few (p : Split G S T) (small : #(J G T) ≤ 1) : #T ≤ 5 := by
   omega
 end
 end TuzaFive
-

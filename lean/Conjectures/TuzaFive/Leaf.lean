@@ -131,4 +131,3 @@ theorem Split.leaf (p : Split G S T) (sub : D ⊆ J G T) (c : Paint G S D f)
 
 end
 end TuzaFive
-

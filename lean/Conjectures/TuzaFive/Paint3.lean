@@ -94,4 +94,3 @@ theorem Split.color3 (p : Split G S T) (b : Two (J G T)) (m : #(J G T) = 3)
   exact diff.symm
 end
 end TuzaFive
-
