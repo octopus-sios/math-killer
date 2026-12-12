@@ -904,6 +904,25 @@
       "source_file": "results/well-ve-covered-girth/SOURCE.tex",
       "lean_file": "lean/Conjectures/WellVeCoveredGirth.lean",
       "lean_theorem": "WellVeGirth.no_girth_eight"
+    },
+    {
+      "slug": "yoshizaki-nondegenerate-picf",
+      "title": "Yoshizaki's closing question (§4): non-degenerate (1, l)-type periodic integer continued fractions of sqrt(m) for every l >= 1",
+      "verdict": "proved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Hyuga Yoshizaki",
+        "paper": "Pre-period independence of periodic integer continued fraction expansions of sqrt(m)",
+        "arxiv_id": "2612.09467v1",
+        "url": "https://arxiv.org/abs/2612.09467v1",
+        "target": "Closing Question (§4): does every m in M_{N,l}^* admit a non-degenerate (1, l)-type PICF with b >= 1 and nonzero periodic digits?"
+      },
+      "summary": "Answers the closing question (§4) of Hyuga Yoshizaki affirmatively for every positive period length l >= 1, formalized end-to-end in Lean 4: if sqrt(m) (for positive nonsquare m) admits any (N, l)-type periodic integer continued fraction allowing arbitrary integers and zeros, then sqrt(m) = [b, bar(a_1, ..., a_l)] with b >= 1 and a_1 * ... * a_l != 0, proving M_{1,l} = M^*_{1,l} = M^*_{N,l}. The key front-lengthening move raises b while preserving a penultimate denominator bound so the closing digit cannot vanish (Yoshizaki.nondegenerate, zero sorry).",
+      "proof_file": "results/yoshizaki-nondegenerate-picf/PROOF.md",
+      "source_file": "results/yoshizaki-nondegenerate-picf/SOURCE.tex",
+      "lean_file": "lean/Conjectures/YoshizakiNondegeneratePicf.lean",
+      "lean_theorem": "Yoshizaki.nondegenerate"
     }
   ]
 }

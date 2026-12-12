@@ -146,6 +146,7 @@ import Conjectures.YiboGaoCoxeterGeodesicHull
 import Conjectures.YiboGaoWeylConvexBalance
 import Conjectures.YiboGaoWeylConvexBalance.IdealBalance
 import Conjectures.YiboGaoWeylConvexBalance.Shapes
+import Conjectures.YoshizakiNondegeneratePicf
 import Conjectures.YuanParriloPermanentSphere
 
 /-! Root module importing every verified conjecture module under `Conjectures/`.

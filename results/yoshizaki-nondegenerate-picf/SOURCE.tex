@@ -1,0 +1,61 @@
+% Hyuga Yoshizaki, arXiv:2612.09467v1, preamble and excerpts from Sections 1 and 4.
+\usepackage{cleveref}
+\newcommand{\R}{\mathbb{R}}
+\theoremstyle{definition}
+ \newtheorem{theorem}{Theorem}[section]
+ \crefname{theorem}{Theorem}{Theorems}
+ \newtheorem{question}[theorem]{Question}
+ \crefname{question}{Question}{Questions}
+\AddToHook{env/question/begin}{\crefalias{theorem}{question}}
+
+\title[Pre-period independence of PICF expansions]{Pre-period independence of periodic integer continued fraction expansions of $\sqrt{m}$}
+Every irrational real number has a unique regular continued fraction
+expansion, and by Lagrange's theorem this expansion is eventually periodic
+exactly when the number is a quadratic irrational. If arbitrary integer
+partial quotients are allowed, uniqueness is lost: a quadratic irrational
+admits many \emph{periodic integer continued fraction} (PICF) expansions,
+with various pre-periods and periods. For example,
+\[
+  \sqrt{2}
+  = [1,\overline{2}]
+  = [-1,\overline{1,-2,1}]
+  = [\overline{3,-1,2}]
+  = [\overline{1,4,-1,2}]
+  = \cdots .
+\]
+Here and throughout, $[c_1,...,c_n]$ denotes
+\begin{equation*}
+    c_1+\cfrac{1}{c_2+\cfrac{1}{\ddots+\cfrac{1}{c_n}}}
+\end{equation*}
+with the conventions $1/0=\infty$, $1/\infty=0$, and $a+\infty=\infty$ ($a \in \R$), and $[c_1,c_2,\dots]$ denotes the limit of $[c_1,...,c_n]$ as $n\to \infty$.
+For positive integers $N$ and $\ell$, we say that a PICF expansion
+$[b_1,\dots,b_N,\overline{a_1,\dots,a_\ell}]$ is of \emph{$(N,\ell)$-type},
+and that it is \emph{non-degenerate} if $b_2\cdots b_N a_1\cdots a_\ell\neq 0$.
+For a positive non-square integer $m$, we consider whether $\sqrt{m}$ admits
+such an expansion, and set
+\begin{align*}
+  \mathcal{M}_{N,\ell}
+  &= \{\, m \mid \sqrt{m} \text{ has an $(N,\ell)$-type PICF expansion} \,\},\\
+  \mathcal{M}^{*}_{N,\ell}
+  &= \{\, m \mid \sqrt{m} \text{ has a non-degenerate $(N,\ell)$-type PICF expansion} \,\},
+\end{align*}
+where $m$ runs over positive non-square integers.
+\begin{theorem}\label{thm:main:1}
+For all positive integers $N$ and $\ell$, we have
+$\mathcal{M}_{1,\ell} = \mathcal{M}_{N,\ell}$.
+\end{theorem}
+For $\ell\leq 3$, a closer analysis shows that zero partial quotients can always be avoided.
+\begin{theorem}\label{thm:main:2}
+    Let $\ell\leq 3$.
+    If $\sqrt{m}$ has an $(N,\ell)$-type PICF expansion for some $N$, then it has a non-degenerate $(1,\ell)$-type PICF expansion.
+    In particular, $\mathcal{M}^*_{1,\ell}=\mathcal{M}^*_{N,\ell}$ for every positive integer $N$.
+\end{theorem}
+\cref{thm:main:2} naturally leads to the following question.
+
+\begin{question}
+    Does the conclusion of Theorem~\ref{thm:main:2} hold for every $\ell$?
+    That is, if $\sqrt{m}$ has an $(N,\ell)$-type PICF expansion, does it also have a non-degenerate $(1,\ell)$-type PICF expansion?
+    Equivalently, do we have $\mathcal{M}_{1,\ell}=\mathcal{M}^*_{1,\ell}$ for every $\ell$?
+    An affirmative answer would imply $\mathcal{M}^*_{1,\ell}=\mathcal{M}^*_{N,\ell}$ for all $N$ and $\ell$.
+\end{question}
+The argument above relies essentially on the assumption $\ell\leq3$, and does not appear to extend directly to larger periods.
