@@ -106,6 +106,13 @@ import Conjectures.ThompsonBlocks
 import Conjectures.ThompsonSupport
 import Conjectures.ThompsonLoops
 import Conjectures.ThompsonSpectral
+import Conjectures.ThompsonOrbit
+import Conjectures.ThompsonSwap
+import Conjectures.ThompsonTriangle
+import Conjectures.ThompsonCloud
+import Conjectures.ThompsonPolar
+import Conjectures.ThompsonCubic
+import Conjectures.ThompsonBinary
 import Conjectures.TuzaConjecture
 import Conjectures.WillemsBrauerCharacterSquares
 import Conjectures.YiboGaoCoxeterGeodesicHull
