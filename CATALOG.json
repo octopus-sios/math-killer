@@ -329,7 +329,7 @@
       "slug": "pattanayak-two-degenerate-linear-arboricity",
       "title": "2-degenerate linear arboricity conjecture (Basavaraju et al., Conjecture 2): odd-cycle packing, paired neighborhoods, mad(G) <= 3, and 9-vertex sharpness",
       "verdict": "partially_proved",
-      "status": "⬜",
+      "status": "✅",
       "date": "2026-11-27",
       "source": {
         "authors": "Manu Basavaraju, Arijit Bishnu, Mathew Francis, and Drimit Pattanayak",
@@ -338,16 +338,19 @@
         "url": "https://arxiv.org/abs/2007.06066v3",
         "target": "Conjecture 2 (con:2-deg)"
       },
-      "summary": "Partially resolves Basavaraju–Bishnu–Francis–Pattanayak Conjecture 2 (2-linear colorability of 2-degenerate graphs with Delta <= 4): proves 2-linear colorability (at most 1 defect) when G has no two edge-disjoint odd cycles, proves prescribed-pair defect flexibility whenever every degree-4 neighborhood has a perfect matching (covering all claw-free 2-degenerate graphs and iterated twin-cap, pendant-triangle, long-ear, and double-subdivision closures), settles the density equality endpoint mad(G) <= 3 for all subquartic graphs (extending J.-L. Wu's 1999 strict mad(G) < 3 bound), and proves sharpness of the |E| >= 2|V|-5 one-defect threshold via a 9-vertex, 12-edge graph forcing exactly 2 defects (formalized in Lean 4) plus infinite families forcing (2|V|-|E|)/3 defects. The unrestricted 2-degenerate Delta <= 4 conjecture remains open.",
+      "summary": "Partially resolves Basavaraju–Bishnu–Francis–Pattanayak Conjecture 2 (2-linear colorability of 2-degenerate graphs with Delta <= 4), formalized end-to-end in Lean 4: proves 2-linear colorability (at most 1 defect) when G has no two edge-disjoint odd cycles (General.odd_cycles), proves prescribed-pair defect flexibility whenever every degree-4 neighborhood has a perfect matching (General.paired_neighborhoods, covering all claw-free 2-degenerate graphs via General.claw_free and iterated twin-cap/ear/double-subdivision closures via General.mixed), settles the density equality endpoint mad(G) <= 3 for all subquartic graphs (General.mad_three, General.local_input, extending J.-L. Wu's 1999 strict mad(G) < 3 bound), and proves sharpness of the |E| >= 2|V|-5 one-defect threshold via both the 9-vertex 12-edge graph and connected infinite families forcing (2|V|-|E|)/3 defects (General.sharp_family). Unrestricted Conjecture 2 remains open.",
       "proof_file": "results/pattanayak-two-degenerate-linear-arboricity/PROOF.md",
       "source_file": "results/pattanayak-two-degenerate-linear-arboricity/SOURCE.tex",
       "verify_script": "results/pattanayak-two-degenerate-linear-arboricity/verify.py",
-      "lean_partial_file": "lean/Conjectures/PattanayakTwoDegenerateLinearArboricity.lean",
-      "lean_partial_theorems": [
-        "PattanayakTwoDegenerateLinearArboricity.every_linear_coloring_has_two_defects",
-        "PattanayakTwoDegenerateLinearArboricity.flower_two_degenerate",
-        "PattanayakTwoDegenerateLinearArboricity.flower_size_degree",
-        "PattanayakTwoDegenerateLinearArboricity.sample_linear"
+      "lean_file": "lean/Conjectures/PattanayakTwoDegenerateLinearArboricity.lean",
+      "lean_theorem": "PattanayakTwoDegenerateLinearArboricity.General.mixed",
+      "lean_supporting_theorems": [
+        "PattanayakTwoDegenerateLinearArboricity.General.odd_cycles",
+        "PattanayakTwoDegenerateLinearArboricity.General.paired_neighborhoods",
+        "PattanayakTwoDegenerateLinearArboricity.General.claw_free",
+        "PattanayakTwoDegenerateLinearArboricity.General.mad_three",
+        "PattanayakTwoDegenerateLinearArboricity.General.local_input",
+        "PattanayakTwoDegenerateLinearArboricity.General.sharp_family"
       ]
     },
     {
