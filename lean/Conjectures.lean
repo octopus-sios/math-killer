@@ -113,6 +113,13 @@ import Conjectures.ThompsonCloud
 import Conjectures.ThompsonPolar
 import Conjectures.ThompsonCubic
 import Conjectures.ThompsonBinary
+import Conjectures.ThompsonSlice
+import Conjectures.ThompsonBatches
+import Conjectures.ThompsonQuartic
+import Conjectures.ThompsonLocate
+import Conjectures.ThompsonCounter
+import Conjectures.ThompsonLanes
+import Conjectures.ThompsonSharp
 import Conjectures.TuzaConjecture
 import Conjectures.WillemsBrauerCharacterSquares
 import Conjectures.YiboGaoCoxeterGeodesicHull
