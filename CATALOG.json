@@ -1067,6 +1067,23 @@
       "proof_file": "results/dyson-regular-induced-six/PROOF.md",
       "source_file": "results/dyson-regular-induced-six/SOURCE.tex",
       "verify_script": "results/dyson-regular-induced-six/verify.py"
+    },
+    {
+      "slug": "defant-dilated-tree-narayana",
+      "title": "Colin Defant's dilated-tree Narayana question (ques:dilatedTrees): log-concavity with no internal zeros for all arbitrarily dilated tree zonotopes",
+      "verdict": "partially_proved",
+      "status": "⬜",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Colin Defant",
+        "paper": "Log-Concavity in Narayana Transforms and Stack-Sorting Fibers",
+        "arxiv_id": "2611.13479v2",
+        "url": "https://arxiv.org/abs/2611.13479v2",
+        "target": "Further Directions ('Beyond Binary Nestohedra', ques:dilatedTrees): log-concavity half proved in full; real-rootedness open"
+      },
+      "summary": "Settles the log-concavity half of Colin Defant's question ques:dilatedTrees (arXiv:2611.13479v2): for any tree on [r] and any positive integer weights a_v, m_e, the Narayana transform over the arbitrarily dilated tree zonotope P = a + sum_e m_e Delta_e has log-concave coefficients with no internal zeros. Proved via Chebyshev-basis divided-difference matrices and Brändén–Huh Lorentzian polynomials. Real-rootedness remains open; independently audited and queued for Lean 4 formalization.",
+      "proof_file": "results/defant-dilated-tree-narayana/PROOF.md",
+      "source_file": "results/defant-dilated-tree-narayana/SOURCE.tex"
     }
   ]
 }
