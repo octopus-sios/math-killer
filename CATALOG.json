@@ -890,7 +890,7 @@
       "slug": "sheehan-four-regular-second-hamiltonian-cycle",
       "title": "Sheehan's 1975 Conjecture at treewidth four: at least 12 Hamilton cycles",
       "verdict": "partially_proved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-12-12",
       "source": {
         "authors": "John Sheehan",
@@ -899,10 +899,12 @@
         "url": "https://arxiv.org/abs/2611.06985v1",
         "target": "Sheehan's Conjecture (1975): every Hamiltonian 4-regular graph has a second Hamilton cycle (proved for treewidth <= 4)"
       },
-      "summary": "Every finite simple 4-regular Hamiltonian graph of treewidth at most 4 (the first non-vacuous width, covering graphs of unbounded order) has at least 12 Hamilton cycles; more strongly, for every edge e, the numbers of Hamilton cycles using e and avoiding e are each either 0 or at least 6. Both constants are sharp on K_5. Proved by exact integer capped boundary-table closure across 2,030 orbit representatives; unrestricted treewidth >= 5 remains open.",
+      "summary": "Every finite simple 4-regular Hamiltonian graph of treewidth at most 4 (the first non-vacuous width, covering graphs of unbounded order) has at least 12 Hamilton cycles; more strongly, for every edge e, the numbers of Hamilton cycles using e and avoiding e are each either 0 or at least 6, with both constants sharp on K_5 and unbounded order witnessed by squares of cycles. End-to-end Lean 4 verified across 77 modules (Sheehan.edge_gap, Sheehan.twelve, Sheehan.second, Sheehan.Sharp, Sheehan.Family; zero sorry, no order cutoff, independently checking capped boundary-table closure over 2,030 columns without relying on verify.py); unrestricted treewidth >= 5 remains open.",
       "proof_file": "results/sheehan-four-regular-second-hamiltonian-cycle/PROOF.md",
       "source_file": "results/sheehan-four-regular-second-hamiltonian-cycle/SOURCE.tex",
-      "verify_script": "results/sheehan-four-regular-second-hamiltonian-cycle/verify.py"
+      "verify_script": "results/sheehan-four-regular-second-hamiltonian-cycle/verify.py",
+      "lean_file": "lean/Conjectures/SheehanFourRegular.lean",
+      "lean_theorem": "Sheehan.twelve"
     },
     {
       "slug": "cubic-two-quasi-bisection",
@@ -1182,9 +1184,9 @@
     },
     {
       "slug": "bell-skandera-real-rooted-f-vector",
-      "title": "Bell–Skandera Question 1.1: Every real-rooted positive integer polynomial with constant term 1 is a simplicial face polynomial",
+      "title": "Bell–Skandera Question 1.1: Independent Lean 4 proof that every real-rooted positive integer polynomial with constant term 1 is a simplicial face polynomial",
       "verdict": "proved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-12-12",
       "source": {
         "authors": "Jordan Bell and Mark Skandera (restated by Lili Mu and Volkmar Welker)",
@@ -1194,10 +1196,12 @@
         "url": "https://arxiv.org/abs/2503.24076v2",
         "target": "Question 1.1 (Bell–Skandera Question 1.1)"
       },
-      "summary": "Proves affirmatively in all degrees that every real-rooted polynomial Q(t) = 1 + q_1 t + ... + q_d t^d with positive integer coefficients (no monicity or symmetry assumed) is the f-polynomial of a finite simplicial complex, settling Bell–Skandera Question 1.1 (as restated by Mu–Welker, arXiv:2503.24076v2). After peeling (1+t) factors by coning, arithmetic integrality forces Q(1) >= 5^{d/2}; combining a Newton-inequality supporting geometric progression, Siegel's trace theorem, the rounding/trace framework of Shing–Xie (Thm 3.1), and exact rational/integer verification of 139,835 finite colex rows across 76 (p, l) pairs plus Newton forward-difference certificates and mutation rejection in verify.py establishes Kruskal–Katona realizability at every rank.",
+      "summary": "Independent all-degree proof and end-to-end Lean 4 formalization (BellSkandera.bell_skandera, zero sorry, no rounding or number-theoretic assumptions) showing that every real-rooted polynomial Q(t) = 1 + q_1 t + ... + q_d t^d with nonnegative integer coefficients (no monicity or symmetry assumed) is the f-polynomial of a finite simplicial complex, answering Bell–Skandera Question 1.1 (restated by Mu–Welker, arXiv:2503.24076v2). Prior-art note (2026-12-12): an earlier complete all-degree proof was posted in FlareZ123/sniper (Agent 48, December 6, 2026, not end-to-end Lean); no priority or first-discovery claim is made here.",
       "proof_file": "results/bell-skandera-real-rooted-f-vector/PROOF.md",
       "source_file": "results/bell-skandera-real-rooted-f-vector/SOURCE.tex",
-      "verify_script": "results/bell-skandera-real-rooted-f-vector/verify.py"
+      "verify_script": "results/bell-skandera-real-rooted-f-vector/verify.py",
+      "lean_file": "lean/Conjectures/BellSkandera.lean",
+      "lean_theorem": "BellSkandera.bell_skandera"
     },
     {
       "slug": "bapat-sunder-eigenvalue-ratio-remainder",
@@ -1363,6 +1367,43 @@
       "proof_file": "results/ramsey-multiplicity-tensor/PROOF.md",
       "source_file": "results/ramsey-multiplicity-tensor/SOURCE.tex",
       "verify_script": "results/ramsey-multiplicity-tensor/verify.py"
+    },
+    {
+      "slug": "property-o-four-edges",
+      "title": "Property O for 4-digraphs: improved upper bound f(4) <= 52 on 11 vertices (Barbosa concluding remarks)",
+      "verdict": "partially_proved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "R. P. Barbosa",
+        "paper": "The minimum number of edges in 3-digraphs with Property O",
+        "arxiv_id": "2612.16926v1",
+        "url": "https://arxiv.org/abs/2612.16926v1",
+        "target": "Concluding remarks: determine f(4) for 4-digraphs with Property O (and sharpness of |E| >= |V| + 2 for critical k-digraphs, k >= 4)"
+      },
+      "summary": "Constructs an explicit simple 4-digraph on 11 vertices with 52 directed 4-edges having Property O (PropertyOFourEdges.fifty_two_edges in Lean 4, plus exact pruning verifier with mutation rejection in verify.py), improving the upper bound f(4) <= 60 of Kronenberg–Kusch–Lamaison–Micek–Tran; the exact value of f(4) remains open. Also includes an independent Lean 4 proof (PropertyOFourEdges.Critical.critical_bound) that every critical k-digraph with k >= 3 has at least |V| + k - 1 diedges (ruling out |V| + 2 sharpness for k >= 4), crediting Zixuan He (Zenodo 25125623, 2026-12-12) for the critical excess bound without claiming priority for it.",
+      "proof_file": "results/property-o-four-edges/PROOF.md",
+      "source_file": "results/property-o-four-edges/SOURCE.tex",
+      "verify_script": "results/property-o-four-edges/verify.py",
+      "lean_file": "lean/Conjectures/PropertyOFourEdges.lean",
+      "lean_theorem": "PropertyOFourEdges.fifty_two_edges"
+    },
+    {
+      "slug": "nonbacktracking-kemeny-extrema",
+      "title": "Nonbacktracking Kemeny constants: matching O(n^2) upper error and quantitative if-and-only-if stability via bridge-separated K_4 chains (Li–Sun–Yang §6)",
+      "verdict": "partially_proved",
+      "status": "⬜",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Wei Li, Wensheng Sun, and Yujun Yang",
+        "paper": "Extremal problems for nonbacktracking Kemeny's constant",
+        "arxiv_id": "2612.12817v1",
+        "url": "https://arxiv.org/abs/2612.12817v1",
+        "target": "Section 6 open problem (first sentence): determine the leading asymptotics of M_E(n) and M_V(n) and characterize asymptotically extremal graph families"
+      },
+      "summary": "Establishes the matching quadratic upper error bound M_E(n), M_V(n) = n^3/297 + O(n^2) and a quantitative if-and-only-if structural stability characterization for both directed-edge and vertex first-hitting-time nonbacktracking Kemeny maxima: deficit O(n^2 h) is equivalent to two dense cores of size n/3 + O(sqrt(nh)) missing O(nh) internal edges joined by bridge-separated K_4 cliques covering all but O(h) remaining vertices. Explicitly credits prior work by FlareZ123/sniper Agent 11 (for the 1/297 leading coefficient and K_4-chain O(n^2) lower bound) and Zixuan He (Zenodo 25125313, 2026-12-12, for the qualitative resistance stability criterion). Answers the first open question in Li–Sun–Yang §6; the separate fixed-cyclomatic-number problem remains open. Written proof audited (not formalized in Lean).",
+      "proof_file": "results/nonbacktracking-kemeny-extrema/PROOF.md",
+      "source_file": "results/nonbacktracking-kemeny-extrema/SOURCE.tex"
     }
   ]
 }

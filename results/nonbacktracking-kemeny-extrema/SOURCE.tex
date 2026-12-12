@@ -1,0 +1,85 @@
+% Wei Li, Wensheng Sun, Yujun Yang,
+% Extremal problems for nonbacktracking Kemeny's constant
+% https://arxiv.org/abs/2612.12817v1
+% Verbatim excerpts: preamble macros; §§1, 2, 4 (definitions); §6 (first question targeted).
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\KE}{\mathcal{K}^{\mathrm{nb}}_{E}}
+\newcommand{\KV}{\mathcal{K}^{\mathrm{nb}}_{V,\mathrm{hit}}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Evec}{\overrightarrow{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\vol}{\operatorname{vol}}
+
+% ...
+
+This gives a negative answer to Question~\ref{q1}. Next, to answer Question~\ref{q2}, for $n\ge 4$, let
+\[
+M_E(n)=\max\{\KE(G):G\text{ is admissible and }|V(G)|=n\}.
+\]
+
+% ...
+
+\section{Preliminaries}\label{sec:preliminaries}
+In this section, we introduce the notation and recall basic facts about Kemeny's constant and nonbacktracking random walks. Throughout this paper, all graphs are finite, simple, connected, and undirected unless otherwise stated. Let $G=(V(G),E(G))$ be a graph of order $n=|V(G)|$ and size $m=|E(G)|$. For $v\in V(G)$, write $d(v)$ for its degree and $\delta(G)$ for the minimum degree of $G$. As in the introduction, $G$ is admissible if $\delta(G)\ge 2$ and $G$ is not a cycle. The nonbacktracking matrix of an admissible graph is irreducible by a result of Glover et al.~\cite[Proposition~2.3]{GloverKempton}. Its transition matrix has the same pattern of positive entries and is therefore irreducible as well.
+
+
+
+
+\subsection{Kemeny's constant of a finite chain}
+
+
+Let $P$ be the transition matrix of a finite irreducible Markov chain with state space $\Omega$, where $|\Omega|=q$, and let $\pi=(\pi_x)_{x\in\Omega}$ be its stationary distribution. For $x,y\in\Omega$, let $H_P(x,y)$ denote the mean first hitting time of $y$ starting from $x$, with $H_P(x,x)=0$. Kemeny's constant is defined by
+\[
+\K(P)=\sum_{y\in\Omega}\pi_y H_P(x,y),
+\]
+which is independent of the initial state $x$. Averaging over the initial state gives
+\begin{equation}\label{eq:double-average}
+\K(P)=\sum_{x,y\in\Omega}\pi_xH_P(x,y)\pi_y.
+\end{equation}
+
+% ...
+
+\subsection{Nonbacktracking random walks}
+A nonbacktracking walk cannot immediately reverse the edge just traversed. It can therefore be represented as a Markov chain on directed edges. For an admissible graph $G$, the directed-edge nonbacktracking transition matrix $P_{\mathrm{nb}}$ is defined by
+\begin{equation}\label{eq:Pnb}
+P_{\mathrm{nb}}\big((u,v),(x,y)\big)=
+\begin{cases}
+\dfrac{1}{d(v)-1},&x=v\text{ and }y\ne u,\\[4pt]
+0,&\text{otherwise}.
+\end{cases}
+\end{equation}
+Every row sums to one. Moreover, for a fixed target arc $(v,w)$, the possible predecessors are the $d(v)-1$ arcs $(u,v)$ with $u\ne w$, each contributing $1/(d(v)-1)$. Thus every column also sums to one, so $P_{\mathrm{nb}}$ is doubly stochastic and its stationary distribution is uniform on $\vec E(G)$, with $\pi_E(e)=1/(2m)$ for every directed edge $e$. By \eqref{eq:double-average}, the directed-edge nonbacktracking Kemeny's constant is given by
+\begin{equation}\label{eq:edge-average}
+\KE(G)=\K(P_{\mathrm{nb}})=\frac{1}{(2m)^2}\sum_{e,f\in\Evec(G)}H_{\mathrm{nb}}(e,f).
+\end{equation}
+
+
+For the vertex-space version, consider a  random walk $(X_t)_{t\ge0}$ on $G$ that starts at a vertex $u$, chooses its first step uniformly among the neighbors of $u$, and subsequently follows the nonbacktracking rule. For $v\in V(G)$ , let $T_v=\inf\{t\ge0:X_t=v\}$ be the first hitting time of $v$. The matrix of nonbacktracking first hitting times  $M_V^{\mathrm{nb}}$ is defined entrywise by
+\[
+M_V^{\mathrm{nb}}(u,v)=
+\begin{cases}
+\mathbb E[T_v\mid X_0=u], & u\ne v,\\[3pt]
+0, & u=v.
+\end{cases}
+\]
+Following Breen et al.~\cite[Definition~3.1]{BreenEtAl2026}, the vertex first-hitting-time Kemeny's constant is
+\begin{equation}\label{eq:vertex-hit-kemeny}
+\KV(G)
+=\pi^T M_V^{\mathrm{nb}}\pi=\sum_{u,v\in V(G)}
+\pi_u M_V^{\mathrm{nb}}(u,v)\pi_v,
+\end{equation}
+where $\pi$ is the column vector with entries $\pi_v=d(v)/(2m)$. Unlike the usual Markov-chain random-target identity, a fixed-start stationary target average need not be independent of the starting vertex.
+
+% ...
+
+Similarly, for $n\ge 4$, define $M_V(n)=\max\{\KV(G):G\text{ is admissible and }|V(G)|=n\}$.
+
+% ...
+
+\section{Concluding remarks}\label{sec:conclusion}
+In this paper, we answer two questions of Breen et al.~\cite{BreenEtAl2023, BreenEtAl2026} concerning the extremal growth of nonbacktracking Kemeny's constant by establishing matching bounds of cubic order for both the directed-edge and vertex first-hitting-time constants. The lower bounds rely on a construction of two cliques joined by a chain of four-cycles, together with estimates for crossing probabilities and waiting times between successive attempts. The upper bounds are obtained through additive reversibilization and effective-resistance estimates. A comparison between the two constants transfers the lower bound from the vertex constant to the directed-edge constant and the upper bound in the opposite direction. We also extend the extremal result of Breen et al.~\cite{BreenEtAl2023} for cycle barbells to all connected simple bicyclic graphs with minimum degree at least two.
+
+A natural open problem is to determine the leading asymptotics of $M_E(n)$ and $M_V(n)$ and  characterize the asymptotically extremal graph families. It would also be of interest to determine which connected simple graphs of prescribed order and minimum degree at least two maximize $\KE(G)$ for a fixed cyclomatic number greater than two.

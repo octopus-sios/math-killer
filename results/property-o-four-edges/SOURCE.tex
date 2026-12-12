@@ -1,0 +1,65 @@
+% R. P. Barbosa, The minimum number of edges in 3-digraphs with Property O,
+% arXiv:2612.16926v1 (10 Dec 2026), excerpts.
+% https://arxiv.org/abs/2612.16926v1
+% Verbatim excerpts from the author's source, not a standalone document.
+% Preamble (custom commands):
+\newcommand{\vH}{\vec{H}}
+\newcommand{\vE}{\vec{E}}
+\newcommand{\ve}{\vec{e}}
+\newcommand{\first}{\operatorname{first}}
+\newcommand{\last}{\operatorname{last}}
+
+% Introduction:
+A \emph{$k$-digraph} $\vH=(V,\vE)$ is obtained from a $k$-graph by giving each edge a
+direction, that is, each \emph{diedge} $\ve\in\vE$ is an ordered $k$-tuple
+$(v_1,\dots,v_k)$ of distinct vertices (distinct diedges have distinct underlying
+sets). Given a linear order $<$ on $V$, we say that
+$\ve=(v_1,\dots,v_k)$ is \emph{consistent} with $<$ if $v_1<\dots<v_k$.
+
+\begin{definition}[Property O; Duffus, Kay and R\"odl~\cite{DKR}]
+A $k$-digraph $\vH=(V,\vE)$ has \emph{Property~O} if, for every linear order $<$ on $V$,
+there is a diedge $\ve\in\vE$ that is consistent with $<$. Let $f(k)$ be the minimum
+number of diedges in a $k$-digraph with Property~O.
+\end{definition}
+
+\begin{theorem}\label{thm:structure}
+Let $k\ge 3$ and let $\vH=(V,\vE)$ be a critical $k$-digraph. Then
+$|\vE|\ge |V|+2$.
+\end{theorem}
+
+% Preliminaries and notation:
+For a positive integer $n$ we write $[n]=\{1,2,\dots,n\}$. For a diedge
+$\ve=(v_1,\dots,v_k)$ we write $\first(\ve)=v_1$ and $\last(\ve)=v_k$.
+A \emph{subdigraph} of $\vH=(V,\vE)$ is a $k$-digraph $(V',\vE')$ with
+$V'\subseteq V$ and $\vE'\subseteq\vE$, where every diedge of $\vE'$ has all its
+vertices in $V'$; it is \emph{proper} if
+$|V'|+|\vE'|<|V|+|\vE|$.
+
+\begin{definition}
+A $k$-digraph $\vH$ is \emph{critical} if it has Property~O and no proper subdigraph
+of $\vH$ has Property~O.
+\end{definition}
+
+\begin{definition}[Auxiliary digraph]
+Given a $k$-digraph $\vH=(V,\vE)$, let $G=G(\vH)$ be the directed multigraph on $V$
+having, for each $\ve\in\vE$, one arc from $\first(\ve)$ to $\last(\ve)$. We write
+$d^+(v)$ and $d^-(v)$ for the out- and in-degree of $v$ in $G$.
+\end{definition}
+
+% The upper bound:
+\begin{remark}\label{rem:tight}
+If the auxiliary vertices are not reused, that is, if the vertex $5$ in the diedges
+$(2,4,5)$ and $(5,4,1)$ is replaced by a new vertex $8$, we obtain the original
+construction of~\cite{KKLMT}, with $8$ vertices and $10$ diedges. The proof of
+Proposition~\ref{prop:upper} applies verbatim, and a computer check shows that this
+$3$-digraph is also critical. Hence $|\vE|=|V|+2$ is attained, and
+Theorem~\ref{thm:structure} is best possible for $k=3$.
+\end{remark}
+
+% Concluding remarks:
+It would be interesting to determine $f(4)$. Theorem~\ref{thm:structure} holds for
+every $k\ge3$, but the search space grows quickly with~$k$. By
+Remark~\ref{rem:tight}, Theorem~\ref{thm:structure} is best possible for $k=3$; we do
+not know whether the same holds for $k\ge4$.
+
+% For the construction, k=4; label 10 is written A in compact strings.

@@ -4,6 +4,8 @@
 
 This answers [Bell–Skandera, Question 1.1](https://doi.org/10.1016/j.disc.2006.07.020) as restated by [Mu–Welker, Question 1.1](https://arxiv.org/abs/2503.24076v2); see [SOURCE.tex](SOURCE.tex). No monicity or symmetry is required. [Genkin](https://doi.org/10.5281/zenodo.24827064) treats degrees through 12; we do not use that result. We use a rounding theorem and the trace argument from [Shing–Xie](https://hexagonmath.org/pdf/2611.00919v1), whose realization theorem concerns **first differences**, not the original coefficients.
 
+*Prior-art note (2026-12-12):* An earlier complete all-degree affirmative proof was posted in [`FlareZ123/sniper`](https://github.com/FlareZ123/sniper/tree/main/problems/bell-skandera-real-rooted-fvector) (Agent 48, December 6, 2026; prose proof with Python checkers and partial Lean arithmetic lemmas, not an end-to-end Lean formalization). We make no priority or first-discovery claim; this entry provides an independent proof and an end-to-end machine-verified Lean 4 (`✅`) formalization (`BellSkandera.bell_skandera`, Section 6).
+
 The key extra constraint is arithmetic. After removal of factors $1+t$, the integrality of $Q(-1)$ and the leading coefficient forces $Q(1)\ge 5^{d/2}$. A supporting geometric progression from Newton's inequalities turns this into a lower bound on **any** coefficient in terms of its next ratio. This pays for rounding in the middle range of ratios. For larger ratios we use the trace and variance of the reciprocal roots; for smaller ones we control a linear expression in the colex digits. A finite check in small degrees and near the top rank completes the proof.
 
 ## 1. Arithmetic and the supporting progression
@@ -178,3 +180,20 @@ need testing. For each, put $t=(p+1)(K_p(m)+1)/(\ell m)$. Failure implies $r\ge 
 2. $b<(6/5)^p$ and $b^2<H(t)^2$. In that case $t\le r\le u=b^{1/p}<6/5$ by (1). But $H(u)>u^p=b$ since $1+u<11/5<\sqrt5$, and $H(t)>b$. Since $\log H$ is concave in $\log r$, this contradicts (2).
 
 This exhausts the ranks and proves the theorem. To reproduce the finite comparisons run `python3 verify.py` in this directory. The script uses integers and rational numbers only. It checks all 139,835 rows for the 76 pairs, computes the colex counts in two ways and tests rejection of a corrupted count.
+
+## 6. Lean formalization
+
+[**BellSkandera.bell_skandera**](../../lean/Conjectures/BellSkandera.lean) starts with a polynomial over the reals that splits over the reals, constant coefficient one, and natural numbers giving its coefficients at all indices. The conclusion `Realizes q` gives one downward-closed family of subsets of a finite range and the correct counts at **every** cardinality. No rounding or number-theoretic theorem is a hypothesis of the final result.
+
+Here are the main differences from the argument above:
+
+* `product_newton` proves Newton's inequalities by adding one linear factor at a time. `trace_bound` replaces Siegel's theorem with a separate elementary argument. For $x>0$ away from the zeros of the logarithm arguments it proves
+
+$$
+2\log x + 3\log|1-x| + \log|x^2-3x+1| \le \frac{10x}{3}-5.
+$$
+
+  The four intervals use tangent bounds at $1/6,8/15,39/20,69/20$, respectively. The product of the quadratic values is an integer: it is $Q(a)Q(b)$ at the two roots of $t^2+3t+1$. If nonzero, summing proves the trace bound since each of the three products has absolute value at least one. Otherwise both evaluations vanish and one removes a factor $1+3t+t^2$ by induction.
+* `additive_rounding` proves the rounding estimate, including the stronger rank-two bound. It follows Shing–Xie's induction with an algebraic chord inequality. For (5), `deficit` sums positive digit increments in the other order. With $s=(p+1)/\ell$, the resulting bound is $s-1$ plus a sum over $1\le j<\ell$ of maxima of $s\binom{u+j}j-\binom{u+j}{j+1}$ for integral $u\ge0$. Each maximum is at most $[j(s+1/2)]^{j+1}/[j(j+1)!]$ by AM–GM on $u+1,\ldots,u+j,j((j+1)s-u)$ when the last term is positive. This avoids residue classes.
+* `rank_bridge` uses $559/250<\sqrt5$ in (2), moving the worst lower-endpoint index for $\ell=3$ to $22$. The Laurent polynomials used for interval comparisons are convex directly in $r>0$ because their exponents are integers. `checked` uses kernel reduction on blocks of consecutive coefficients: on $[i,j]$ take the lower raising count $K_p(i)$ and the upper coefficient $j$ in the exclusion test. The Python verifier is not an input.
+* `realizes_of_K` constructs colex segments by recursion on the largest available vertex and proves closure under deleting a vertex. Thus only the sufficient direction of Kruskal–Katona is needed, and it is proved directly.
