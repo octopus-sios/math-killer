@@ -1031,6 +1031,24 @@
       "proof_file": "results/kourovka-20-50-lytkina-involution-group-g4/PROOF.md",
       "source_file": "results/kourovka-20-50-lytkina-involution-group-g4/SOURCE.tex",
       "verify_script": "results/kourovka-20-50-lytkina-involution-group-g4/verify.py"
+    },
+    {
+      "slug": "symmetric-hadamard-order-6484",
+      "title": "Symmetric Hadamard matrix of open order 6484 = 4·1621 (settling q = 1621 of Đoković et al. Problem 3)",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "D. Ž. Đoković, Kotsireas, Kumar, Ó Catháin, and Seberry",
+        "paper": "Skew and symmetric Hadamard matrices",
+        "arxiv_id": "2612.12658v1",
+        "url": "https://arxiv.org/abs/2612.12658v1",
+        "target": "Problem 3 (q = 1621, order 4q = 6484; Appendix Table 6, row v = 1621)"
+      },
+      "summary": "Constructs an explicit symmetric Hadamard matrix of open order 6484 = 4*1621, settling the q = 1621 case of Problem 3 of Đoković et al. (arXiv:2612.12658v1). Builds a Goethals–Seidel order-1620 Hadamard matrix over F_3^4 x F_5 admitting a free row/column involution from a 6-integer mask certificate, then lifts via the symmetric conference matrix at q = 1621. verify.py checks autocorrelations, mutation rejection, symmetry, and exact orthogonality of all 21,017,886 distinct row pairs. General q == 5 (mod 8) and the smallest open case q = 269 (order 1076) remain open.",
+      "proof_file": "results/symmetric-hadamard-order-6484/PROOF.md",
+      "source_file": "results/symmetric-hadamard-order-6484/SOURCE.tex",
+      "verify_script": "results/symmetric-hadamard-order-6484/verify.py"
     }
   ]
 }
