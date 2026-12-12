@@ -1,4 +1,231 @@
-# The Petr–Turek bound throughout the upper half of the cube
+# Intersecting temperate families: the unrestricted bound for large even ground sets
+
+**Theorem.** For every integer $k\ge 65536$, the maximum size of an intersecting temperate family on $[2k]$ is
+
+$$
+L_k=\tfrac12\binom{2k}{k}+\binom{2k}{k+1}+\binom{2k-1}{k+2}.
+$$
+
+There is no restriction on the sizes of members. This proves [Petr–Turek, Conjecture 1.7](https://arxiv.org/abs/2406.18437) for all sufficiently large $k$, not for every $k$. Intersecting means any two members meet. Temperate means each member $A$ has at most $|A|$ proper subsets that are members. The lower bound is their lightning: take all $k$-sets through point 1, all $(k+1)$-sets and all $(k+2)$-sets avoiding 1. Two $k$-sets share 1 and every other pair meets by size. Every proper inclusion among members is between consecutive sizes, so this family is temperate.
+
+**Scope and verification.** [Williams](https://arxiv.org/abs/2609.24747) studied the three ranks $k,k+1,k+2$. The up/down calculation in §2 builds on the spectral method in that work; here we keep a gradient remainder and use a virtual middle layer. The [earlier bounds below](#earlier-bounds-and-small-dimensions) cover the entire upper half for every $k\ge2$ and give the unrestricted maximum for $2\le k\le4$. The new theorem allows **every rank simultaneously** for $k\ge65536$. The unrestricted interval $5\le k<65536$ is not covered by these theorems. We do not claim uniqueness. As usual we require even a member paired with itself to intersect; allowing the singleton family consisting of the empty set would not change the maximum.
+
+The Lean 4 theorem `PetrTemperateIntersecting.unrestricted_weighted_exact` in [PetrWeightedFinal.lean](../../lean/Conjectures/PetrWeightedFinal.lean) gives both the upper bound and attainment. It imports the same definitions and lightning construction as the [upper-half result](../../lean/Conjectures/PetrTemperateIntersecting.lean). Neither proof requires a search. In §3 we use a conditional probability to present the high-rank estimate; [PetrHigh.lean](../../lean/Conjectures/PetrHigh.lean) instead constructs a weight from a positive part, supported below high members, with the same bounds and incidence identities.
+
+The difficulty with smaller members is that a missing $(k+1)$-set cannot be used twice: it may be absent only because its complement is a member. We treat such absences separately. A quadratic estimate on a completed middle layer leaves a remainder measuring the energy of its non-affine part. The essential step is to bound the cost of the missing sets by this remainder and the complementary pairs with **both** sides absent.
+
+## 1. Filling and notation
+
+Given any intersecting temperate family, choose an intersecting temperate family $F$ of the same cardinality maximizing the sum of its members’ sizes. All intervals between comparable members are full. Indeed, if $C\subsetneq B\subsetneq A$ with $A,C$ present, $|B|=|A|-1$ and $B$ absent, replace $C$ by $B$. The new member has at most $|A|-1$ proper submembers by temperance of $A$, and any other member gaining $B$ loses $C$. Intersection is preserved. This contradicts maximality of the sum of sizes and proves the top step, hence the assertion by iteration.
+
+Put $N_j=\binom{2k}{j}$, $N=N_k$, $n=N_{k+1}$, $t=k+2$, $r=k-1$, $H=\binom{k+1}{2}$ and $\lambda=1-6/k$. Write $F_j$ for the $j$-th layer. Call members of size $k-1$ *lows*, and those of size at most $k-2$ *deep*. Let $D$ consist of all $k$-sets containing any member, and write $d(A)$ for their number inside $A$. Then $D$ is intersecting, so $|D|\le N/2$. Below any member, its $k$-subsets in $D$ are actual members by filling.
+
+A *face* is a $(k+1)$-set. It is selected if present, forced if its complement is a low, and free if neither it nor its complement is present. Among free faces count $e_0$ containing some member, $e_1$ containing none, and put $e=e_0+e_1$. With $G=D\setminus F_k$,
+
+$$
+ |F|=|D|+n-e+|F_{\ge t}|+|F_{\mathrm{deep}}|-|G|. \tag{1}
+$$
+
+On a face $Y$ put $z_Y=d(Y)$, and let $l_Y$ count lows inside. Encode these lows by their omitted pairs, a graph on $Y$. Every incident vertex $a$ satisfies $Y-a\in D$. Hence $l_Y\le\binom{z_Y}{2}$, and $z_Y+l_Y\le k+1$ on selected faces. Put $L_2=\sum l_Y$ over selected faces with $l_Y\ge2$.
+
+## 2. Energy in the middle layer
+
+Use counting inner products. Let $P$ be the orthogonal projection of $1_D$ onto the span of constants and point indicators. Write $P(K)=m+\sum_{i\in K} b_i$ with $m=|D|/N$ and $\sum b_i=0$. By sampling a uniform $k$-set,
+
+$$
+ \frac{k}{2(2k-1)}\sum_i b_i^2=\mathrm{Var}(P)\le m(1-m)\le\tfrac14,
+ \qquad \sum_i b_i^2\le1.
+$$
+
+Put $g=1_D-P$. Write $V$ for the sum of $(g(K)-g(K'))^2$ over unordered pairs of $k$-sets differing by a single exchange. For $|T|=t$ put $p(T)=(1-d(T)/H)^2$. We claim
+
+$$
+ |D|+\sum_T p(T)\le L_k-n-.99 V/k^2. \tag{2}
+$$
+
+Here and below decimals are exact rationals. Let $U_j$ take a function on $j$-sets to its subset sums on $(j+1)$-sets. Counting exchanges gives
+
+$$
+ U_j^* U_j=U_{j-1}U_{j-1}^*+(2k-2j)I.
+$$
+
+Put $B=U_k^*U_k$, $R=k(k+1)$, $s=k(k-1)$ and $\mu=(k-1)(k-2)$. The diagonal of $B$ is $k$ and off the diagonal it is the adjacency matrix. Thus $V=\langle g,(RI-B)g\rangle$, and by counting neighbors $B$ acts by $R$ on constants and $s$ on centered point indicators. Also $U_{k+1}U_k1_D=2d$ on $t$-sets, so
+
+$$
+ 4\sum_T d(T)^2=\langle 1_D,B(B-2I)1_D\rangle .
+$$
+
+On vectors perpendicular to the affine span at rank $j$ one has $\|U_j v\|^2\le(j-1)(2k-j-2)\|v\|^2$ for $1\le j\le k$. Indeed both incidence maps preserve the affine spans by counting, and thus also their orthogonal complements. At rank 1 the complement is zero. At each step the bound on $U_{j-1}$ gives the same squared-norm bound on its adjoint by Cauchy, and the commutator adds $2k-2j$. In particular $\|Bg\|^2\le\mu\langle g,Bg\rangle$. Since $s(s-2)\ge R(\mu-2)$, the contribution of $g$ to the last display is at most $s(s-2)\|g\|^2-(\mu-2)V$. Adding the two affine parts gives
+
+$$
+\begin{aligned}
+4\sum_T d(T)^2
+ &\le [s(s-2)+(R(R-2)-s(s-2))m]|D|-(\mu-2)V\\
+ &\le Rs|D|-k(k-3)V .
+\end{aligned}
+$$
+
+Expand $p$ using $\sum_T d(T)=\binom{k}{2}|D|$ and $Rs=4H\binom{k}{2}$. The left side of (2) is at most $N_t+2|D|/(k+1)-k(k-3)V/(4H^2)$, proving (2) since $N_t+N/(k+1)=L_k-n$.
+
+We also need
+
+$$
+ 240 L_2\le V. \tag{3}
+$$
+
+On a selected face with $l_Y\ge2$ let $z=z_Y$ and $m'=k+1-z$, so $z\ge3$, $m'\ge2$. The $zm'$ exchanges between present and absent $k$-subsets of $Y$ have mean cost at least $(1-\sqrt{1/z+1/m'})^2$: by Cauchy the absolute mean difference of projection coefficients is at most the square root, and we apply Jensen. Also $zm'/l_Y\ge\max(z,2m'/z)$. Here are bounds for their product:
+
+* If $z\le50$, then $m'\ge65487$ and the mean cost is at least $.17$.
+* For $50\le z\le4000$, $m'\ge61537$, the mean cost is at least $.73$ and $\max(z,2m'/z)\ge\sqrt{2m'}\ge350$.
+* If $z\ge4000$, the mean cost is at least $.08$ and $zm'/l_Y\ge4000$.
+
+Each product is at least $240$. Each exchange has unique union $Y$, proving (3).
+
+## 3. Bounds from the top and the bottom
+
+Take a uniform maximal chain. Let $T,X$ be its $t$-set and face. Let $\mathcal U$ be a hit on any member of size at least $k+3$, and set
+
+$$
+ u=n\Pr(\mathcal U),\quad W=n\Pr(\mathcal U,X\in F),\quad
+ \tau(T)=\Pr(\mathcal U\mid T).
+$$
+
+The following bound is where we need the high ranks. Later we use only the bound, the support property below it, and the two incidence identities in §4.
+
+$$
+ |F_{\ge t}|-\sum_T p(T)\le
+ \lambda u-2W+\sum_{T\in F_t}(1-\tau(T))\,2d(T)/H. \tag{4}
+$$
+
+Give each hit of rank $j\ge t$ weight $N_j$ and subtract $N_t p(T)$. Off $\mathcal U$ use $1-p\le 2d/H$. On $\mathcal U$ condition on the highest hit $A$, of size $a$. Below it the chain is uniform. The highest hit costs at most $N_{k+3}\le\lambda n$. Charge also $2n$ if $X\in F$. After using $-p\le-1+2d/H$, the remaining positive terms cost at most $N_t/a$ per proper submember of $A$:
+* For ranks $t\le j<a$ this follows from $N_j/\binom a j\le N_t/a$.
+* For rank $k+1$ the cost is $2n/\binom a{k+1}$.
+* For rank $k$ the shadow term costs $2N_t\binom t2/(H\binom a k)$ by filling.
+
+The latter two costs divided by $N_t/a$ are maximal at $a=k+3$, where the ratios are $4/(k-1)$ and $12/(k(k+1))$. Temperance allows at most $a$ charges, paid by the term $-N_t$. This proves (4). In particular $0\le\tau\le1$, and if $\tau(T)>0$, every face in $T$ containing a member is selected by filling.
+
+Define $L$ and $M$ by counting pairs $(S,Y)$ with $Y$ free, $S\subset Y$ of size $r$, dividing each count by $H$. For $L$ require $S$ to contain a member but not be a low; for $M$ require $S$ to be a low. Then
+
+$$
+ |F_{\mathrm{deep}}|-|G|\le\lambda L+2.1e_0/k+2L_2/H. \tag{5}
+$$
+
+To see this take a uniform chain with consecutive ranks $S,C,Y$ of sizes $r,k,k+1$. Weight deep hits by $N_j$ at rank $j$, subtracting $N$ when $C\in G$. If $C\notin D$ there is no hit. If $C\in G$, then $Y$ is free by filling and intersection. Given $S,C,Y$, the expected number of deep hits is at most two and at most one if $S$ is a low: condition on the highest hit up to $S$, of size $a$, and each of its at most $a$ proper nonempty submembers has probability at most $1/a$. Each hit costs at most $N_t$. Thus positive excess can only occur on the pairs counted by $L$, and costs at most $(2N_t-N)L/n\le\lambda L$. The two binomial ratios used here and in (4) follow from $N_{j+1}/N_j=(2k-j)/(j+1)$.
+
+For $C\in F_k$ and $Y$ free, condition only on $C,Y$. Each deep member in $C$ costs at most $N_t/\binom{k}{2}$ since $N_j/\binom{k}{j}$ increases up to $j=k-2$. There are at most $k$, giving a total at most $2N_t e_0/((k-1)n)$. A forced $Y$ contains no member. On selected $Y$ drop the condition on $C$. If there is a deep member, filling implies $l_Y\ge2$. Each deep member now costs at most $N_t/\binom{k+1}{3}$ and there are at most $k+1$. Their sum is at most $2N_t l_Y/H$. This proves (5).
+
+## 4. Paying for missing faces
+
+For every selected $T$ choose $d(T)$ distinct missing faces inside it, possible by filling and temperance. Give each two tokens worth $(1-\tau(T))/H$ apiece, accounting for the sum in (4). A chosen free face is of type $e_1$ by filling.
+
+For a low $S$ call $a\notin S$ a witness if $S+a$ contains another low. Put $w(S)$ equal to the number of witnesses capped at two. For a chosen forced face $X=T-i$, put $S=X^c=T^c+i$. Take $w(S)$ tokens as witness charges and the other $2-w(S)$ as endpoint charges. We first price the free-face and witness charges jointly with $\lambda u$.
+
+Write $a(S)=\sum_{i\in S}\tau(S^c+i)$ for any $r$-set $S$. Since the event above $T$ is independent of the lower chain given $T$,
+
+$$
+ \sum_{|X|=k+1} a(X^c)=ru,\qquad
+ \sum_{X\in F_{k+1}} a(X^c)=rW .
+$$
+
+Distribute $\lambda u$ accordingly. A selected face contributes just its high weight, summing to $\lambda W$. A free face of type $e_0$ contributes zero by the support property in (4). For type $e_1$ we pay at most $\lambda a/r+2(r-a)/H\le\lambda$ per face, where $a=a(X^c)$, since $2r/H\le\lambda$.
+
+For a forced face put $a=a(S)$, $w=w(S)$, and let $J=J(S)$ count selected faces whose unique low is $S$. Among the $H$ faces above $S$, those extending by at least one witness are excluded from $J$. One witness excludes $k$ choices; two exclude $2k-1$. Hence $rw\le H-J$. Its high and witness payments together are at most
+
+$$
+ \lambda a/r+(r-a)w/H\le
+ \lambda\big((H-J)/H+Ja/(rH)\big)+(1-\lambda)rw/H. \tag{6}
+$$
+
+There are three sums to bound. First, $\sum_S(H-J(S))=HM+L_2$ over lows: every face containing a low is selected or free. Second,
+
+$$
+ \sum_S J(S)a(S)\le H(rW+e_1). \tag{7}
+$$
+
+Indeed fix a selected $Y$ with unique low $S$ and choose $j\in Y\setminus S$. For each $i\in S$ send the term $\tau(T)$, $T=S^c+i$, to the distinct $r$-set $E=S-i+j$ inside $Y$. It is not a low and $E^c+j=T$. If $E^c$ is selected, the term is covered by $a(E)$; otherwise a positive term requires $E^c$ to be free of type $e_1$, and is covered by 1. Each $E$ belongs to just $H$ possible $Y$, yielding (7).
+
+Third,
+
+$$
+ \sum_S w(S)\le 10e+6L_2/k. \tag{8}
+$$
+
+For a low with at least $k/2$ witnesses, at least $k^2/4$ extensions to a face add a witness. Each free face counts at most $H$ such lows, and selected faces count at most $L_2$ in total. For one to fewer than $k/2$ witnesses, at least $k/2$ extensions add one witness and one nonwitness. In each, the omitted pair has a degree-one endpoint in the low graph: deleting the witness leaves only the original low. Thus each free face counts at most $k+1$ such lows, and selected faces count at most $L_2$ in total. Add both bounds and use $w\le2$.
+
+Put $x=1/k$, $\sigma=L_2/k^2$. By (6)–(8), $1/r\le2.1x$ and $r/H\le2x$, the entire forced-face cost before endpoint charges is at most
+
+$$
+ \lambda(M+2\sigma+W+2.1x e_1)+6x(20xe+12\sigma). \tag{9}
+$$
+
+## 5. Endpoint charges
+
+For each chosen forced face $T-i$ split the remaining tokens evenly between the $d=d(T)$ members $K\in D$ in $T$. Fix one such $K$, write $T=K+a+b$, and note $i\in K$ since $K$ meets $S=T^c+i$. Put $Z=K^c+i$, so $S=Z-a-b$. In the graph of lows on $Z$ the edge $ab$ has at least $2-w(S)$ degree-one endpoints: if $a$ has degree greater than one then $b$ is a witness, and conversely with the roles exchanged. Count **all** degree-one endpoints, each at price $1/(Hd)$, dropping the factor $1-\tau(T)$. For fixed $K,i$ each counted endpoint determines its unique incident edge and hence $T$; also $Z-a\in D$ for any counted endpoint $a$.
+
+The face $Z$ contains a low, so is selected or free of type $e_0$. On a free $Z$ mark all points $i$ with $(Z-i)^c\in D$ and let $m$ count marks. Every low edge avoids every mark by intersection. Each mark determines $K$; hence at most $m(k+1-m)$ charges occur. Let $Q$ sum $m(k+1-m)/H$ over these free hit faces. Then
+
+$$
+ Q\le .51e,\qquad L+M+Q\le e_0. \tag{10}
+$$
+
+Indeed the first follows by maximizing a quadratic. For the second, each omitted pair comprising a mark and a nonmark gives an $r$-subset of $Z$ disjoint from a member of $D$, hence containing no member and counted in neither $L$ nor $M$.
+
+It remains to pay for selected $Z$. Let $c_K$ be the sum of $1/d$ per such endpoint at $K$. We prove
+
+$$
+ 2\sum_{K\in D} c_K\le .962 V. \tag{11}
+$$
+
+For fixed $K,i$, the raw count before division by $d$ is at most $\min(z_Z,2l_Z)\le 2(k+1)/3$, by the unique-endpoint observation and temperance. Thus the raw count per $K$ is at most $.67 k^2$. For fixed $T,K$ the cost after division by $d$ is at most two, by the choice of exactly $d$ missing faces.
+
+For $a\notin K$ put $z_a=d(K+a)$ and let $q$ count rows with $z_a\le(k+1)/2$. Every selected $T=K+a+b$ uses two such rows. Indeed $z_a\le d(T)$, and the $z_a$ middle sets inside $K+a$ force $K+a$ and $z_a$ distinct further faces inside $T$ by filling, so $z_a+1+d(T)\le k+2$. In particular $c_K\le q(q-1)$.
+
+Call a row *tiny* if $z_a\le2$. Let $h$ count these rows and let $R$ count pairs $(a,i)$ with $a\notin K$, $i\in K$, $(K-i+a)^c\in D$. Every raw endpoint has a distinct such label since $Z-a=(K-i+a)^c$. Write $C=c_K$ and let $s$ be the part of $C$ from $d(T)\le2$. Then
+
+$$
+ s\le\min(h^2,.67k^2,R),\qquad 3C\le2s+R .
+$$
+
+Indeed both extending rows of a top of divisor at most two are tiny, and the remaining tops receive the discount $1/d\le1/3$. Put $S=kh+.925R$. We claim
+
+$$
+ 2C\le .935 S,\qquad 2C\le .73 S\quad\text{if }h\le k/2 . \tag{12}
+$$
+
+Use $s\le.82kh$ by splitting at $h=.82k$, or $s\le.5kh$ in the second case. For $(u,t)=(.935,.82)$ or $(.73,.5)$ the inequalities $(2-.925u)t\le u$ and $.925u\ge2/3$ give (12) from $s\le tkh$ and $s\le R$.
+
+Allocate a budget $E_K$ of gradient energy to $K$:
+
+* $.075$ of each primary exchange $K\to K-i+a$ in an eligible row with absent destination;
+* $.925$ of each such primary exchange in a tiny row, and $.925$ of each mirror exchange $(K-i+a)^c\to K^c$ counted by $R$ for which $z_{K^c+i}>2$.
+
+All exchanges go from present to absent by intersection. Each group separately uses any edge at most once over all $K$: a primary recovers $K$ from its source and a mirror from its target, and in the second group their unions are separated by the threshold on $z$. Thus $\sum E_K\le V$.
+
+We show $2C\le .962 E_K$. For $q<2$ this is immediate. For $2\le q\le620$ choose a uniform eligible row and a uniform absent destination within it (at least $k/2$ choices). The absolute mean projection difference is at most $1/\sqrt q+\sqrt{2/k}$ by Cauchy. By Jensen the eligible primary cost alone is at least $kq/2$ times $.08$ for $q<20$, or times $.59$ for $q\ge20$. Even its $.075$ share suffices since $2q^2\le .962\cdot.075\cdot(kq/2)$ times the respective factor.
+
+For $q\ge620$ the total allocated edge weight is at least $S+.0375k(q-h)-3k$: each tiny row has at least $k-1$ primary exchanges, other eligible rows at least $k/2$, and at most two mirrors per $i$ are lost. The weighted sum of squared coefficient differences is at most $4k$, since each class costs at most $\sum_{a\notin K,i\in K}2(b_a^2+b_i^2)\le2k$. Apply $(1-v)^2\ge(1-\epsilon)-(1/\epsilon-1)v^2$ to each exchange.
+
+* If $h\ge k/2$, take $\epsilon=.02$, obtaining $E_K\ge.98 S-199k$. Here $(.962\cdot.98-.935)S\ge.962\cdot199k$ by $S\ge k^2/2$.
+* Otherwise take $\epsilon=.20$. Then $E_K\ge.80S+.03k(q-h)-18.4k$. Since $S\ge kh$, the margin $(.962\cdot.80-.73)S+.962\cdot.03k(q-h)$ is at least $.962\cdot.03kq\ge.962\cdot18.4k$.
+
+Thus (12) gives the desired bound. Summing proves (11). The formal proof uses the same weighted exchanges with a slightly different subdivision of the numerical cases.
+
+## 6. Conclusion
+
+Write $v=V/k^2$. From (11) and $H\ge k^2/2$ the selected endpoint payment is at most $.962v$. Add (4) and (5), using the selected and free face prices $\lambda W+\lambda e_1$, the forced price (9), and $Q$ for the remaining free endpoints. The coefficient of $W$ is $2\lambda-2\le0$. Split $Q=\lambda Q+6xQ$ and apply (10). The total right side is at most
+
+$$
+ (\lambda+2.1x+6x\cdot.51+120x^2)e
+ +(2\lambda+4+72x)\sigma+.962v\le e+.99v,
+$$
+
+where the last inequality uses (3). By (1) and (2) we obtain $|F|\le L_k$, as claimed.
+
+---
+
+## Earlier bounds and small dimensions
+
+We give the earlier arguments independently here, restarting notation and equation numbers.
 
 Let $n=2k$ and $N_j=\binom{n}{j}$. A family is **temperate** if each member $A$ contains at most $|A|$ other members. [Petr and Turek, Conjecture 1.7](https://arxiv.org/abs/2406.18437v2) ask whether the largest intersecting temperate family has size
 
@@ -8,7 +235,7 @@ $$
 
 **Theorem.** If every member has size **at least** $k$, the maximum is $L_k$, for every $k\ge2$. In fact, the upper bound only needs temperance and the condition that at most half the $k$-sets are used. With **no restriction on member sizes**, the exact maxima for $k=2,3,4$ are $7,26,98$. The same upper bound holds if at most one member lies below rank $k$ (see the deficit estimate below).
 
-The unrestricted problem for $k\ge5$ is not settled here. [Williams](https://arxiv.org/abs/2609.24747) studied ranks $k,k+1,k+2$. The point of the upper-half argument below is that the same quadratic in the $k$-shadow still pays for **all** larger ranks, not just rank $k+2$.
+[Williams](https://arxiv.org/abs/2609.24747) studied ranks $k,k+1,k+2$. The point of the upper-half argument below is that the same quadratic in the $k$-shadow still pays for **all** larger ranks, not just rank $k+2$.
 
 ## The construction
 
@@ -122,7 +349,7 @@ The checker generates uncoloured graphs by adding one vertex with every possible
 
 The upper-tail estimate (1) counts **missing** $(k+1)$-sets as available budget. In an unrestricted family such a set can be absent precisely because its $(k-1)$-complement is present. Counting both the budget and that lower member would double-count the same slot. This is why the upper-half proof alone does not give the unrestricted result.
 
-## Formalized scope
+## Formalized scope of the earlier results
 
 [Conjectures.PetrTemperateIntersecting](../../lean/Conjectures/PetrTemperateIntersecting.lean) uses finite sets and the source definitions of intersection and temperance. In the namespace `PetrTemperateIntersecting`:
 

@@ -50,7 +50,7 @@
     },
     {
       "slug": "petr-temperate-intersecting",
-      "title": "Petr–Turek temperate intersecting families (upper-half proof and exact n <= 8)",
+      "title": "Petr–Turek Conjecture 1.7 (temperate intersecting families): exact unrestricted maximum for all k >= 65536 and k <= 4",
       "verdict": "partially_proved",
       "status": "✅",
       "date": "2026-11-27",
@@ -63,13 +63,15 @@
         "url": "https://arxiv.org/abs/2406.18437v2",
         "target": "Conjecture 1.7"
       },
-      "summary": "Proves the sharp lightning upper bound L_k = (1/2) binom(2k, k) + binom(2k, k+1) + binom(2k-1, k+2) for every k >= 2 across the entire upper half of the Boolean cube (whenever at most one member has size < k), establishes an O(N_k / k^2) additive bound on the four central ranks (k >= 6), and proves analytically (without brute-force search) that the unrestricted maxima on [4], [6], [8] are 7, 26, 98, all formalized end-to-end in Lean 4 (PetrTemperateIntersecting.upper_half, upper_half_attained, deficit, four_ranks, small_exact). Unrestricted k >= 5 remains open.",
+      "summary": "For every integer k >= 65536, the maximum size of an intersecting temperate family on [2k], with no restriction on member sizes, is exactly L_k = (1/2) binom(2k, k) + binom(2k, k+1) + binom(2k-1, k+2), attained by the Petr–Turek lightning construction (PetrTemperateIntersecting.unrestricted_weighted_exact, formalized end-to-end in Lean 4 with zero sorry). Also proves the exact unrestricted maxima for k = 2, 3, 4 (7, 26, 98), the sharp upper-half bound for every k >= 2 (allowing at most one member of size < k), and a four-rank additive bound for k >= 6. The unrestricted range 5 <= k < 65536 remains open.",
       "proof_file": "results/petr-temperate-intersecting/PROOF.md",
       "source_file": "results/petr-temperate-intersecting/SOURCE.tex",
       "verify_script": "results/petr-temperate-intersecting/verify.py",
-      "lean_file": "lean/Conjectures/PetrTemperateIntersecting.lean",
-      "lean_theorem": "PetrTemperateIntersecting.upper_half",
+      "lean_file": "lean/Conjectures/PetrWeightedFinal.lean",
+      "lean_theorem": "PetrTemperateIntersecting.unrestricted_weighted_exact",
       "lean_supporting_theorems": [
+        "PetrTemperateIntersecting.unrestricted_weighted",
+        "PetrTemperateIntersecting.upper_half",
         "PetrTemperateIntersecting.lightning_lower_bound",
         "PetrTemperateIntersecting.upper_half_attained",
         "PetrTemperateIntersecting.deficit",
@@ -493,7 +495,7 @@
     },
     {
       "slug": "marcus-de-oliveira",
-      "title": "Marcus–de Oliveira 1973 determinantal conjecture: universal U(4) to SO(4) reduction, all-order one-outlier & rank-excess-2 theorems, and exact compound-polytope obstructions",
+      "title": "Marcus–de Oliveira 1973 determinantal conjecture: all-order one-outlier & rank-excess-2 theorems, independent U(4) to SO(4) reduction, and unitary compound-polytope certificates",
       "verdict": "partially_proved",
       "status": "🟢",
       "date": "2026-11-28",
@@ -502,7 +504,7 @@
         "paper": "Derivations, Plücker relations, and the numerical range (Indiana Univ. Math. J. 22, 1972/73); Normal matrices (Linear Multilinear Algebra 12, 1982); A class of normal dilation matrices affirming the Marcus-de Oliveira conjecture (Rodtes, 2020)",
         "target": "Marcus–de Oliveira Determinantal Conjecture: det(A + B) in conv{prod_i (a_i + b_{sigma(i)})}"
       },
-      "summary": "Six-pillar structural advance on the 1973 Marcus–de Oliveira Determinantal Conjecture (MOC): (A) proves MOC for all n when sigma(A) lies on a generalized circle and sigma(B) has at most one outlier off a second generalized circle — settling n = 4 whenever either spectrum is concyclic (including Hermitian A + arbitrary normal B) and extending Shitov (2025) to Hermitian A + at most 4 nonreal eigenvalues of B for all n; (B) proves all-n rank-excess-2 (rank(A - cI) + rank(B + cI) <= n + 2, closing rank (4,4) at n = 6) and all n = 4 cross-spectral collisions; (C) proves the universal U(4) -> SO(4) simultaneous 70-minor real-chord reduction conv Delta_{U(4)}(a,b) = conv Delta_{SO(4)}(a,b) without constraining either spectrum; (D) certifies a continuous disjoint doubly-nonconcyclic n = 4 two-tetrahedron family over all U(4) via a 151-SOS rational atlas alongside 48-vertex Shor/P(delta) obstructions and escaped KKT saddles; (E) classifies collision-free singular boundaries with inward transverse Hessian for all n; and (F) computes the exact 82-facet Pi_4 polytope, sharp O(4) = U(4) Orbit-2 breach gamma approx -0.1348845 via 23-square Q(rho) SOS, Klein-four V_4 protection for all 4x4 complex Hadamard matrices, and Tao's 6x6 Hadamard 45-zero Pi_6 escape (exact l_inf distance 1/40) with positive spectral slices. Accompanied by a 13-module, 454-theorem Lean 4 helper/structural suite (including end-to-end Lean proofs of n = 4 collision, all-n PGL_2(C) invariance, V_4 Hadamard protection, Pi_4 facet witness, Tao 6x6 obstruction, and n = 4 arrowhead eigenbasis law) and exact zero-float verify.py across all 7 sections. The unrestricted conjecture remains open for n >= 4.",
+      "summary": "Six-pillar structural work on the 1973 Marcus–de Oliveira Determinantal Conjecture (MOC): (A) proves MOC for all n when sigma(A) lies on a generalized circle and sigma(B) has at most one outlier off a second generalized circle — settling n = 4 whenever either spectrum is concyclic and extending Shitov (2025) to Hermitian A + at most 4 nonreal eigenvalues of B for all n; (B) proves all-n rank-excess-2 (rank(A - cI) + rank(B + cI) <= n + 2, closing rank (4,4) at n = 6) and all n = 4 cross-spectral collisions; (C) gives an independent proof of the universal U(4) -> SO(4) simultaneous 70-minor real-chord reduction conv Delta_{U(4)}(a,b) = conv Delta_{SO(4)}(a,b); (D) certifies a continuous disjoint doubly-nonconcyclic n = 4 two-tetrahedron family over all U(4) via a 151-SOS rational atlas; (E) classifies collision-free singular boundaries with inward transverse Hessian for all n; and (F) computes the exact 82-facet Pi_4 polytope, sharp O(4) = U(4) Orbit-2 breach via 23-square Q(rho) SOS, Klein-four V_4 Hadamard protection, and Tao's 6x6 Hadamard 45-zero escape. Prior-art update (2026-12-12): no novelty is claimed for Theorem C or the real O(4)/6x6 Hadamard obstructions — Zheng (Oct 24, 2026, DOI:10.13140/RG.2.2.36790.25923, Thm 1.2) already states the simultaneous real-orthogonal squared-minor chord reduction and (Thm 1.1) claims full n = 4 MOC (not independently verified here); Holden (Sep 13, 2026, OpenProblemsInNLA Thm 7.2) established the real orthogonal Pi_4 obstruction gamma = -4 tau* (distinct from the unitary U(4) SOS certificate); Eriksson (Dec 8, 2026, ARR-2026-5B9HFZVHVM8NDS5N) gives related Tao 45-zero obstruction results. No reported replacement is known for all-order Theorems A and B. Accompanied by a 13-module Lean 4 helper suite and exact verify.py.",
       "proof_file": "results/marcus-de-oliveira/PROOF.md",
       "source_file": "results/marcus-de-oliveira/SOURCE.tex",
       "verify_script": "results/marcus-de-oliveira/verify.py",
@@ -719,7 +721,7 @@
       "slug": "stanley-jack-lr-positivity",
       "title": "Stanley's 1989 Jack Littlewood–Richardson positivity conjecture (Conjecture 8.3) for near-Pieri hooks with LR multiplicity at most 3, and Mickler's three-box window rule (Conjecture 3.3)",
       "verdict": "partially_proved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-11-28",
       "source": {
         "authors": "Richard P. Stanley (1989); Ryan Mickler",
@@ -728,7 +730,7 @@
         "url": "https://doi.org/10.1016/0001-8708(89)90015-7",
         "target": "Stanley Conjecture 8.3 (near-Pieri case); Mickler Conjecture 3.3"
       },
-      "summary": "Proves that g^lambda_{mu nu}(alpha) = <J_mu J_nu, J_lambda> (Stanley's alpha-scalar product, J normalized by [m_{1^n}] J = n!) lies in Z_{>=0}[alpha] whenever nu = (2,1^{m-2}) or (m-1,1), m >= 2, and the Schur LR multiplicity is at most 3, with no bound on |mu|, |lambda| or m; in particular Stanley's positivity holds without restriction for products by J_21, J_31 and J_211. Two vertical Pieri steps reduce g to positive hook products times a universal kernel K_t in indeterminate column heights and gaps; K_1..K_4 are expanded exactly (0, 59, 4,006 and 524,730 monomials, all with positive coefficients), and Jack duality handles the near-row case. Also proves Mickler's Conjecture 3.3: the 26-term three-box window rule holds as an identity of rational functions for all four spacing parameters and has weight zero. verify.py replays the kernels and cellwise Pieri checks with a corrupted-kernel control; Lean 4 proves only the supporting ring identities. General Stanley positivity, the strong single-diagram form, and Mickler's seven-parameter extension remain open.",
+      "summary": "Proves Stanley's 1989 Jack Littlewood–Richardson positivity conjecture for both near-Pieri hook families nu = (2, 1^{m-2}) and nu = (m-1, 1) whenever the Schur LR multiplicity satisfies c^lambda_{mu,nu} <= 3, with no bound on partition sizes — settling products by J_{21}, J_{31}, and J_{211} unconditionally — together with Mickler's Conjecture 3.3 (26-term three-box window rule for all four spacing parameters). Formalized end-to-end across 80 Lean 4 modules (StanleyJackNearPieri.Exchange.near_products, all_spacings, j211, j31; zero sorry), accompanied by exact 524,730-term K_4 verification in verify.py. General Stanley positivity and Mickler's later seven-parameter extension remain open.",
       "proof_file": "results/stanley-jack-lr-positivity/PROOF.md",
       "source_file": "results/stanley-jack-lr-positivity/SOURCE.tex",
       "verify_script": "results/stanley-jack-lr-positivity/verify.py",
@@ -737,6 +739,15 @@
         "StanleyJackNearPieri.twoColumnIdentity",
         "StanleyJackNearPieri.threeRookIdentity",
         "StanleyJackNearPieri.micklerWindowIdentity"
+      ],
+      "lean_file": "lean/Conjectures/StanleyJackNearProducts.lean",
+      "lean_theorem": "StanleyJackNearPieri.Exchange.near_products",
+      "lean_supporting_theorems": [
+        "StanleyJackNearPieri.Exchange.all_spacings",
+        "StanleyJackNearPieri.Exchange.j211",
+        "StanleyJackNearPieri.Exchange.j31",
+        "StanleyJackNearPieri.Exchange.small_lr",
+        "StanleyJackNearPieri.Exchange.small_row_lr"
       ]
     },
     {
@@ -788,7 +799,7 @@
       "slug": "balanced-arrays-uniform-matroid-real-rooted",
       "title": "Strict consecutive interlacing for four-column balanced arrays",
       "verdict": "partially_proved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-11-28",
       "source": {
         "authors": "Per Alexandersson",
@@ -796,10 +807,17 @@
         "url": "https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays",
         "target": "Balanced arrays of uniform matroids; stronger consecutive-row question in RealRooted issue 2005"
       },
-      "summary": "Consecutive balanced-array polynomials strictly interlace at every height for every cap in two, three and four columns. The newly settled case is interlacing for U_{2,4}, whose single-row real-rootedness was known. At every width d >= 2, the first two available roots strictly alternate; two explicit parameter sectors give full interlacing.",
+      "summary": "Proves strict consecutive-row root interlacing for all balanced binary arrays of width 2 <= d <= 4 across every height n >= 0 and admissible row cap 1 <= r <= d — closing the previously open U_{2,4} consecutive-row interlacing case — and proves strict interlacing of the first two available zeros (smallest moduli) for every width d >= 2, height, and cap. Formalized end-to-end across 81 Lean 4 modules via a torus/shell proof (BalancedArrays.through_four in U24All.lean and BalancedArrays.first_two in Corank.lean; zero sorry), alongside exact certificates in verify.py. Credits ProgramComputer's prior results (single-row U_{2,4} real-rootedness, corank-one and first-root interlacing, eventual bounds), Ding's rank-one theorem, and full-rank Schur–Szego composition. Unrestricted real-rootedness remains open.",
       "proof_file": "results/balanced-arrays-uniform-matroid-real-rooted/PROOF.md",
       "source_file": "results/balanced-arrays-uniform-matroid-real-rooted/SOURCE.tex",
-      "verify_script": "results/balanced-arrays-uniform-matroid-real-rooted/verify.py"
+      "verify_script": "results/balanced-arrays-uniform-matroid-real-rooted/verify.py",
+      "lean_file": "lean/Conjectures/BalancedArrays/U24All.lean",
+      "lean_theorem": "BalancedArrays.through_four",
+      "lean_supporting_theorems": [
+        "BalancedArrays.four_cap_two",
+        "BalancedArrays.first_two",
+        "BalancedArrays.corank_one"
+      ]
     },
     {
       "slug": "chatterjee-zhang-ramsey-chains",
@@ -1018,7 +1036,7 @@
     },
     {
       "slug": "ding-li-ruzsa-numbers-r-m-six",
-      "title": "Ruzsa numbers: uniform upper bound improved from 128 to R_m <= 96 for every positive integer m",
+      "title": "Ruzsa numbers: uniform upper bound improved from 128 to R_m <= 88 for every positive integer m",
       "verdict": "partially_proved",
       "status": "✅",
       "date": "2026-12-12",
@@ -1029,20 +1047,21 @@
         "url": "https://arxiv.org/abs/2606.11069v1",
         "target": "Uniform upper bound on Ruzsa numbers R_m (improving 128 to 96; Conjecture 2.3 predicts R_m = 6 for m >= 40)"
       },
-      "summary": "Proves the factor-three periodic transfer 2P <= m <= 4P => R_m <= 3 R_P and combines it with R_{8p^2} <= 32 (for prime p >= 11) to establish R_m <= 96 for every positive integer m, improving the uniform bound R_m <= 128 of Ding, Sun, and Zhao (arXiv:2607.06167v1, Theorem 1.1). Formalized end-to-end in Lean 4 (DingLiRuzsa.uniform96, zero sorry) with exact prime-ladder and digit-cap checks in verify.py. Conjecture 2.3 (R_m = 6 for m >= 40) remains open; the adjacent <= 72 bound is prose only.",
+      "summary": "Proves R_m <= 88 (ordered pairs including diagonal) for every positive integer m >= 1 via an asymmetric three-type lift over parabola slopes, improving Ding–Sun–Zhao's uniform bound R_m <= 128 (arXiv:2607.06167v1, Theorem 1.1) and our earlier R_m <= 96 bound. Formalized end-to-end in Lean 4 (DingLiRuzsa.uniform88 in DingLiRuzsaNumbersRMSix.lean, proving all cases including the elementary prime interval and lift profiles internally with zero sorry), with exact digit-cap verification in verify_88.py and verify.py. Conjecture 2.3 (R_m = 6 for m >= 40) remains open.",
       "proof_file": "results/ding-li-ruzsa-numbers-r-m-six/PROOF.md",
       "source_file": "results/ding-li-ruzsa-numbers-r-m-six/SOURCE.tex",
       "verify_script": "results/ding-li-ruzsa-numbers-r-m-six/verify.py",
       "lean_file": "lean/Conjectures/DingLiRuzsaNumbersRMSix.lean",
-      "lean_theorem": "DingLiRuzsa.uniform96",
+      "lean_theorem": "DingLiRuzsa.uniform88",
       "lean_supporting_theorems": [
+        "DingLiRuzsa.uniform96",
         "DingLiRuzsa.transfer",
         "DingLiRuzsa.localBound"
       ]
     },
     {
       "slug": "kettinger-moles-relative-davenport-monotonicity",
-      "title": "Kettinger–Moles relative Davenport monotonicity (Conjecture 2.16 and corrected Conjecture 2.17) for all finite abelian groups of exponent pq",
+      "title": "Kettinger–Moles relative Davenport monotonicity (Conjecture 2.16 & index >= 3 repair of 2.17) for exponent pq and higher-exponent A + C_m + C_q families",
       "verdict": "partially_proved",
       "status": "✅",
       "date": "2026-12-12",
@@ -1053,13 +1072,17 @@
         "url": "https://arxiv.org/abs/2605.17595v2",
         "target": "Conjectures 2.16 and 2.17 (settled for all finite abelian groups killed by pq, distinct primes, arbitrary ranks)"
       },
-      "summary": "Proves Conjecture 2.16 (d_alpha(G) >= d_beta(G) for beta in <alpha> in G/H) and a corrected form of Conjecture 2.17 (d_{g+H_2}(G) = d_{(g+H_2)\\(g+H_1)}(G) for [H_2:H_1] >= 3) for every finite abelian group G killed by pq (p != q prime, arbitrary ranks of both primary components), formalized end-to-end in Lean 4 (monotonicity and deletion, zero sorry). Notes the known G = H_2 = C_2 exception to unrestricted Conjecture 2.17 / Corollary 2.15; general group exponents remain open.",
+      "summary": "Proves Kettinger–Moles Conjecture 2.16 (d_alpha(G) >= d_beta(G) whenever beta in <alpha> in G/H) and the index >= 3 repair of Conjecture 2.17 (d_{g+H_2}(G) = d_{(g+H_2)\\(g+H_1)}(G) for [H_2:H_1] >= 3) end-to-end in Lean 4 for (1) every finite abelian group of exponent pq (distinct primes, arbitrary ranks; KettingerMolesRelativeDavenportMonotonicity.{monotonicity,deletion}) and (2) the higher-exponent family G = A + C_m + C_q where A is a finite p-group, m = p^{a+1}, c = d*(A) < m, and either q < p or c < p exp(A), together with exact singleton values pure_value (DavenportBeyondPQ.{monotonicity,deletion,pure_value}, zero sorry). Credits Skalba (1993, 1998) for rank-2 cyclic singleton values and TrureTuring #26879 (Nov 5, 2026) for the index-two deletion obstruction. General finite abelian groups remain open.",
       "proof_file": "results/kettinger-moles-relative-davenport-monotonicity/PROOF.md",
       "source_file": "results/kettinger-moles-relative-davenport-monotonicity/SOURCE.tex",
       "lean_file": "lean/Conjectures/KettingerMolesRelativeDavenportMonotonicity.lean",
       "lean_theorem": "KettingerMolesRelativeDavenportMonotonicity.monotonicity",
       "lean_supporting_theorems": [
-        "KettingerMolesRelativeDavenportMonotonicity.deletion"
+        "KettingerMolesRelativeDavenportMonotonicity.monotonicity",
+        "KettingerMolesRelativeDavenportMonotonicity.deletion",
+        "DavenportBeyondPQ.monotonicity",
+        "DavenportBeyondPQ.deletion",
+        "DavenportBeyondPQ.pure_value"
       ]
     },
     {
@@ -1215,7 +1238,7 @@
       "slug": "bapat-sunder-eigenvalue-ratio-remainder",
       "title": "Bounded error for the Bapat–Sunder eigenvalue ratio: (1/2) log n + O(1) (real) and log n + O(1) (complex)",
       "verdict": "proved",
-      "status": "⬜",
+      "status": "✅",
       "date": "2026-12-12",
       "source": {
         "authors": "Anonymous (Evidence Press 0.1.0-candidate, 2026) and Logan R. Chalmers",
@@ -1225,9 +1248,11 @@
         "url": "https://doi.org/10.5281/zenodo.24509057",
         "target": "Open Problems, Problem 1 (second-order term)"
       },
-      "summary": "Proves bounded O(1) error for the maximum Bapat–Sunder eigenvalue ratio over real and complex correlation matrices of order n: b_R(n) = (1/2) log n + O(1) (attained already at rank 3) and b_C(n) = log n + O(1) (attained already at rank 2), improving the O(log log n) lower-bound gap beyond Evidence Press's leading constants and settling Open Problem 1 of Evidence Press 0.1.0-candidate (DOI 10.5281/zenodo.24509057). Does not settle Open Problem 2 (the least order of a real counterexample, Chalmers §2), the exact additive constant, or a lower Omega(1) error.",
+      "summary": "Proves bounded O(1) error for the supremum Bapat–Sunder eigenvalue ratio b_K(n) = sup lambda_max(F_A) / per(A) over order-n correlation matrices — b_R(n) = (1/2) log n + O(1) and b_C(n) = log n + O(1) — with an end-to-end 3-module Lean 4 formalization covering both real and complex fields with genuine eigenvalues for all n >= 160000^2 (BapatSunder.eigen_two_fields in BapatSunderRatio.lean, importing BapatSunderCircles and BapatSunderFock; zero sorry). Prior-art attribution (2026-12-12): Zixuan He (Dec 3, 2026, Zenodo 24797752) already claims the unrestricted real bounded-remainder theorem with rank-3 witnesses, predating our Dec 12 work; no novelty is claimed on the real theorem. Rank assertions (rank 3 real / rank 2 complex) are written proof only, and Evidence Press Open Problem 2 (minimum real violation order) remains open.",
       "proof_file": "results/bapat-sunder-eigenvalue-ratio-remainder/PROOF.md",
-      "source_file": "results/bapat-sunder-eigenvalue-ratio-remainder/SOURCE.tex"
+      "source_file": "results/bapat-sunder-eigenvalue-ratio-remainder/SOURCE.tex",
+      "lean_file": "lean/Conjectures/BapatSunderRatio.lean",
+      "lean_theorem": "BapatSunder.eigen_two_fields"
     },
     {
       "slug": "daykin-r-wise-union-degree",
@@ -1276,7 +1301,7 @@
     },
     {
       "slug": "kourovka-20-21-verret-c12-a4-normal-subgroups",
-      "title": "Kourovka Notebook 20.21 (Verret): Every witness for C_12 and A_4 quotient compatibility requires a non-class-2 two-generator subgroup in L",
+      "title": "Kourovka Notebook 20.21 (Verret): both structural obstructions (non-class-2 subgroup in L and noncentral squares in K cap L) formalized in Lean 4",
       "verdict": "partially_proved",
       "status": "✅",
       "date": "2026-12-12",
@@ -1287,15 +1312,19 @@
         "url": "https://arxiv.org/abs/1401.0300v51",
         "target": "Problem 20.21: necessary structural obstructions on finite groups with isomorphic normal K, L and G/K = C_12, G/L = A_4"
       },
-      "summary": "Proves two structural obstructions for Kourovka Notebook Problem 20.21 (existence of a finite group G with isomorphic normal subgroups K, L such that G/K = C_12 and G/L = A_4). The ✅ Lean 4 badge covers the first headline theorem ONLY (Verret.required_pair): in every witness, some two elements of L generate a subgroup of nilpotency class > 2 (or non-nilpotent), via an explicit power-identity obstruction at a minimal 2-power order threshold. A second paper-only theorem proves that the intersection N = K cap L cannot have all squares central in N (with no exponent restriction). Existence of a witness remains unresolved.",
+      "summary": "Proves two necessary conditions on any finite witness G with isomorphic normal subgroups K ~= L and G/K ~= C_12, G/L ~= A_4: (1) some two elements of L generate a subgroup of nilpotency class > 2 (or non-nilpotent), via an explicit power-identity obstruction (Verret.required_pair); and (2) N = K cap L cannot have all its squares central in N — with no exponent restriction — via a direct descent avoiding quotient reductions (Verret.noncentral_square_of_quotients, producing x, y in K cap L with x^2 y != y x^2). Both obstructions are formalized end-to-end in Lean 4 with zero sorry. Unrestricted existence of a witness remains open.",
       "proof_file": "results/kourovka-20-21-verret-c12-a4-normal-subgroups/PROOF.md",
       "source_file": "results/kourovka-20-21-verret-c12-a4-normal-subgroups/SOURCE.tex",
       "lean_file": "lean/Conjectures/Kourovka2021Verret.lean",
-      "lean_theorem": "Verret.required_pair"
+      "lean_theorem": "Verret.noncentral_square_of_quotients",
+      "lean_supporting_theorems": [
+        "Verret.required_pair",
+        "Verret.noncentral_square"
+      ]
     },
     {
       "slug": "kourovka-21-130-sun-distinct-cyclic-sums",
-      "title": "Kourovka Notebook 21.130 (Z.-W. Sun): Distinct cyclic adjacent sums for every odd-size subset of a cyclic group, projection/even-gap criteria, and prime-order rainbow paths",
+      "title": "Kourovka Notebook 21.130 (Z.-W. Sun): distinct cyclic adjacent sums for every subset (size > 2) of every odd cyclic group",
       "verdict": "partially_proved",
       "status": "✅",
       "date": "2026-12-12",
@@ -1306,18 +1335,16 @@
         "url": "https://arxiv.org/abs/1401.0300v51",
         "target": "Problem 21.130: cyclic orderings with all adjacent sums distinct in odd-order finite abelian groups"
       },
-      "summary": "Proves density-free sufficient criteria for Z.-W. Sun's cyclic adjacent-sum conjecture (Kourovka Notebook 21.130) in finite odd-order abelian groups G, all formalized end-to-end in Lean 4: (1) every odd-size subset A (|A| > 2) admitting a homomorphism to Z/mZ with fibers of size <= 2 — in particular every odd-size subset of any cyclic group — has a cyclic ordering with all adjacent sums distinct, plus an orientation/short-fiber extension; (2) for even |A| = 2r separated by a cyclic projection, unequal opposite circular gaps across r - 1 pairs suffice; (3) in a prime cyclic group Z/pZ, any two distinct elements of an even-size subset can be prescribed as endpoints of a spanning path with distinct adjacent sums, so a single uniquely represented sum suffices for a cycle. The general conjecture remains open.",
+      "summary": "Proves the complete cyclic case of Z.-W. Sun's Kourovka Notebook 21.130 (Conjecture 3.3(i)): for every odd positive integer m, every subset A of Z/mZ of size n > 2 (arbitrary even or odd size, no density or spacing condition) admits a cyclic listing whose n adjacent sums, including the closing sum, are pairwise distinct, together with lifting along any homomorphism from a finite abelian group injective on A (SunOddCyclic.odd_cyclic and SunOddCyclic.of_projection in SunOddCyclicComposite.lean, building on SunEvenPrimeCycles.lean and SunCyclicSums.lean; zero sorry). Credits Ali Raza Jatoi (Dec 8, 2026, Zenodo 24961329, proving all odd abelian groups for sizes 3–8 and fixed size n when every prime factor exceeds 2^{n-1}), Muyesser–Pokrovskiy (Thm 6.9, near-full specialization), Mosahab, and Beals et al. Arbitrary noncyclic finite odd-order abelian groups remain open.",
       "proof_file": "results/kourovka-21-130-sun-distinct-cyclic-sums/PROOF.md",
       "source_file": "results/kourovka-21-130-sun-distinct-cyclic-sums/SOURCE.tex",
-      "lean_file": "lean/Conjectures/SunCyclicSums.lean",
-      "lean_theorem": "SunCyclicSums.cyclic_odd",
+      "lean_file": "lean/Conjectures/SunOddCyclicComposite.lean",
+      "lean_theorem": "SunOddCyclic.odd_cyclic",
       "lean_supporting_theorems": [
-        "SunCyclicSums.odd_of_at_most_two",
-        "SunCyclicSums.odd_of_orientation",
-        "SunCyclicSums.odd_of_short_fibers",
-        "SunCyclicSums.even_of_unequal_gaps",
-        "SunCyclicSums.prime_even_path",
-        "SunCyclicSums.prime_even_of_unique"
+        "SunOddCyclic.of_projection",
+        "SunEvenPrime.prime_cyclic",
+        "SunEvenPrime.of_projection",
+        "SunCyclicSums.cyclic_odd"
       ]
     },
     {
@@ -1362,7 +1389,7 @@
       "slug": "ramsey-multiplicity-tensor",
       "title": "Counterexample to Even-Zohar–Feinstein's Abelian-Cayley Optimality Suggestion for 4-Clique Ramsey Multiplicity (on the Same Group of Order 3072)",
       "verdict": "disproved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-12-12",
       "source": {
         "authors": "Chaim Even-Zohar and Noam Feinstein",
@@ -1371,10 +1398,12 @@
         "url": "https://arxiv.org/abs/2612.16697v1",
         "target": "Section 8 suggestion that W_3072 is optimal among all weighted Cayley graphs on Abelian groups"
       },
-      "summary": "Refutes the Section 8 optimality suggestion of Even-Zohar–Feinstein (arXiv:2612.16697v1) that W_3072 is optimal among weighted Cayley graphs on Abelian groups, even on the exact same Abelian group F_2^6 x Z/3 x F_2^4 of order 3072: constructs symmetric weighted Cayley graphs V_4 (order 3072, c_4(V_4) = 679433162988741019/22543424343244800000 < 0.030138863) and V_5 (order 6144, c_4(V_5) = 7863804753128183/260919263232000000 < 0.030138844) via codimension-two coset splits. Independently certifies c_4(W_3072(gamma, delta)) > 0.030138877991 for every (gamma, delta) in [0,1]^2 by exact symbolic polynomial enumeration, Hessian convexity, and rational tangent-plane lower bound in verify.py (with corrupted-witness rejection). Does not challenge Proposition 22's narrower orthogonal-splitting optimality or claim an unrestricted c_4 record (unrestricted step-graphon candidates on Tao's 89a page, such as G. Du ~0.030138830123 and Iqbal ~0.030138835536, are not weighted Cayley graphs).",
+      "summary": "Disproves Even-Zohar and Feinstein's §8 Abelian-Cayley optimality suggestion (arXiv:2612.16697v1) for 4-clique Ramsey multiplicity: constructs symmetric weighted Cayley graphs V_4 on the same order-3072 group F_2^6 x Z/3 x F_2^4 (c_4(V_4) < 0.030138863) and V_5 on order 6144 (c_4(V_5) < 0.030138844), both strictly beating every W_3072(gamma, delta) on [0,1]^2 (> 0.030138877991) with exact independent random blow-up limits. Formalized end-to-end across 25 Lean 4 modules (RamseyTensor.counterexamples in RamseyMultiplicityTensor.lean; zero sorry) alongside exact verification in verify.py. Does not challenge restricted orthogonal-splitting optimality (Prop. 22) or beat unrestricted non-Cayley step-graphon candidates (Du, Iqbal).",
       "proof_file": "results/ramsey-multiplicity-tensor/PROOF.md",
       "source_file": "results/ramsey-multiplicity-tensor/SOURCE.tex",
-      "verify_script": "results/ramsey-multiplicity-tensor/verify.py"
+      "verify_script": "results/ramsey-multiplicity-tensor/verify.py",
+      "lean_file": "lean/Conjectures/RamseyMultiplicityTensor.lean",
+      "lean_theorem": "RamseyTensor.counterexamples"
     },
     {
       "slug": "property-o-four-edges",
@@ -1437,7 +1466,7 @@
       "slug": "binder-vecchi-refined-hodge-roots",
       "title": "Binder-Vecchi Conjecture 1.5 (positive Koszul degrees): simple 3-connected rank-7 matroids failing log-concavity for ordinary refined Hodge-Poincare polynomials",
       "verdict": "partially_proved",
-      "status": "⬜",
+      "status": "✅",
       "date": "2026-12-12",
       "source": {
         "authors": "Kyle Binder and Lorenzo Vecchi",
@@ -1446,14 +1475,16 @@
         "url": "https://arxiv.org/abs/2609.15946v1",
         "target": "Conjecture 1.5: real-rootedness of refined Hodge-Poincare polynomials in positive Koszul degrees i >= 1"
       },
-      "summary": "For every prime power q >= 1024, constructs a simple, 3-connected rank-7 matroid on 2(q^4+q^2+q+1)+1 elements whose ordinary (underlined Bergman-fan, not augmented) refined Hodge-Poincare polynomials fail log-concavity at coefficient 2 simultaneously for every positive Koszul degree 1 <= i <= floor(q^2/8), hence fail real-rootedness for every fixed positive Koszul degree. Not the first disproof of literal Conjecture 1.5: degree zero (the Chow polynomial) was already refuted by Berczi-Coron-Eur-Li (arXiv:2610.17135v2, Theorem C), whose affine-spread truncation construction is extended here; simplicity is essential since nonsimple matroids lift degree-zero failures trivially. Written proof audited alongside exact checks in verify.py; lean/Conjectures/BinderVecchiRefinedHodgeRoots.lean (rank_seven) formalizes only the matrix-implication inequality, not the matroid geometry.",
+      "summary": "Refutes Binder–Vecchi Conjecture 1.5 (arXiv:2609.15946v1) for ordinary (underlined Bergman-fan) refined Hodge–Poincare polynomials at positive Koszul degrees in simple rank-7 matroids: (1) an end-to-end 11-module Lean 4 formalization (BinderVecchiRefinedHodgeRoots.Example.counterexample in Result.lean; zero sorry) constructs a simple rank-7 matroid via Frobenius graphs over F_{p^2} (p >= 2^{26}) whose exterior degree i = 1 polynomial fails log-concavity at coefficient 2 (not 3-connected in Lean); (2) an audited written proof + verify.py constructs simple 3-connected rank-7 affine-spread matroids failing log-concavity simultaneously for 1 <= i <= q^2/8. Credits Berczi–Coron–Eur–Li (Theorem C, degree 0) and Dushyant Rajput / AltSlate (Nov 28, 2026, AltSlate-Labs/binder-vecchi-disproof, Theorems 1–3, connected rank >= 7 and simple rank >= 9, leaving simple ranks 7–8 open).",
       "proof_file": "results/binder-vecchi-refined-hodge-roots/PROOF.md",
       "source_file": "results/binder-vecchi-refined-hodge-roots/SOURCE.tex",
       "verify_script": "results/binder-vecchi-refined-hodge-roots/verify.py",
       "lean_partial_file": "lean/Conjectures/BinderVecchiRefinedHodgeRoots.lean",
       "lean_partial_theorems": [
         "BinderVecchiRefinedHodgeRoots.rank_seven"
-      ]
+      ],
+      "lean_file": "lean/Conjectures/BinderVecchiRefinedHodgeRoots/Result.lean",
+      "lean_theorem": "BinderVecchiRefinedHodgeRoots.Example.counterexample"
     },
     {
       "slug": "kourovka-19-26-hamidoune-two-products",

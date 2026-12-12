@@ -17,8 +17,8 @@ For example, $q=1024$ gives one matroid on $2\,199\,025\,354\,755$ elements
 that works simultaneously for $i=1,\ldots,131072$. We make no assertion
 about minimal rank or about all positive indices of a single matroid.
 
-**Prior work.** Degree zero is exactly the Chow polynomial, so the literal
-conjecture already fails by [Bérczi–Coron–Eur–Li (BCEL), Theorem C](https://arxiv.org/abs/2610.17135v2).
+**Prior work & Lean scope.** Degree zero is exactly the Chow polynomial, so the literal
+conjecture already fails by [Bérczi–Coron–Eur–Li (BCEL), Theorem C](https://arxiv.org/abs/2610.17135v2). In addition, **Dushyant Rajput / AltSlate** (Nov 28, 2026, [AltSlate-Labs/binder-vecchi-disproof](https://github.com/AltSlate-Labs/binder-vecchi-disproof), Theorems 1–3) previously claimed simultaneous bounded positive Koszul ranges via parallel extensions in connected rank $\ge 7$ (not simple) and via direct sum with $U_{2,m}$ in simple rank $\ge 9$, explicitly leaving simple ranks $7$ and $8$ open (exact Python checks, not Lean). Here, the Lean 4 formalization (`Example.counterexample` in [`Result.lean`](../../lean/Conjectures/BinderVecchiRefinedHodgeRoots/Result.lean), 11 modules) certifies **only** exterior index $i = 1$ in simple rank $7$ via the Frobenius-graph construction below (**not** 3-connected in Lean), while the simultaneous $1 \le i \le q^2/8$ simple 3-connected rank 7 affine-spread theorem is an audited written proof.
 We use their affine spread matroid and the idea of truncating two copies.
 The issue for positive degrees is that monomials now carry exterior factors,
 and even large spaces of cycles could be lost to boundaries. We bound the
@@ -130,13 +130,9 @@ not the ordering of the commuting flat variables.
 
 Fix $i$ in the stated range (in particular $i\le D+1-7$), put
 $B=\binom{D}{i}$, and write $b_d$ for the coefficient of $x^d$ in
-$\underline{\mathsf H}_{N}^{i}(x)$. This is homology at monomial degree $d$
+$\underline{\mathsf H}^i_N(x)$. This is homology at monomial degree $d$
 and exterior degree $i$, internal degree $d+i$. More explicitly, put
-
-$$
-K_{i,d}=\mathbb Q[\underline{\Sigma}_N]_d\otimes\bigwedge^i\mathbb Q^D
-$$
-
+$K_{i,d}=\mathbb Q[\underline{\Sigma}_N]_d\otimes\bigwedge^i\mathbb Q^D$
 using the indicated dual basis. Write $P$ and $Q$ for the consecutive
 differentials
 
@@ -194,7 +190,7 @@ $$
 $$
 
 In fact let $w_\sigma$ be the arbitrary exterior $(i+1)$-vector at the
-degree $d-1$ monomial $\sigma$ of a preimage. Before restricting the
+degree $(d-1)$ monomial $\sigma$ of a preimage. Before restricting the
 wedge coordinates, the output at the selected monomial is
 
 $$
@@ -250,22 +246,177 @@ $c_0,c_1,c_2$ one has $c_1^2-2c_0c_2\ge0$: multiplication by $x-a$
 changes this expression to $c_0^2+a^2(c_1^2-2c_0c_2)$, starting with
 a constant. Taking $(c_0,c_1,c_2)=(b_1,b_2,b_3)$ gives a contradiction.
 
+## An independent construction for degree one (formalized)
+
+We give a second proof for the first positive Koszul degree. It still
+works in rank seven but **does not require a projective line packing**.
+Here and in the Lean theorem, the ground set can be any finite type (use
+a bijection to $[n]$). Fix a prime $p\ge 2^{26}$, put $K=\mathbb F_{p^2}$
+and write $f(x)=x^p$. There are ordinary points $(x,y)\in K^2$ and tips
+$[c]$ indexed by $c\in K$. A **beam** in $K$ is a set
+
+$$
+B(s,t)=\{x:f(x)=sx+t\}
+$$
+
+with at least two elements. Each pair of distinct abscissae determines
+exactly one beam by interpolation. Each beam has at most $p$ elements.
+Also $f(s)s=1$ and $f(t)=-f(s)t$, by applying $f$ twice and comparing
+coefficients at two distinct abscissae. Hence there are at most
+$(p+1)p$ beams by the polynomial root bound.
+
+Use the following planes:
+
+* a wall $B\times K$ over each beam;
+* a graph $y=a+bx+cf(x)$ together with $[c]$, for $a,b,c\in K$;
+* a stack $\{x\}\times K$ together with any one tip;
+* every triple with at least two tips.
+
+For two ordinary points over distinct abscissae let $y=A+Bx$ be
+their linear interpolant and $f(x)=sx+t$ the corresponding beam
+equation. Their planes are exactly the wall and the pencil
+
+$$
+y-(A+Bx)=c(f(x)-(sx+t))
+$$
+
+with the corresponding tips. A third point lies on all these planes
+(if ordinary and on both interpolants), or just one. For two distinct
+points over the same abscissa $x$, use all walls through that fiber
+and all stacks over $x$: again every third point is in all planes
+through the pair or just one. Two ordinary points and a tip lie on
+exactly one plane; the same holds for any triple with at least two tips.
+
+In particular, each pair is covered and adding a third point either
+imposes no condition or singles out a plane. Every plane is proper and
+contains a triple determining it (on a wall take two points of one
+fiber and a point of another). Put the line through a pair equal to
+the intersection of its planes. At least two planes pass through each
+pair, by adding a point outside the first plane. Thus any other pair on
+its line has the same line: each member of the first pair is in at least
+two planes through the second and therefore all of them. A plane is not
+contained in a line since it has a determining triple. These facts give
+the graded flat axioms for the empty set, points, lines, planes and top:
+rank strictly increases with proper inclusion, and adjoining a point
+outside a flat gives a least larger flat of the next rank. This is the
+simple rank-four matroid used in the second proof.
+
+For clarity, these axioms suffice without a representation theorem.
+Intersections are flats: starting at the empty flat, successively adjoin
+points in the intersection until it is exhausted. The resulting closure
+satisfies exchange since adjoining any new point of a one-rank extension
+gives that very extension. Chains obtained by successive adjunction show
+that the grading is matroid rank. The Lean structure `Flats`
+uses these axioms, including singleton flats and least extensions, and
+proves binary intersection closure. As above, take two copies and a
+coloop and truncate to seven. This gives a simple matroid on
+$2(p^4+p^2)+1$ points. The very same rank-sum argument also gives
+3-connectivity (not needed or asserted by the Lean theorem).
+
+### Checking the estimates
+
+Write $Z'$ for the number of comparable ordered flat pairs in this
+second rank-four example. Here is a redundant cover proving
+$Z'\le 256p^8$.
+
+* On a wall, lines are fibers or intersections with the graphs
+  $y=a+bx$ (tip omitted), so at most $p^2+p^4$ possibilities.
+  On a graph with its tip there are at most $(p+1)p+p^2$ lines:
+  intersections with walls and lines joining an ordinary point to the tip.
+  Both descriptions follow directly from the pencil. On stacks and
+  triples, just bound lines by ordered point pairs.
+* Thus for pairs ending at a plane, the number is at most
+
+$$
+\begin{aligned}
+ &(p+1)p(2+p^4+p^2+p^4)\\
+ &+p^6(2+1+p^2+(p+1)p+p^2)\\
+ &+p^4(2+1+p^2+(1+p^2)^2)+14(p^8+p^6)
+ \le 100p^8.
+\end{aligned}
+$$
+
+* For pairs ending strictly below a plane rank add at most
+  $1+2n_0+3n_0^2$ where $n_0=p^4+p^2$: a line containing a
+  designated point is recovered from that point and one more.
+  This totals at most $126p^8$. Pairs ending at the top add at most
+  that total plus one, by recording each proper flat paired with itself.
+
+Short flags are triples with one ordinary point and two tips, regarded
+as single planes. There are $s\ge p^8/4$ of these. Long flags consist
+of a graph, its intersection with a wall, and a marked ordinary point on
+that intersection. The graph recovers its three parameters by the tip
+and evaluation at zero and one. The intersection projects onto the beam.
+There are at least $p^3/2$ marked beams, since they cover $p^4-p^2$
+ordered pairs of distinct abscissae (first one marked) with at most $p$
+pairs per marked beam. Thus there are $t\ge p^9/2$ long flags.
+
+Take all ordered pairs of short flags or of long flags, combining them
+layerwise as in the first proof. Use only exterior degree one. In the
+**first** copy take all ordinary points with ordinate different from that
+of the graph at the chosen abscissa, or, for a short flag, different from
+the one listed ordinate. This gives $w=p^2(p^2-1)\ge p^4/2$ choices per
+flag pair, all outside its top. As before they give cycles. The ambient
+exterior dimension is now $D'=2n_0\le 4p^4$. The same compression by
+deletion gives
+
+$$
+s^2 w\le b_1+2sD',\qquad
+t^2 w\le b_3+6tZ'D',\qquad b_2\le 4(Z')^2 D'.
+$$
+
+Here we even allow all four bit pairs for the extra coloop. The stated
+prime bound gives $s\ge32$ and $t\ge96\cdot256p^8$. Consequently
+
+$$
+b_1\ge p^{20}/64,\qquad b_3\ge p^{22}/16,\qquad
+b_2\le 2^{20} p^{20}.
+$$
+
+Thus $b_2^2<b_1b_3$ since $p^2>2^{50}$. This proves nonsplitting by
+the same argument at zero.
+
 ## Verification scope
 
-The proof above uses only finite counts and rank bounds;
-it does not require computing the matrices. The companion Lean theorem
-`BinderVecchiRefinedHodgeRoots.rank_seven` proves the **finite matrix
-implication**, not an end-to-end matroid formalization. Its `FlagComplex`
-inputs are the two rational matrix pairs above in degrees one and three:
-list retained basis vectors first, take `left` and `right` to index their
-two flags, `wedge` their global wedge index, `erase` the deleted flag
-index, and `contract` the column functional just described. It assumes
-the complex, cycle and incoming entry identities, the degree-two size
-bound on $b_2$, and the low coefficient identifications including $b_0=0$.
-From these it proves the table compression and rank bound, the wedge
-estimate, the arithmetic from the flag formulas, strict failure of
-log-concavity and nonsplitting over $\mathbb R$. The finite geometry,
-flag enumeration and identification with the actual Koszul complex
-are proved on paper. `python3 verify.py` independently checks the
-weak-pair expansion and the numerical bounds at $q=1024$, including
-a corrupted-count rejection test.
+`BinderVecchiRefinedHodgeRoots.Example.counterexample` is the Lean
+counterexample for **the second construction, index one**. It constructs
+the graded flats and both adjacent Koszul matrices, proves their product
+is zero and proves the rank formula for the dimension of the quotient
+of cycles by boundaries (`H₁`, `hodge`). More precisely,
+`Mon` uses multisets of nonempty proper flats with comparable support;
+`entry` is multiplication by a character in this basis. The incoming
+columns for a monomial use all ordered pairs of characters with alternating
+signs. This is a spanning list for the exterior square, so the image
+and hence the rank are unchanged. These are coordinate definitions; there
+is no appeal to a numerical rank oracle or to a toric comparison theorem.
+
+The theorem rules out a split polynomial with the prescribed sequence
+of dimensions and also proves nonsplitting for **every** cutoff retaining
+degrees zero through three. No bound on the degree, nor even a separate
+finite-support theorem for Koszul homology, is needed for this negative
+statement. It does not formalize the geometric comparison with singular
+cohomology, which is not part of the polynomial's Koszul definition.
+
+Here is also a direct check on paper that these coefficients vanish in
+high degrees. Filter by support size: the subspaces spanned by terms
+whose monomials use at least $k$ distinct variables form a subcomplex,
+since multiplication never decreases support. In the successive quotient
+for size $k$, each fixed chain of $k$ distinct flats contributes the
+ordinary Koszul complex of the restricted characters on the polynomial
+ring in those $k$ variables, shifted in monomial degree by $k$ (factor
+out the product of those variables). The rays of a strict chain are
+independent modulo the all-ones vector: compare coordinates on successive
+differences, including the nonempty complement. Thus a change of character
+basis makes the restricted sequence the variables followed by zeros.
+The variables form a regular sequence, so the resulting homology is
+supported only in monomial degree $k$, including the free exterior factor
+from the zeros. As $k\le6$, the long exact sequences in each fixed
+internal degree give vanishing for $d>6$ in rank seven. In particular
+the polynomial is among the finite cutoffs just discussed.
+
+The original `BinderVecchiRefinedHodgeRoots.rank_seven` remains a
+**matrix implication** for the stronger simultaneous range in the first
+construction. Its geometric and Koszul inputs for that range are proved
+on paper only. `python3 verify.py` checks the first construction's
+weak-pair expansion and the numerical bounds at $q=1024$, including a
+corrupted-count rejection test.

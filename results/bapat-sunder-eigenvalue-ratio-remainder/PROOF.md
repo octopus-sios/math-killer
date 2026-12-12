@@ -20,6 +20,8 @@ Evidence Press, 0.1.0-candidate (2026)](https://doi.org/10.5281/zenodo.24509057)
 order of a real violation, raised in
 [Chalmers, §2](https://arxiv.org/abs/2611.23269v2).
 
+> **Prior-art & Lean 4 scope note (2026-12-12):** **Zixuan He** (Dec 3, 2026, [Zenodo 24797752](https://zenodo.org/records/24797752)) already claims the unrestricted real bounded-remainder theorem $b_{\mathbb R}(n) = \tfrac{1}{2}\log n + O(1)$ with rank-three lower witnesses for all sufficiently large $n$, predating our Dec 12 work; **no novelty is claimed on the real theorem**. This entry provides an end-to-end **Lean 4 formalization** (`BapatSunder.eigen_two_fields` in [`BapatSunderRatio.lean`](../../lean/Conjectures/BapatSunderRatio.lean)) covering **both** real ($\gamma = 1/2$) and complex ($\gamma = 1$) fields with genuine eigenvalues for all $n \ge 160000^2$ (rank assertions and minimum real violation order are outside the Lean statement).
+
 EP proved the upper bounds with bounded error and the lower bounds
 with $O(\log\log n)$ error. We use its polynomial representation,
 equatorial lift and concentric circles. The change is to put $2j$ points
@@ -174,7 +176,7 @@ The product of the first $M$ forms is a nonzero constant times
 $u^M+\theta v^M$, $|\theta|=1$, since the ratios of the $v$ and $u$
 coefficients run over the $M$-th roots of unity. The other forms are
 $(c_i u+\overline{c_i}v)/\sqrt n+h$. Divide $P,Q_3$ by the same
-nonzero constant, the equatorial prefactor times $\prod_i (c_i/\sqrt{n})$.
+nonzero constant (the equatorial prefactor times $\prod_i c_i/\sqrt{n}$).
 The branches coming from $u^M$ are respectively
 
 $$
@@ -310,3 +312,156 @@ $$
 $$
 
 Substitution into (4) gives a ratio at least $L-O(1)$, as required.
+
+## Lean proof
+
+The Lean proof gives the following explicit version for $n\ge160000^2$:
+
+$$
+ \gamma\log n - (4\log 400 +120+288 e^{24})
+ \le b_{\mathbb K}(n) \le \gamma\log n + 5\gamma,
+ \qquad
+ \gamma=\begin{cases}1/2&\mathbb K=\mathbb R,\\1&\mathbb K=\mathbb C.\end{cases}
+$$
+
+In [BapatSunderRatio.lean](../../lean/Conjectures/BapatSunderRatio.lean)
+see `BapatSunder.eigen_two_fields`. The order is the natural number
+parameter **plus one**, and the field flag is $1$ for real, $0$ for complex.
+The supremum uses unit-diagonal Gram matrices in arbitrary finite dimension,
+with a real Gram representation required in the real case.
+The permanent sums over permutations, and row and column deletion use
+the complement enumerations obtained by swapping the deleted index with
+index zero and then omitting index zero. The definition of largest
+eigenvalue uses the coordinate eigenvector equation and comparison with
+every eigenvalue. The proof maximizes the Rayleigh quotient on the unit
+sphere, varies a single coordinate to obtain the eigenvector equation,
+and recovers a real eigenvector when needed. The rank assertions above
+are not part of the formal statement.
+
+### Upper bound by normal ordering
+
+[BapatSunderFock.lean](../../lean/Conjectures/BapatSunderFock.lean)
+works directly with the factorial inner product. Multiplication by
+$X_i$ has adjoint $\partial_i$; expanding on one linear factor gives
+the permanent recursion, hence (1). For the indicator bound let $f$ be
+the product of the $d$ forms in the chosen set, $h$ the remaining product.
+Write $M_g$ for multiplication by $g$. Define operators
+
+$$
+ A_0(f,g)=M_g M_f^*,\qquad
+ A_{k+1}(f,g)=\frac{1}{k+1}\sum_i A_k(\partial_i f,\partial_i g).
+$$
+
+Then $M_f^*M_g=\sum_{k=0}^d A_k(f,g)$. Indeed, for $k\ge1$,
+
+$$
+ A_k(X_i f,g)=A_k(f,g)\partial_i+A_{k-1}(f,\partial_i g)
+$$
+
+by the product rule and induction on $k$; at zero keep just the first
+term. Summing and inducting on $f$ now gives the identity by the product
+rule. For $g=f$, all terms are positive semidefinite by construction.
+Putting $a_k=\langle h,A_k(f,f)h\rangle$, the two sides of the
+indicator estimate become
+
+$$
+ \sum_i \|(\partial_i f)h\|^2=\sum_{k=0}^d k a_k
+ \le d\sum_{k=0}^d a_k=d\|fh\|^2 .
+$$
+
+Lean then uses a dual form of the nested-indicator argument. If $y_i$
+are nonnegative on a finite set of size $m$ and the sum over every
+$j$-element subset is at most $c\sqrt j-tj$, then
+
+$$
+ \sum_i y_i^2\le\sum_{j=1}^m (c(\sqrt j-\sqrt{j-1})-t)^2.
+$$
+
+Subtract the minimum $b$ and discard one new zero; the hypothesis
+persists with $t+b$. In expanding the squares back, use the whole-set
+bound on $2b\sum_i y_i$ and put back the missing nonnegative last
+square. Apply this separately to both signs of each component of the
+inner products of the marked vector $(Q_p)_p$ with the vectors obtained
+from the individual coordinate tests. The subset bounds at $t=0$ follow
+from the indicator estimate and Cauchy–Schwarz. This gives the same
+factors $2d_n,4d_n$ as before, with $d_n\le5/4+(\log n)/4$.
+
+### Discrete alternative to the integral estimates
+
+[BapatSunderCircles.lean](../../lean/Conjectures/BapatSunderCircles.lean)
+replaces the choice of radii, (2)'s logarithmic estimate and the analysis
+after (4). Here are the conventions linking its chart bound to (4).
+For $n\ge 160000^2$ let $N=\sqrt n$ and $J=\lfloor N/400\rfloor$.
+Use $400\le j\le J$, with
+
+$$
+ m_j=2j-1,\qquad d_j=1/\sqrt j+\sqrt{j/N},\qquad
+ R_j=jN/(N-j),\qquad B_j=(1-6d_j)/R_j .
+$$
+
+Since $d_j\le1/10$, place the points at $c=1/(B_j\xi)$ for all
+$\xi^{m_j}=1$. There are $S=J^2-399^2<n/2$ points. Keep the same
+test vectors and lifts. Take $(v,\gamma)=(1,1/2)$ over the reals and
+$(0,1)$ over the complexes. Then the factor and the multiplier of its
+omitted product are respectively
+
+$$
+ 1+B_j\xi w+(v/N)\xi^2 z,\qquad
+ x/c=\gamma B_j^2(1+v\xi^2).
+$$
+
+Thus these are exactly `factor` and `mark` in the file; the first variable
+is $z$, the second $w$. Since $m_j>2$, the sum of $\xi^2$ vanishes,
+and $\sum x/c=\sum |x|^2=\gamma\sum_j m_j B_j^2=L$. Joining two packets
+multiplies their products, applies the product rule to their marked
+sums and adds their gains. Hence `frame` gives $H,T,L$ from (4) with
+these new circles. The transfer argument only requires $n-S>S$ and
+the indicated forms and tests, not the old radii or even circle sizes.
+By (3), `energy n` is exactly the squared norm used in (4), since
+both degrees are at most $S$. The Lean inequality is
+
+$$
+ \frac{\mathrm{energy}_n(T)}{L\,\mathrm{energy}_n(H)}
+ \ge \gamma\log n - (4\log 400 +120+288 e^{24}).
+$$
+
+Lean works in three coordinates $u,v',h$ (the unused coordinate $v'$
+is zero in the complex vectors). Up to scaling, the forms on a circle are
+
+$$
+ \bar\xi u + v \xi v' + N B_j h,\qquad
+ x=\gamma B_j(\bar\xi+v\xi).
+$$
+
+For equatorial points $\xi^M=1$ the forms are $a u + v\bar a v'$,
+where $a=1-\bar\xi$ except at $\xi=1$, where $a=\mathrm i$.
+Then $\bar a=-a\xi$, giving the product proportional to
+$u^M-v(v')^M$. In real mode the coordinate swap followed by conjugation
+fixes every vector and hence gives real Gram entries. It also exchanges
+the two branches and preserves squared norms. The two supports are
+disjoint since $M>S$. Homogenization with horizontal scale $N$ turns
+the finite chart weights into the factorial weights in (1), with the
+factor $n/(n-k)$ on the marked side. The proof keeps the $h$ coordinate,
+then reindexes and normalizes to get a correlation matrix without
+changing the quotient.
+
+For the mechanism, majorize the square root of the weight of $z^a w^b$
+by $W_k=\sqrt{n^k k!(n-k)!/n!}$, where $k=a+b$. The running degree
+through block $j$ is at most $j^2$, so each additional degree on this
+block costs at most $R_j$ by $W_{k+1}/W_k=\sqrt{n(k+1)/(n-k)}$.
+Rotate all $\xi$ on the block by an auxiliary variable. Invariance
+under rotation by an $m_j$-th root kills all angular degrees strictly
+between $0$ and $m_j$. Price angular degrees at $t=1/d_j$; after
+subtracting the angular constant we gain $t^{-m_j}$ by averaging.
+For the product, the resulting coefficient budget is at most
+
+$$
+ \left(\frac{1+B_j R_j t+(v/N) R_j t^2}{t}\right)^{m_j}
+ \le (1-d_j)^{m_j}\le 24/j^2 .
+$$
+
+For the marked sum the corresponding bound costs at most a factor
+$m_j\gamma B_j^2(1+t^2)\le4$ more. On joining blocks the errors
+$T-LH$ obey the product rule too. This yields a uniform weighted
+coefficient bound for the full error, while $\sum_j d_j/j$ stays
+bounded, so that the gain loses only a bounded amount.

@@ -1,3 +1,5 @@
+> **Extension (2026-12-12, higher-exponent family in Lean 4):** Conjecture 2.16 and the index $\ge 3$ repair of Conjecture 2.17 are now also formalized end-to-end in Lean 4 for the higher-exponent family $G = A \oplus C_m \oplus C_q$ ($p \ne q$ primes, $A$ a finite $p$-group, $m = p^{a+1}$, $c = d^*(A) < m$, and either $q < p$ or $c < p\exp A$), together with `pure_value`: see [**PROOF_HIGHER_EXPONENT.md**](PROOF_HIGHER_EXPONENT.md) and [`DavenportBeyondPQ.lean`](../../lean/Conjectures/DavenportBeyondPQ.lean).
+
 # Relative Davenport monotonicity at exponent $pq$
 
 **Source.** Jared Kettinger and Grant Moles, [*Elasticity of Orders from the S-relative Davenport Constant*](https://arxiv.org/abs/2605.17595v2), Definition 2.4 and Conjectures 2.16–2.17. See [the source excerpts](SOURCE.tex).

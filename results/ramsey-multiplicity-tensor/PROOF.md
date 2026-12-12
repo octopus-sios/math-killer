@@ -96,3 +96,23 @@ P(\gamma,\delta)\ge P(u)-|P_\gamma(u)|-|P_\delta(u)| > 3072^3\frac{30138877991}{
 $$
 
 The last comparison uses exact fractions. Run `python3 verify.py` to reproduce the enumeration, Hessian bounds and comparison. A negative control transfers one numerator unit between two entries of a row and checks that the exact density test rejects the change.
+
+## Independent Lean verification
+
+The theorem [`RamseyTensor.counterexamples`](../../lean/Conjectures/RamseyMultiplicityTensor.lean) starts from independent edge colours on unordered pairs of blow-up vertices. It counts ordered quadruples of distinct vertices in both numerator and denominator, so the factors of $4!$ cancel. The proof of the limit then allows repeated **block labels**.
+
+Rather than importing the Python counts, Lean expands the edge sign $\chi=1-2p$. Let $M,T,C,H$ be the average products of signs on one edge, a triangle, a four-cycle and a four-clique, respectively, with uniform independent labels. Adding the two colours eliminates odd terms. Translation invariance makes the average sign on a pendant edge equal to $M$, giving
+
+$$
+32c_4(p) = 1 + 15M^2 + 12MT + 3C + H.
+$$
+
+The quadratic sign $q$ of the three binary pairs satisfies
+
+$$
+q(x)q(y)q(z)q(x+y)q(x+z)q(y+z)=q(x+y+z).
+$$
+
+This identity and the vanishing autocorrelation of $q$ at nonzero six-bit shifts reduce the expansion around the tensor base to sums over special rows.
+
+For the polynomial check, Lean evaluates nonnegative sums in $1-\gamma,1-\delta$ at $B,B^7$ with $B=2^{40}$. A monomial with exponents $i,j$ contributes to digit $i+7j$; degree at most six separates the digits, and evaluation at $1,1$ bounds every coefficient below $B$. The resulting identity holds for all real parameters. On the unit square the proof bounds the Taylor remainder at the same rational point as above by a nonnegative quadratic form.

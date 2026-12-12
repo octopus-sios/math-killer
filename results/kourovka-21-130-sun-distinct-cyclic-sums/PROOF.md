@@ -1,3 +1,5 @@
+> **Extension (2026-12-12, full odd cyclic case in Lean 4):** This result has been extended to **every subset of size $n > 2$ in every odd cyclic group $\mathbb{Z}/m\mathbb{Z}$** (arbitrary even and odd sizes, composite or prime $m$, plus injective projections from arbitrary odd-order abelian groups): see [**PROOF_ODD_CYCLIC.md**](PROOF_ODD_CYCLIC.md) (`SunOddCyclic.odd_cyclic` in [`SunOddCyclicComposite.lean`](../../lean/Conjectures/SunOddCyclicComposite.lean)) and the prime-order foundation [**PROOF_PRIME_EVEN.md**](PROOF_PRIME_EVEN.md) (`SunEvenPrime.prime_cyclic` in [`SunEvenPrimeCycles.lean`](../../lean/Conjectures/SunEvenPrimeCycles.lean)). Prior work includes Ali Raza Jatoi ([Zenodo 24961329](https://zenodo.org/records/24961329), sizes $3\text{–}8$ and large-prime-factor regime for all odd abelian groups) and Müyesser–Pokrovskiy (Theorem 6.9, near-full specialization).
+
 # Distinct cyclic adjacent sums via a cyclic projection
 
 **Partial solution of [Kourovka Notebook 21.130](https://arxiv.org/abs/1401.0300v51) (Z.-W. Sun).**

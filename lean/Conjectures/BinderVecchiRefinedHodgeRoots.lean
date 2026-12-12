@@ -1,3 +1,4 @@
+import Conjectures.BinderVecchiRefinedHodgeRoots.Result
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Algebra.Polynomial.Splits
 import Mathlib.Basic.Real.Basic
@@ -9,10 +10,17 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.NormNum
 
 /-!
-A finite matrix certificate for positive-degree refined Hodge polynomials.
-The geometric input and the identification of the selected Koszul rows are
-given in PROOF.md, not formalized here. The other coordinates and both
-differentials can have arbitrary size. We use ranks over ℚ throughout.
+Two results for ordinary positive-degree refined Hodge polynomials.
+
+* The imported `BinderVecchiRefinedHodgeRoots.Example.counterexample`
+  constructs a simple matroid by its graded flats and proves the failure
+  for index one, using the homology of the explicit Koszul matrices.
+* The `rank_seven` theorem below treats the stronger simultaneous range
+  of the first construction in PROOF.md. For that family only, the geometry
+  and identification of selected rows remain on paper. The other coordinates
+  and both differentials can have arbitrary size.
+
+All matrix ranks are over ℚ.
 -/
 
 namespace BinderVecchiRefinedHodgeRoots

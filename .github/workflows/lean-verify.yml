@@ -27,7 +27,7 @@ permissions:
 jobs:
   lean-verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -84,10 +84,10 @@ jobs:
         run: lake exe cache get
 
       - name: Build Lean modules (per-module, no monolithic import)
-        run: python3 scripts/replay_lean.py --build --timeout 1800
+        run: python3 scripts/replay_lean.py --build --timeout 2400
 
       - name: Per-batch axiom audit
-        run: python3 scripts/replay_lean.py --audit --jobs 2 --timeout 1800
+        run: python3 scripts/replay_lean.py --audit --jobs 2 --timeout 2400
 
       - name: Kernel replay via leanchecker
-        run: python3 scripts/replay_lean.py --replay --jobs 3 --timeout 1800
+        run: python3 scripts/replay_lean.py --replay --jobs 3 --timeout 2400

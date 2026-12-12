@@ -36,13 +36,13 @@ def rookCore {R : Type*} [CommSemiring R] (a s p : R) : R :=
   + s^3*p*(12*a+12) + p^2*(20*(a^2+1)+50*a)
   + s*p^2*(24*a+24) + 6*s^2*p^2
 
-private def early {R : Type*} [CommRing R] (a x : R) : R :=
+def early {R : Type*} [CommRing R] (a x : R) : R :=
   (x+a)*(x-1)*(x-a+1)
 
-private def late {R : Type*} [CommRing R] (a x : R) : R :=
+def late {R : Type*} [CommRing R] (a x : R) : R :=
   (x-a)*(x+1)*(x+a-1)
 
-private def idle {R : Type*} [CommRing R] (a x : R) : R :=
+def idle {R : Type*} [CommRing R] (a x : R) : R :=
   x*(x-a)*(x+a)
 
 /-- Polynomial identity after Vandermonde clearing, with the singleton
@@ -61,7 +61,7 @@ theorem threeRookIdentity {R : Type*} [CommRing R] (a b c : R) :
 /-- Integral interpretation of one printed window diagram. A true flag
 selects a lower hook in the original fraction, so on the last six boxes
 it selects the *upper* hook after clearing the norm. -/
-private def diagram {R : Type*} [CommRing R] (a x y : R)
+def diagram {R : Type*} [CommRing R] (a x y : R)
     (i j k l m n o p q r s t : Bool) : R :=
     (if i then y-a else y-1) * (if j then x+y-a else x+y-1) *
     (if k then x-a else x-1) * (if l then 1 else a) *
@@ -72,8 +72,9 @@ private def diagram {R : Type*} [CommRing R] (a x y : R)
 
 /-- Mickler, arXiv:2401.01582v3, Conjecture 3.3. Hook assignments
 in the source's array order; no fit to numerical coefficient values. -/
-def windowSum {R : Type*} [CommRing R] (a x y : R) : R :=
-  let D := diagram a x y
+def windowTable {R : Type*} [CommRing R]
+    (D : Bool → Bool → Bool → Bool → Bool → Bool →
+         Bool → Bool → Bool → Bool → Bool → Bool → R) : R :=
   let U := false
   let L := true
   7 * (D U U U U U U U U L U U L)
@@ -103,6 +104,9 @@ def windowSum {R : Type*} [CommRing R] (a x y : R) : R :=
         D U U U L U U U U L U L L +
         D U U U U U L L L L U U U)
 
+def windowSum {R : Type*} [CommRing R] (a x y : R) : R :=
+  windowTable (diagram a x y)
+
 /-- Multiply the windowed integral expression by the three content
 differences. It is exactly the Pieri numerator, with three corner hooks. -/
 theorem micklerWindowIdentity {R : Type*} [CommRing R] (a x y : R) :
@@ -111,7 +115,7 @@ theorem micklerWindowIdentity {R : Type*} [CommRing R] (a x y : R) :
       ((a+2)*(early a x*early a z*idle a y +
              late a x*early a y*idle a z + late a y*late a z*idle a x)
        - 3*a*idle a x*idle a y*idle a z) := by
-  dsimp [windowSum, diagram, early, late, idle]
+  dsimp [windowSum, windowTable, diagram, early, late, idle]
   ring
 
 end StanleyJackNearPieri
