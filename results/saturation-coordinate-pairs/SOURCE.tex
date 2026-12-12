@@ -1,0 +1,18 @@
+% Maria-Romina Ivan and Sean Jaffe
+% The Bounded-Linear Dichotomy Holds for all 4 Point Posets
+% https://arxiv.org/abs/2610.06527v1
+% Relevant preamble, definitions in Section 1, Conjecture 1
+% (attributed there to Keszegh, Lemons, Martin, Palvolgyi and Patkos),
+% and the target Conjecture 10 in Section 5.
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+We say that a poset $(\mathcal Q,\preceq)$ contains an \textit{induced copy} of a poset $(\mathcal P,\preceq')$ if there exists an injective order-preserving function $f:\mathcal P\rightarrow\mathcal Q$ such that $(f(\mathcal P),\preceq)$ is isomorphic to $(\mathcal P,\preceq')$. We denote by $\mathcal P([n])$ the power set of $[n]=\{1,2,\dots,n\}$. Moreover, for any finite set $S$, we denote by $\mathcal P(S)$ the power set of $S$.
+
+If $\mathcal P$ is a finite poset and $\mathcal F$ is a family of subsets of $[n]$, we say that $\mathcal F$ is $\mathcal P$-\textit{saturated} if $\mathcal F$ does not contain an induced copy of $\mathcal P$, and for any $S\notin\mathcal F$, the family $\mathcal F\cup\{S\}$ contains an induced copy of $\mathcal P$. The smallest size of a $\mathcal P$-saturated family of subsets of $[n]$ is called the \textit{induced saturation number}, denoted by $\text{sat}^*(n,\mathcal P)$. For the rest of the paper all posets are finite, and all copies are induced.
+\begin{conjecture}[\cite{keszegh2021induced}]
+    \label{conjecture:main} Let $\mathcal P$ be a finite poset. Then either $\text{sat}^*(n,\mathcal P)$ is bounded, or $\text{sat}^*(n,\mathcal P)\geq n+1$.
+\end{conjecture}
+\begin{conjecture}\label{conjconj}
+Let $\mathcal P$ be such that $\text{sat}^*(n,\mathcal P)\to\infty$ as $n\to\infty$. Then, for $n$ large enough, if $\mathcal F\subseteq\mathcal P([n])$ is a $\mathcal P$-saturated family of size  $\text{sat}^*(n,\mathcal P)$, for every $i\in[n]$, there exists $S,S\cup\{i\}\in\mathcal F$, where $i\notin S$.
+\end{conjecture}
+This would of course imply that for any poset $\mathcal P$, the saturation number is either bounded or at least $n+1$, which is exactly Conjecture~\ref{conjecture:main}.
