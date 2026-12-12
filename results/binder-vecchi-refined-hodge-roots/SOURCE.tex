@@ -1,0 +1,110 @@
+% K. Binder and L. Vecchi, arXiv:2609.15946v1, verbatim excerpts.
+% Preamble (selected commands)
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\DeclareMathOperator\dm{dim}
+\DeclareMathOperator{\rks}{rks}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\IN}{IN}
+\DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\Tor}{Tor}
+
+\renewcommand{\H}{\mathsf{H}}
+\newcommand{\U}{\mathsf{U}}
+\newcommand{\M}{\mathsf{M}}
+
+\newcommand{\exc}{\operatorname{exc}}
+% Introduction, definition and Conjecture 1.5
+We next study the polynomials arising from these cohomology rings. The singular cohomology ring and the corresponding Koszul homology groups carry a bigrading corresponding to the associated graded pieces of the weight filtration
+\[
+    \Gr_{2j}^{W} H^{2j-i}(X_{\underline{\Sigma}_{\M}}) \cong H_{i}\bigl(K(\mathbb{Q}[\underline{\Sigma}_{\M}])
+    \bigr)_{j}.
+\]
+Their dimensions are encoded by the \emph{refined Hodge--Poincar\'e polynomials}
+\[
+\underline{\H}^i_\M(x) = \sum_j \dim_{\mathbb Q} H_i\bigl(K(\mathbb Q[\underline{\Sigma}_\M])\bigr)_j \cdot x^{j-i},
+\]
+where $ 0 \leq i \leq n-r $. For \(i=0\), this polynomial coincides with the Chow polynomial.
+\begin{conjecture}
+    For every loopless matroid $\M$ of rank $r$ on the ground set $[n]$ and for
+    every $ 0 \leq i \leq n-r $, the refined Hodge--Poincar\'e polynomial
+    $\underline{\H}^i_{\M}(x)$ has only real zeros.
+\end{conjecture}
+% Section 2 (fan description here specialized by the authors to uniforms)
+We assume familiarity with standard matroid concepts, such as independent sets, bases, and flats. We denote by \(\mathcal B(\M)\) the set of bases of $ \M $, by \(\mathcal L(\M)\) the lattice of flats of a matroid \(\M\), and by \(\mathcal H(\M)\) the set of hyperplanes of \(\M\), i.e., the corank-1 flats. This paper focuses on uniform matroids. The uniform matroid of rank \(r\) on the ground set \([n] = \{1,2,\ldots,n\}\) is denoted by \(\U_{r,n}\). The contraction of a matroid \(\M\) by a flat \(F\) is denoted by \(\M/F\), and we will identify $ \mathcal{L}(\M/F)$ with the upper interval $ [F,\hat{1}] $ in $ \mathcal{L}(\M) $.
+
+We recall the construction of the augmented Bergman fan $\Sigma_{\U_{r,n}}$ for uniform matroids, following \cite[Section~2.1]{semismall}.
+Let $\mathcal F$ be a flag of proper flats and $I$ an independent set of \(\U_{r,n}\).
+We say that the pair $(I,\mathcal F)$ is \emph{compatible}, and write $I \leq \mathcal F$, if $I$ is contained in every flat of $\mathcal F$.
+Notice that if $\mathcal F=\varnothing$, then $I \leq \mathcal{F}$ for any independent set $I$.
+On the other hand, if $\mathcal F \neq \varnothing$ then $I$ must not be a basis, and
+$I\subseteq \min \mathcal F$, with equality being allowed.
+
+Let $ N_{\U_{r,n}} = \mathbb{Z}^{n} $ be the integer lattice with basis vectors $ \left\{e_{i} \right\}_{i=1}^{n} $, and write
+$ N_{\U_{r,n},\mathbb{R}} = N_{\U_{r,n}} \otimes \mathbb{R} $.
+For an element $i \in [n]$ we write $\rho_i = \operatorname{cone}(e_i) \subseteq N_{\U_{r,n}, \mathbb{R}} $, and for a subset $S\subseteq [n]$ we write $\rho_S = \operatorname{cone}(-e_{[n]\setminus S}) \subseteq N_{\U_{r,n}, \mathbb{R}}$, where \(e_A = \sum_{i \in A} e_i\) for \(A\subseteq [n]\).
+The next definition specializes \cite[Definition~2.4]{semismall} to the case of uniform matroids.
+\begin{definition}
+    For \(n > 0\), the \emph{augmented Bergman fan} \(\Sigma_{\U_{r,n}}\) of \(\U_{r,n}\) is a unimodular fan in \(N_{\U_{r,n}, \mathbb{R}}\) with rays
+    \[
+    \{\rho_i \mid i\in [n]\} \cup \{\rho_F \mid |F| \leq r-1, F\subseteq [n]\}
+    \]
+    and cones of the form
+    \[
+    \sigma_{I\leq \mathcal F} = \operatorname{cone}(e_i)_{i \in I} + \operatorname{cone}(-e_{[n]\setminus F})_{F \in \mathcal F},
+    \]
+    where \(\mathcal F\) is a flag of proper flats of \(\mathcal L(\U_{r,n})\) and \(I\) is an independent set of \(\U_{r,n}\) compatible with \(\mathcal F\). To ease notation, we write \(\sigma_I\) for \(\sigma_{I \leq \varnothing}\). The \emph{Bergman fan} \(\underline{\Sigma}_{\U_{r,n}}\) of \(\U_{r,n}\) coincides with \(\operatorname{St}(\rho_{\varnothing})\), the star of \(\rho_{\varnothing}\) in \(\Sigma_{\U_{r,n}}\);
+    see \cite[Definition (3.2.8)]{CLS} for a definition of star.
+    If \(n=0\), the augmented and non-augmented Bergman
+    fans coincide and consist of a single point.
+\end{definition}
+\subsection{The singular cohomology ring of a smooth toric variety}
+    Given an integer lattice $ N $, any unimodular fan $ \Sigma \subseteq N_{\mathbb{R}} $ defines a smooth toric variety
+    $ X_{\Sigma} $ defined over $ \mathbb{C} $. We recall here a presentation of the singular cohomology ring of
+    $ X_{\Sigma} $ in terms of the Tor algebra and Koszul homology of the Stanley--Reisner ring. We work with rational
+    coefficients throughout.
+
+    \begin{definition}
+        The \emph{Stanley--Reisner ring} of $ \Sigma $ is
+        \[
+            \mathbb{Q}[\Sigma] = \frac{\mathbb{Q}[x_{\rho} : \textrm{$\rho \in \Sigma $ a ray}]}
+            {(x_{\rho_{1}} \cdots x_{\rho_{s}} : \operatorname{cone}(\rho_{1}, \dots, \rho_{s}) \notin \Sigma).}
+        \]
+    \end{definition}
+    Writing $ N^{\vee} $ for the dual of $N$ and $ N^{\vee}_{\mathbb{Q}} $ for its rationalization, $ \mathbb{Q}[\Sigma] $
+    is naturally a finitely-generated graded algebra over $ \Sym(N_{\mathbb{Q}}^{\vee}) $.
+    The structure map is defined by
+    \[
+            m \longmapsto \sum_{\rho \in \Sigma \textrm{ a ray}} \langle m, u_{\rho} \rangle \cdot x_{\rho}
+    \]
+    where $m \in N^{\vee} $ is a character and $u_{\rho} \in N $ is the primitive integral generator of $ \rho $.
+    \begin{definition}
+        The \emph{Koszul complex} is the bigraded chain complex
+        \[
+            K_{i}(\mathbb{Q}[\Sigma])_{j} = \mathbb{Q}[\Sigma]_{j-i} \otimes \bigwedge^{i} N^{\vee}_{\mathbb{Q}}
+        \]
+        with differential induced by
+        \[
+            d(x) = 0 \textrm{ for $ x \in \mathbb{Q}[\Sigma]$} \;\;\; \textrm{and} \;\;\; d(m) =  \sum_{\rho \in \Sigma \textrm{ a ray}} \langle m, u_{\rho} \rangle \cdot x_{\rho} \textrm{ for $ m \in N^{\vee} $}.
+        \]
+    \end{definition}
+    This complex has the structure of a graded commutative ring, with multiplication induced by
+    \[ x \otimes \xi  \cdot y \otimes \zeta = xy \otimes \xi \wedge \zeta\]
+    for $ x,y \in \mathbb{Q}[\Sigma] $ and $ \xi, \zeta \in \bigwedge^{\bullet} N^{\vee}_{\mathbb{Q}}. $
+    The Koszul homology $ H_{\bullet}(K(\mathbb{Q}[\Sigma]))_{\bullet} $ is isomorphic to
+    $ \Tor_{\bullet}^{\Sym(N^{\vee}_{\mathbb{Q}})}(\mathbb{Q}[\Sigma], \mathbb{Q})_{\bullet} $,
+    and thus $ H^{\bullet}(X_{\Sigma}) $, as a ring.

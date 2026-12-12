@@ -1,0 +1,42 @@
+% Sam Elder, Flat Cyclotomic Polynomials: A New Approach, arXiv:1207.5811v1
+% Preamble, introduction, definitions and Section 10 (excerpts).
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{conj}{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem*{defn}{Definition}
+\newtheorem{ques}[conj]{Question}
+
+\theoremstyle{remark}
+\newtheorem*{rmk}{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+
+The cyclotomic polynomial $\Phi_n(x)$ is the minimal polynomial of any primitive $n$th root of unity. That is,
+\begin{equation}\Phi_n(x)=\prod_{\substack{d=1\\(d,n)=1}}^n\left(x-e^{\frac{2\pi id}n}\right).\label{definition}\end{equation}
+Collecting all $n$th roots of unity yields
+\begin{equation}x^n-1=\prod_{d\mid n}\Phi_d(x).\label{x^n-1}\end{equation}
+
+From the definition, we see that the degree of $\Phi_n(x)$ is Euler's totient $\varphi(n)$, and that $\Phi_n(x)$ is monic. It is well-known that $\Phi_n(x)\in\Z[x]$, and Gauss showed that $\Phi_n(x)$ is irreducible over $\Z[x]$. Additionally, $\Phi_n(x)$ is reciprocal for $n>1$; the coefficients of $x^k$ and $x^{\varphi(n)-k}$ are equal.
+
+By M\"obius inversion, equation \eqref{x^n-1} is equivalent to
+\begin{equation}\Phi_n(x)=\prod_{d\mid n}(x^d-1)^{\mu(n/d)},\label{Mobius}\end{equation}
+where $\mu$ is the M\"obius function. This suggests a well-known reduction to the case where $n$ is squarefree:
+\begin{prop}\label{radicalprop}Let $n$ be a positive integer, and let $m$ be the product of the distinct primes dividing $n$. Then $\Phi_n(x)=\Phi_m(x^{n/m})$.\end{prop}
+
+We can also reduce to the case where $n$ is odd.
+\begin{prop}\label{2nprop}$\Phi_{2n}(x)=\Phi_n(-x)$ for odd $n>1$.\end{prop}
+
+Therefore, we can consider $n$ odd and squarefree, and use Propositions \ref{radicalprop} and \ref{2nprop} to extend results to all $n\in\Z^+$. Let the \emph{order} of the cyclotomic polynomial $\Phi_n(x)$ be the number of distinct odd primes dividing $n$. We call cyclotomic polynomials of order 1 \emph{prime}, order 2 \emph{binary}, order 3 \emph{ternary}, order 4 \emph{quaternary}, and order 5 \emph{quinary}, respectively.
+To move from one order to the next, we can either use equation \eqref{Mobius} directly or the following:
+\begin{prop}\label{npprop}Let $n$ be a positive integer and $p$ a prime not dividing $n$. Then $\Phi_{np}(x)=\dfrac{\Phi_n(x^p)}{\Phi_n(x)}$.\end{prop}
+
+We will be interested in the set of coefficients of $\Phi_n(x)$, and in particular, the greatest in absolute value. Since we will be examining the coefficients of a wide array of polynomials, we need very general notation.
+\begin{defn}For a polynomial $p(x)\in\Z[x]$, let $[x^k]p(x)$ denote the coefficient of $x^k$ in $p(x)$, and $V(p(x))=\{[x^k]p(x)| k\in\Z\}$ denote its set of coefficients, including zero. Abbreviate $V(\Phi_n(x))$ by $V_n$.\end{defn}
+\begin{defn}The \emph{height} $A(n)$ of the cyclotomic polynomial $\Phi_n(x)$ is its greatest coefficient in absolute value: $A(n)=\max(V_n\cup -V_n)$. Any polynomial of height 1 is \emph{flat}.\end{defn}
+\section{Quinary and Higher Order Cyclotomic Polynomials}
+If $2<p<q<r<s<t$ are primes, then $\Phi_{pqrst}(x)$ is a \emph{quinary cyclotomic polynomial}. Based on scant numerical data and the difficulty of proving Theorem \ref{pqrsflatthm}, we make the following conjecture.
+\begin{conj}\label{pqrstnotflat}No quinary cyclotomic polynomial is flat.\end{conj}

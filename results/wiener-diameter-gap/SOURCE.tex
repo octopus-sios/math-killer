@@ -1,0 +1,73 @@
+% Mark Vladimir Prizmic, arXiv:2612.04745v1, verbatim excerpts.
+% A cubic counterexample to the minimum-diameter conjecture for the Wiener index of regular graphs
+% https://arxiv.org/abs/2612.04745v1
+% Preamble, notation and selected statements; numbering refers to the original paper.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\W}{\mathrm{W}}
+\newcommand{\Tr}{\mathrm{T}}
+
+\section{Introduction}
+The \emph{Wiener index} of a connected graph $G$ is $\W(G)=\sum_{\{u,v\}}d(u,v)$, the sum of distances over all unordered pairs of vertices. It is one of the oldest molecular descriptors~\cite{Wiener} and has a large mathematical literature; see the surveys~\cite{KST16,KST}.
+
+In the class of all connected graphs on $n$ vertices, adding an edge decreases $\W$, so the extremal problems are trivial. Among $r$-regular graphs on $n$ vertices, however, the number of edges is fixed at $rn/2$, and the arrangement of the edges matters. Knor, \v{S}krekovski and Tepeh proposed the following.
+
+\begin{conjecture}[{\cite[Conjecture~4.5]{KST16}}; {\cite[Conjecture~9]{KST}}]\label{conj}
+Among all $r$-regular graphs on $n$ vertices, the minimum Wiener index is attained by a graph with the minimum possible diameter.
+\end{conjecture}
+\begin{theorem}\label{thm:spectrum}
+A cubic graph of girth at least $7$ and diameter at most $4$ on $n$ vertices exists if and only if $n\in\{24,26,28,30,32,34,38\}$.
+\end{theorem}
+\section{A Moore-type lower bound}\label{sec:moore}
+All graphs are finite, simple and connected. For a vertex $v$ write $B_k(v)$ for the ball of radius $k$ around $v$ and $\Tr(v)=\sum_u d(u,v)$ for its transmission, so that $\W(G)=\frac12\sum_v\Tr(v)$. For $r\ge3$ let
+\[
+M_0=1,\qquad M_k=1+r\sum_{i=0}^{k-1}(r-1)^i\quad(k\ge1)
+\]
+be the Moore bound for balls of radius $k$.
+
+\begin{lemma}\label{lem:ball}
+If $\Delta(G)\le r$, then $|B_k(v)|\le M_k$ for every vertex $v$ and every $k\ge0$. Moreover:
+\begin{enumerate}[label=(\roman*)]
+\item $|B_k(v)|$ is at most the number of distinct endpoints of non-backtracking walks of length at most $k$ starting at $v$;
+\item if $G$ is $r$-regular, then there are exactly $M_k$ such walks;
+\item $|B_k(v)|=M_k$ for all $v$ if and only if $G$ is $r$-regular and has no cycle of length at most $2k$.
+\end{enumerate}
+\end{lemma}
+For $r\ge3$ and $n>M_1=r+1$, let $D=D(r,n)$ be the integer with $M_{D-1}<n\le M_D$, and define
+\[
+\Tr^*(r,n)=\sum_{k=0}^{D-1}(n-M_k),\qquad \W^*(r,n)=\tfrac n2\,\Tr^*(r,n).
+\]
+
+\begin{lemma}[Moore-type bound]\label{lem:moore}
+Let $\Delta(G)\le r$ and $|V(G)|=n$ with $M_{D-1}<n$. For every vertex $v$,
+\begin{equation}\label{eq:defect}
+\Tr(v)-\Tr^*=\sum_{k=0}^{D-1}\bigl(M_k-|B_k(v)|\bigr)+\sum_{k\ge D}\bigl(n-|B_k(v)|\bigr),
+\end{equation}
+and all terms on the right are non-negative. Hence $\W(G)\ge\W^*(r,n)$, with equality if and only if $G$ is $r$-regular of girth at least $2D-1$ and diameter $D$.
+\end{lemma}
+% Section 7, Question 7.1.
+\section{Further questions}
+\begin{question}
+Is the minimum Wiener index of $r$-regular graphs on $n$ vertices always attained at diameter at most one more than the minimum possible diameter?
+\end{question}
+% Question 7.2 omitted. The following is Question 7.3.
+\begin{question}
+For which $(r,D)$ is the set of orders of $r$-regular graphs with girth at least $2D-1$ and diameter $D$ an interval of even (respectively all) integers? For $(3,4)$ it is not, by Theorem~\ref{thm:spectrum}.
+\end{question}

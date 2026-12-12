@@ -146,3 +146,254 @@ It remains to check that each displayed bound is strictly less than $\rho^{n-1}$
 
 Each exponential-versus-affine inequality follows at the indicated left endpoint from the exponential series and persists by differentiation. Thus all samples have the required signs. For the initial negative sign, the coefficient of $t$ is positive: take the descent word of any permutation in the conditioning class, and realize it as the inverse descent word of a valley permutation, using the bijection in §3. Its inverse is still in the specified class because each conditioning statistic depends only on the descent word. The valley has zero peaks and has one left peak unless it is the identity, which these rows exclude. With zero constant term, the counting argument of §2 now works at every $n\ge40$.
 
+
+## 5. Lean coverage and a shorter numerical reduction for the first mixed rows
+
+The [Lean modules](../../lean/Conjectures/GesselZhuang/) use $m=n-1$ and the
+permutation sums in [Rows](../../lean/Conjectures/GesselZhuang/Rows.lean),
+with the inverse-peak shift included. The combined theorem is
+[`GesselZhuang.published`](../../lean/Conjectures/GesselZhuang/Published.lean).
+Given $k$, it gives one size threshold for **all seven families**
+(positive counts for runs), including eventual nonemptiness. Its
+second clause gives the elementary and first mixed rows at every
+nonempty size. In both clauses the conclusion for a non-elementary
+row includes simple roots and a root at zero.
+[Eventual](../../lean/Conjectures/GesselZhuang/Eventual.lean)
+also gives equality in the degree bound for sufficiently large
+non-elementary rows (`eventual_sharp`).
+There is no assertion of a single threshold for all counts.
+The Lean proofs use neither Popov–Sedletskii as a black box nor the
+finite Sturm computations. Instead, they use the all-size estimates
+for first mixed rows and the elementary sign argument for (3) below.
+
+* [Elementary](../../lean/Conjectures/GesselZhuang/Elementary.lean) and
+  [General](../../lean/Conjectures/GesselZhuang/General.lean):
+  `GesselZhuang.elementary_nonempty` proves §3 at every size. The proof sorts
+  signed integer keys to realize each inverse descent word exactly once, then
+  uses the even/odd binomial recurrence and the trigonometric sign test.
+  For every family, `degree_bound` and `coeff_nonnegative` apply without a
+  size restriction. For every nonempty non-elementary slice, `simple_origin`
+  proves that zero is a root and the derivative there is nonzero.
+  `degree_two` proves real-rootedness whenever the combinatorial degree
+  bound is at most two, in particular through $n=4$.
+* [Runs](../../lean/Conjectures/GesselZhuang/Runs.lean):
+  `exists_stat` gives nonemptiness when $1\le r\le m$, and
+  `first_run_rows` expresses the three count-three run polynomials using
+  (b), (c) at one and elementary rows.
+  [Grid](../../lean/Conjectures/GesselZhuang/Grid.lean):
+  `row_grid_test` proves the root-counting implication of §2 **given**
+  alternating evaluations of the actual slice.
+* [Labels](../../lean/Conjectures/GesselZhuang/Labels.lean) and
+  [Alphabet](../../lean/Conjectures/GesselZhuang/Alphabet.lean) parametrize
+  signed letters by signs and nonnegative gaps; `Labels.factor` and
+  `Labels.column_transform` give the one-axis numerator and substitution.
+  [Joint](../../lean/Conjectures/GesselZhuang/Joint.lean) proves the
+  simultaneous labeling bijection. Each position contributes to the cell
+  indexed by its letter and the letter at its value in the inverse word.
+  A cell permits repetitions exactly when its two signs agree.
+  Sorting the occurrences in two lexicographic orders reconstructs the
+  permutation. [Counts](../../lean/Conjectures/GesselZhuang/Counts.lean)
+  counts these matrices by formal power series (`Joint.joint_identity`).
+* [Extraction](../../lean/Conjectures/GesselZhuang/Extraction.lean) proves
+  the resulting finite, denominator-cleared expansion and
+  [Mixed](../../lean/Conjectures/GesselZhuang/Mixed.lean) gives all seven
+  signed formulas at the start of §4 (`first_interior`, `first_left`,
+  `first_run`, `first_birun`). In these files the kernel polynomial
+  is $(1-z)^{n+1}K_s(z)$, not $K_s(z)$ itself. Its degree is at most $n$;
+  the construction needs only the first $n+1$ column coefficients.
+* [Rational](../../lean/Conjectures/GesselZhuang/Rational.lean)
+  and [Filter](../../lean/Conjectures/GesselZhuang/Filter.lean) prove
+  the two-variable rational identity and the finite filter (2) for
+  every positive alphabet size. [Sampling](../../lean/Conjectures/GesselZhuang/Sampling.lean)
+  proves that a continuous phase with the specified endpoints and
+  sample signs supplies the alternating evaluations required by the
+  grid test, even when the last phase sample lies at $v=1$.
+* [Dominance](../../lean/Conjectures/GesselZhuang/Dominance.lean)
+  proves three scalar error inequalities for the reduction below.
+  [Phase](../../lean/Conjectures/GesselZhuang/Phase.lean) and
+  [Gain](../../lean/Conjectures/GesselZhuang/Gain.lean) prove the
+  phase endpoint and sample lower bounds, then compare the three
+  error expressions to the growth of the dominant pair for all
+  $n\ge5$ at those samples.
+* [UnitAngle](../../lean/Conjectures/GesselZhuang/UnitAngle.lean)
+  and [Orbit](../../lean/Conjectures/GesselZhuang/Orbit.lean) write (2)
+  at $z=-v^s$ as a real-part sum at angles $(1+2i)\pi/s$.
+  [Magnitudes](../../lean/Conjectures/GesselZhuang/Magnitudes.lean)
+  bounds individual poles, including the decay at $s=1$.
+  [Pair](../../lean/Conjectures/GesselZhuang/Pair.lean) matches the polar
+  factors at $r=3,4$ to the phase, without reducing arguments modulo $2\pi$.
+  [Remainder](../../lean/Conjectures/GesselZhuang/Remainder.lean)
+  proves the bounds below for the actual kernel combinations
+  (`Joint.third_remainder`, `Joint.fourth_remainder`).
+* [MixedGrid](../../lean/Conjectures/GesselZhuang/MixedGrid.lean)
+  proves the signs at every required sample and constructs the grid.
+  [FirstMixed](../../lean/Conjectures/GesselZhuang/FirstMixed.lean)
+  proves **all seven first mixed rows**:
+  `GesselZhuang.first_mixed` and `first_mixed_simple` give real nonpositive
+  roots and simplicity at every nonempty size. For $n\ge5$,
+  `first_mixed_sharp` also proves equality in the degree bound, with no
+  nonemptiness hypothesis.
+* [Triangular](../../lean/Conjectures/GesselZhuang/Triangular.lean)
+  and [Inverse](../../lean/Conjectures/GesselZhuang/Inverse.lean) give
+  finite triangular inversion and polynomial bounds on the coefficients
+  for arbitrary fixed peak and left-peak counts.
+* For general $r\ge3$,
+  [Large](../../lean/Conjectures/GesselZhuang/Large.lean) bounds the
+  remainder in (1), uniformly over all coefficients with
+  $|c_s|\le Cn^{\lfloor(r-s)/2\rfloor}$ for fixed $C$. Given any
+  $\varepsilon>0$, `Joint.large_remainder` gives absolute error at
+  most $\varepsilon A$ after removing the principal pair whenever
+  $y=nv$ exceeds a threshold depending on $r,C,\varepsilon$ and the
+  inverse statistic. For $y^r\le n$, `Joint.centered_remainder`
+  bounds the sum of the **centered lower** terms in absolute value
+  by $8re^4 C n^{b-1}y^r$.
+* [Resonance](../../lean/Conjectures/GesselZhuang/Resonance.lean)
+  and [Sign](../../lean/Conjectures/GesselZhuang/Sign.lean) prove the
+  sign of the centered limiting filter without a special-function
+  localization theorem. [WaveLimit](../../lean/Conjectures/GesselZhuang/WaveLimit.lean)
+  and [ZeroLimit](../../lean/Conjectures/GesselZhuang/ZeroLimit.lean)
+  compute the two limits before subtraction.
+  [CenteredSign](../../lean/Conjectures/GesselZhuang/CenteredSign.lean)
+  proves the resulting limit and a strictly positive signed margin
+  along each sequence with the prescribed scaled limit.
+* [GeneralPhase](../../lean/Conjectures/GesselZhuang/GeneralPhase.lean)
+  defines the phase for arbitrary $r$.
+  [Bounded](../../lean/Conjectures/GesselZhuang/Bounded.lean)
+  handles a whole bounded window of $nv$;
+  [FullPair](../../lean/Conjectures/GesselZhuang/FullPair.lean) supplies
+  the principal direction and endpoints.
+  [AllSigns](../../lean/Conjectures/GesselZhuang/AllSigns.lean) gives
+  the signs at **all** samples $j\ge2$ eventually for any coefficient
+  sequence satisfying (1) with zero constant term.
+* [RunTransforms](../../lean/Conjectures/GesselZhuang/RunTransforms.lean)
+  proves the even run relation by flipping the signs of the horizontal
+  alphabet. In the matrix count an even alphabet has equally many
+  letters of each sign, so its cell product is unchanged. This avoids
+  assuming that reversal preserves inverse left peaks. The odd
+  relation follows directly from left peaks. Together with the birun
+  relation, [Expansion](../../lean/Conjectures/GesselZhuang/Expansion.lean)
+  and [DownStep](../../lean/Conjectures/GesselZhuang/DownStep.lean),
+  these give (1) for the actual seven row families in
+  [AllRows](../../lean/Conjectures/GesselZhuang/AllRows.lean).
+  [EventualGrid](../../lean/Conjectures/GesselZhuang/EventualGrid.lean)
+  applies the signs to the continuous denominator-cleared evaluations.
+
+Here is how the three scalar inequalities allow one to dispense with the
+Sturm step in §4. Use $n\ge5$; the smaller sizes are covered by
+`degree_two`. Keep $D=1-2v\cos\theta+v^2$ in the error bounds and retain
+the decay of $K_1$. Multiply the absolute error divided by $2A$ by
+$\rho^{n-1+h}$. Upper bounds, in the order of the table in §4, are
+```math
+\begin{aligned}
+ &\tfrac12+D\left(\frac{6\sqrt v}{1+v^3}
+             +\frac{3.3yv\exp(-1.6yv^2)}{(1+v^3)^2}\right),\\
+ &\tfrac12+\sqrt D\left(\frac{6v}{1+v^3}
+             +\frac{3.3y\exp(-1.6yv^2)}{1+v^3}\right),\\
+ &1+\frac{4y(1-1.414v+v^2)}{1+v^4}.
+\end{aligned}
+```
+Indeed the second-index poles have squared denominator modulus $1+v^r$,
+and for $r=3$ we have $|R(-v^3)|^{n-1}\le\exp(-2(n-1)v^3)$ and
+$|c_1|\le 2.2n$. At $r=4$ use $\sqrt2>1.414$ and $v\le1$.
+
+For $r=3$, $\phi'=\sqrt3(1+v^2)/(1+v^2+v^4)\le1.74$ and
+$\delta'=\sin\theta/D\le1/\sin\theta\le1.16$. For $r=4$ the corresponding
+bounds are $\phi'=\sqrt2(1+v^2)/(1+v^4)\le1+1/\sqrt2<1.74$ and
+$\delta'\le1.415$. Integrating from zero in the phase equation at $j\ge2$
+therefore gives, respectively,
+```math
+ y\ge\frac{5\pi/3}{1.74+0.58/5}>2.8,\qquad
+ y\ge\frac{7\pi/3}{1.74+1.16/5}>3.7,\qquad
+ y\ge\frac{7\pi/4}{1.74+1.09/5}>2.8 .
+```
+With $5v\le y$ these are precisely the inputs to `peak_dominance`,
+`left_dominance`, and `fourth_dominance`. Each bounds its error expression
+strictly below $\exp(Cy/(1+v^2))$ for $C=0.8,1,1.1312$, respectively,
+by splitting the unit interval into rational subintervals and using
+$(1+x/128)^{128}\le e^x$ for $x\ge0$. This suffices since
+$\log\rho\ge 2v\cos\theta/(1+v^2)$ and $n-1\ge0.8n$.
+
+### Details of the general remainder estimates in Lean
+
+[Separation](../../lean/Conjectures/GesselZhuang/Separation.lean)
+and [OrbitBounds](../../lean/Conjectures/GesselZhuang/OrbitBounds.lean)
+use $c=\cos(\pi/r)$ and $c'=\cos(\pi/(r-1))$. Every nonprincipal
+ray at index $r$ and every ray at a lower index has cosine at most
+$c'$. Comparing squared moduli first at the same cosine $c'$ and
+radii $q\le v$, then at the same radius $v$ and cosines $c',c$, gives
+$|R(\omega)|\le \rho\exp(-(c-c')v/4)$.
+Indeed the second comparison only needs the numerator change
+$2(c-c')v$ against $1+2cv+v^2\le4$, since the denominator also favors
+the principal ray.
+
+[Centered](../../lean/Conjectures/GesselZhuang/Centered.lean)
+avoids Cauchy's estimate. For $0\le x\le u<1$, $u>0$, one has
+$|K_s(-x)-K_s(0)|\le(x/u)K_s(u)$ by applying the inequality to each
+$z^j/(1-z)^{n+1}$ in the positive expansion. For $j=0$ use
+$1-(1+x)^{-n-1}\le(n+1)x$ and $(1-u)^{-n-1}\ge(n+1)u$.
+Set $u=n^{-s}$ for $n\ge2$ and apply (2) at the positive argument.
+[Scaled](../../lean/Conjectures/GesselZhuang/Scaled.lean) combines the
+powers: if $q^s=v^r$ and $q\ge1/n$, then $n\le y^{s+1}$. On the other
+side of the cutoff the centered bound saves a factor $1/n$.
+[Barrier](../../lean/Conjectures/GesselZhuang/Barrier.lean) and
+[Envelope](../../lean/Conjectures/GesselZhuang/Envelope.lean)
+bound the relative errors on both sides by a polynomial in $y$
+times $\exp(-(c-c')y/8)$ for $y\ge2$.
+
+### An elementary sign argument for (3)
+
+The formal proof replaces the localization theorem with the following
+argument. Write $p=b+1$, so $p=0$ or $p=\lceil r/2\rceil$, and let $x=2y$.
+With $u_i=\exp((1+2i)\theta\mathrm{i})$ for $0\le i<r$, put
+```math
+ D_p(x)=\begin{cases}0&p=0,\\x^{p-1}/(p-1)!&p>0,\end{cases}
+ \qquad
+ W=\frac1r\sum_{i=0}^{r-1}\Re\!\left(u_i^{1-p}e^{xu_i}\right)-D_p(x).
+```
+For $nv\to y>0$ the centered limit in (3) is
+$2^{1-h} y^{1-p}W$. Indeed the term subtracted in this expression is
+zero for $p=0$ and $2^a/(p-1)!$ otherwise, as is also seen directly
+from the binomial expansion of the numerator at $z=0$.
+Filtering the exponential series gives
+```math
+ W=\sum_{\ell\ge1}(-1)^\ell\frac{x^{\ell r+p-1}}{(\ell r+p-1)!}.
+```
+At the sample $j\ge2$ set $M=jr+p-1$, so
+$x\sin\theta=M\theta$ and $x\ge M$. We show $(-1)^jW>0$.
+
+**Small $M$** ([Ratios](../../lean/Conjectures/GesselZhuang/Ratios.lean),
+[Mode](../../lean/Conjectures/GesselZhuang/Mode.lean)).
+If $4M\le r^2$, then $M\ge2r-1$ forces $r\ge8$, and $x\le M+1$
+by $\sin\theta\ge\theta-\theta^3/6$ and $(M+1)\theta^2\le6$.
+In the progression through $M$, compare absolute terms $x^k/k!$
+moving away from $M$ in steps of $r$. On the right, each factor
+$x/(k+1+i)$ of the ratio for $k\ge M$ is at most $1-i/(M+r)$,
+for $0\le i<r$. On the left, when $k+r\le M$, the factors
+$(k+1+i)/x$ are at most $1-(r-1-i)/(M+r)$. In both directions
+the product is bounded by
+```math
+ \exp\!\left(-\frac{r(r-1)}{2(M+r)}\right)
+ \le e^{-7/6}<\frac8{25}.
+```
+Each tail thus costs at most $8/17$ times the central term.
+
+**Large $M$** ([Rays](../../lean/Conjectures/GesselZhuang/Rays.lean),
+[Low](../../lean/Conjectures/GesselZhuang/Low.lean)).
+If $4M>r^2$, set $E=e^{x\cos\theta}$. The first and last rays
+give $2(-1)^jE$ before division by $r$. For $2i+1\le r$ the loss
+in the real exponent is
+```math
+ 2x\sin(i\theta)\sin((i+1)\theta)\ge 8xi^2/r^2\ge 2i,
+```
+using $\sin((i+1)\theta)\ge\sin(i\theta)\ge2i/r$. Reflect the other
+half of the orbit. The total absolute error from intermediate rays
+is at most $2E\sum_{i\ge1}6^{-i}=2E/5$.
+
+It remains to show $rD_p(x)<8E/5$ when $p>0$. For $r=3,4$,
+$p=2$, $x\ge7$, and $E\ge e^{x/2}\ge e^3(x/2-2)> 5x/2$.
+For $r\ge5$, use $\cos\theta\ge4/5$, $x\ge2r$ and
+$D_p(x)\le 2^{p-1}e^{x/2}\le e^{3(p-1)/4+x/2}$.
+Now $3r/5-3(p-1)/4\ge 9r/40+3/8$, and
+$e^{9r/40+3/8}\ge e^{11/8}(9r/40)>5r/8$
+by the tangent bound for the exponential. This proves the required
+strict sign in the second regime as well.

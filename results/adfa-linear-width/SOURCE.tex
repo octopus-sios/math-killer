@@ -1,0 +1,134 @@
+% Daniel Alexander Spenner, DFAs with Exponential Width, arXiv:2612.05989v1.
+% Verbatim excerpts from the supplied source files; not standalone.
+% Discussion, Section 5 p.17:
+Regarding the first question, a polynomial bound for the width has been known for unary DFAs, commutative permutation DFAs, and DFAs recognizing ideals \cite{jecker2020unary,jecker2021decomposing,berry2026decomposition}.
+Here, we proved it for \symADFA{}s and thereby for finite languages,
+showing, somewhat surprisingly, that small alterations like the addition of an accepting sink can increase the width from polynomial (\symADFA{}s) to exponential ($\symADFAp$s).
+We also proved a linear lower bound for the width of \symADFA{}s, leaving open the question whether the upper bound can be improved to linearity.
+% Theorem 4.1:
+\begin{restatable}{theorem}{thewidthFiniteLanguagesUpper}%{theflWidthUpper}
+	%\label{the:fl_width_upper}
+	\label{the:widthFiniteLanguagesUpper}\RestateRemark
+	%
+	There is a constant $c$ such that
+	$\opWidth{L} \leq c \cdot \opInd{L}^2 \log(\opInd{L})$
+	holds for every composite finite language $L$ over alphabet $\Sigma$. \lipicsEnd
+\end{restatable}
+% Section 2:
+\section{Preliminaries}
+\label{sec:preliminaries}
+%
+A \highlightDef{deterministic finite automaton} (DFA) is a $5$-tuple $\mathcal{A} = (Q,\Sigma,q_I,\delta,F)$ where $Q$ is a finite set of states, $\Sigma$ is a finite non-empty alphabet, $q_I \in Q$ is an initial state, $\delta: Q \times \Sigma \rightarrow Q$ is a transition function, and $F \subseteq Q$ is a set of accepting states. As usual, we extend $\delta$ to words: $\delta: Q \times \Sigma^* \rightarrow Q$ with $\delta(q,\varepsilon) = q$ and $\delta(q,\sigma_1\dots\sigma_n) = \delta(\delta(q,\sigma_1\dots\sigma_{n-1}),\sigma_n)$.
+
+The \highlightDef{run} of $\mathcal{A}$ on a word $w = \sigma_1\dots\sigma_n$ starting in state $q$ is the sequence $q_0,\sigma_1,q_1,\dots,\sigma_n,q_n$ with $q_0 = q$ and $q_i = \delta(q_{i-1},\sigma_i)$ for each $i \in \{1,\dots,n\}$. The \highlightDef{initial run} of $\mathcal{A}$ on $w$ is the run of $\mathcal{A}$ on $w$ starting in $q_I$.
+The run of $\mathcal{A}$ on $w$ starting in $q$ is \highlightDef{accepting} if $q_n \in F$. Otherwise, it is \highlightDef{rejecting}.
+The DFA $\mathcal{A}$ \highlightDef{accepts} $w$ if the initial run of $\mathcal{A}$ on $w$ is accepting. Otherwise, it \highlightDef{rejects} $w$.
+The \highlightDef{language} $\opLang{\mathcal{A}}$ of $\mathcal{A}$ is the set of words accepted by $\mathcal{A}$. We say that $\mathcal{A}$ \highlightDef{decides} $\opLang{\mathcal{A}}$. A language is \highlightDef{regular} if there exists a DFA deciding it. Since we only consider regular languages, we use the terms language and regular language interchangeably.
+
+The \highlightDef{size} $\opSize{\mathcal{A}}$ of $\mathcal{A}$ is the number of states in $Q$. A DFA $\mathcal{A}$ is \highlightDef{minimal} if $\opLang{\mathcal{A}} \neq \opLang{\mathcal{B}}$ holds for every DFA $\mathcal{B}$ with $\opSize{\mathcal{B}} < \opSize{\mathcal{A}}$. It is well known that, for every regular language $L$, there exists a canonical minimal DFA deciding $L$. The \highlightDef{index} $\opInd{L}$ of $L$ is the size of this canonical minimal DFA. The index of $\mathcal{A}$ is the index of the language decided by $\mathcal{A}$, thus $\opInd{\mathcal{A}} = \opInd{\opLang{\mathcal{A}}}$. Note that $\mathcal{A}$ is minimal if and only if $\opSize{\mathcal{A}} = \opInd{\mathcal{A}}$.
+
+We borrow a few terms from graph theory. Let $q_0,\sigma_1,q_1,\dots,\sigma_n,q_n$ be the run of $\mathcal{A}$ on $w = \sigma_1\dots\sigma_n$ starting in $q_0$. Then $q_0,\dots,q_n$ is a \highlightDef{path} in $\mathcal{A}$ from $q_0$ to $q_n$.
+Thus, for two states $q,q'$, there exists a path from $q$ to $q'$ in $\mathcal{A}$ if and only if there exists a $w \in \Sigma^*$ with $\delta(q,w) = q'$. State $q'$ is \highlightDef{reachable from} $q$ if there exists a path from $q$ to $q'$. Otherwise, $q'$ is \highlightDef{unreachable from} $q$.
+We say that $q'$ is \highlightDef{reachable} if it is reachable from $q_I$. Otherwise, it is \highlightDef{unreachable}. A \highlightDef{cycle} in $\mathcal{A}$ is a path $q_0,\dots,q_n$ in $\mathcal{A}$ where $q_0 = q_n$ and $n \in \symNatNumGeq{1}$.
+We call a state $q$ a \highlightDef{sink} if $\delta(q,\sigma) = q$ for all $\sigma$, that is,
+if all out-$q$-transitions are self-loops.
+
+Let $q_0,\sigma_1,q_1,\dots,\sigma_n,q_n$ be the run of $\mathcal{A}$ on $\sigma_1\dots\sigma_n$ starting in $q_0$.
+Further, let $q_0',\sigma_1',q_1',\dots,\sigma_n',q_n'$ be the run of $\mathcal{A}$ on $\sigma_1'\dots\sigma_n'$ starting in $q_0'$.
+We say that the two runs are \highlightDef{\symRunIdent} if the they induce the same path, that is,
+if $q_0,\dots,q_n = q_0',\dots,q_n'$.
+
+Consider a word $w = \sigma_1 \dots \sigma_n \in \Sigma^n$.
+A word $wv$ with $v \in \Sigma^+$ is an \highlightDef{extension} of $w$.
+For $i, j \in \{1,\dots,n+1\}, i < j, l \in \symNatNum$, we define $\opPump{w}{i,j;l} = \sigma_1\dots\sigma_{i-1}(\sigma_i\dots\sigma_{j-1})^l\sigma_{j}\dots\sigma_n$.
+Such a word $\opPump{w}{i,j;l}$ is a \highlightDef{pumping} of $w$.
+
+\paragraph*{Compositionality, Primality and Width}
+%
+Following the definitions in \cite[Section 2]{kupferman2015prime}, we introduce the notions of compositionality and primality of DFAs and languages:
+\begin{restatable}{definitionRoman}{defcompositionality}
+	\label{def:compositionality}\RestateRemark
+	%
+	For $k \in \symNatNumGeq{1}$, a DFA $\mathcal{A}$ is \highlightDef{$k$-decomposable} if there exist DFAs $\mathcal{A}_1,\dots,\mathcal{A}_t$ with $\opLang{\mathcal{A}} = \bigcap_{i=1}^{t} \opLang{\mathcal{A}_i}$ and $\opSize{\mathcal{A}_i} \leq k$ for each $i \in \{1,\dots,t\}$, where $t \in \symNatNumGeq{1}$. We call such DFAs $\mathcal{A}_1,\dots,\mathcal{A}_t$ a \highlightDef{$k$-decomposition} of $\mathcal{A}$.
+	We call $\mathcal{A}$ \highlightDef{composite} if $\mathcal{A}$ is $k$-decomposable for a $k < \opInd{\mathcal{A}}$, that is, if it is $(\opInd{\mathcal{A}}-1)$-decomposable. Otherwise, we call $\mathcal{A}$ \highlightDef{prime}. \lipicsEnd
+\end{restatable}
+
+As we only consider $(\opInd{\mathcal{A}}-1)$-decompositions throughout the paper, we refer to an $(\opInd{\mathcal{A}}-1)$-decomposition also simply by \highlightDef{decomposition}.
+
+When analyzing the compositionality of a given DFA $\mathcal{A}$, it is sufficient to consider minimal DFAs $\mathcal{B}$ strictly smaller than the minimal DFA of $\mathcal{A}$ with $\opLang{\mathcal{A}} \subseteq \opLang{\mathcal{B}}$. Thus, we define $\opDecompSet{\mathcal{A}} = \{\mathcal{B} \mid \mathcal{B} \text{ is a minimal DFA with } \opSize{\mathcal{B}}<\opInd{\mathcal{A}} \text{ and } \opLang{\mathcal{A}} \subseteq \opLang{\mathcal{B}}\}$. Obviously, $\mathcal{A}$ is composite if and only if $\opLang{\mathcal{A}} = \bigcap_{\mathcal{B} \in \opDecompSet{\mathcal{A}}} \opLang{\mathcal{B}}$. We call a word $w \in (\bigcap_{\mathcal{B} \in \opDecompSet{\mathcal{A}}} \opLang{\mathcal{B}}) \setminus \opLang{\mathcal{A}}$ a \highlightDef{primality witness} of $\mathcal{A}$. Clearly, $\mathcal{A}$ is composite if and only if it has no primality witness.
+
+%We extend the notions of $k$-decompositions, compositionality, primality and primality witnesses to regular languages by identifying a regular language with its minimal DFA.
+We say that a regular language is prime (composite) if its minimal automaton is prime (composite).
+
+We denote the problem of deciding primality for a given DFA by \probPrimeDFA{}.
+\probPrimeDFA{} is in \fontComplexityClass{ExpSpace} \cite[Theorem 2.4]{kupferman2015prime}, and it was recently shown to be \fontComplexityClass{NP}-hard \cite[Theorem 3.1]{spenner2026deciding}.
+
+Following the definitions in \cite[Section 4]{kupferman2015prime}, we further introduce the notion of width:
+
+\begin{restatable}{definitionRoman}{def:width}
+	\label{def:width}\RestateRemark
+	%
+	For $t \in \symNatNumGeq{1}$, we call a DFA $\mathcal{A}$ \highlightDef{$t$-factors composite}
+	if there is an $(\opInd{\mathcal{A}}-1)$-decomposition of $\mathcal{A}$ into $t' \in \symNatNumGeq{1}, t' \leq t$ DFAs,
+	that is, if there exist DFAs $\mathcal{A}_1,\dots,\mathcal{A}_{t'} \in \opDecompSet{\mathcal{A}}$ with $\opLang{\mathcal{A}} = \bigcap_{i=1}^{t'} \opLang{\mathcal{A}_i}$, where $t' \in \symNatNumGeq{1}, t' \leq t$.
+	Otherwise, we call $\mathcal{A}$ \highlightDef{$t$-factors prime}.
+	If a DFA $\mathcal{A}$ is composite, then the \highlightDef{width} of $\mathcal{A}$ is the minimum $t \in \symNatNumGeq{1}$ for which $\mathcal{A}$ is $t$-factors composite.
+	We denote the width of $\mathcal{A}$ by $\opWidth{\mathcal{A}}$. \lipicsEnd
+\end{restatable}
+
+The width of a composite regular language $L$, denoted by $\opWidth{L}$, is the width of the minimal DFA deciding $L$.
+
+\paragraph*{Definitions: ADFAs, $\symADFAp$s, Linear DFAs, Safety DFAs}
+%
+Following convention, a DFA $\mathcal{A}$ is \highlightDef{acyclic} ($\symADFA$) if
+there are no cycles in $\mathcal{A}$ besides those of the rejecting sinks.
+Building on that, a DFA $\mathcal{A}$ is an \highlightDef{$\symADFA$-plus} ($\symADFAp$) if
+$\mathcal{A}$ possesses both a rejecting and an accepting sink and
+there are no cycles in $\mathcal{A}$ besides those of the sinks.
+Thus, an $\symADFAp$ is "almost" an $\symADFA$ but additionally has an accepting sink.
+
+We call a DFA \highlightDef{trivial} if it has only one reachable state (which then has to be both its initial state and a sink).
+Note that every minimal $\symADFAp$ has at least three states: two sinks, one accepting and one rejecting, and at least one non-sink as its initial state.
+Thus, every minimal $\symADFAp$ is non-trivial.
+However, a minimal $\symADFA$ can be trivial because it can consist only of a rejecting sink.
+
+For a non-trivial minimal $\symADFA$ or a minimal $\symADFAp$ $\mathcal{A} = (Q,\Sigma,q_I,\delta,F)$, we denote by $\opLinLen{\mathcal{A}}$ the length of the longest word $w \in \Sigma^*$ such that $\delta(q_I,w)$ is not a sink. Clearly, such a word always exists.
+
+We call a DFA $\mathcal{A} = (Q,\Sigma,q_I,\delta,F)$ \highlightDef{linear} if, for every $q,q' \in Q$ with $q \neq q'$, exactly one of the following holds: (i) $q'$ is reachable from $q$; (ii) $q$ is reachable from $q'$; (iii) $q$ and $q'$ are unreachable from each other, and $q$ or $q'$ or both are sinks.
+
+Finally, we introduce a type of DFA already inspected in \cite{kupferman2015prime}.
+A regular language $L \subseteq \Sigma^*$ is a \highlightDef{safety language} if, for every $w \in \Sigma^*$, it holds that $w \notin L$ implies $wy \notin L$ for every $y \in \Sigma^*$.
+A DFA $\mathcal{A}$ is a \highlightDef{safety DFA} if $\opLang{\mathcal{A}}$ is a safety language.
+Clearly, every non-trivial minimal safety DFA has exactly one rejecting state, and this state is a sink.
+% Referenced macros and environments:
+\newcommand{\symADFA}{\text{ADFA}} %alternative: {\text{ADFA}} % ADFA symbol
+\newcommand{\symADFAp}{\text{ADFA}^+} %alternative: {\text{ADFA}^{+}} % pADFA symbol
+\newcommand{\symInd}{\text{ind}} % Ind symbol
+\newcommand{\symLinLenVar}{\lambda} % Symbol for the variable used to store the "length" of an ADFA^+.
+\newcommand{\symNatNum}{\mathbb{N}} % Natural numbers symbol
+\newcommand{\symNatNumGeq}[1]{\mathbb{N}_{\geq #1}} % Natural-numbers-greater-than operator
+\newcommand{\symRunIdent}{state-identical}
+\newcommand{\opDecompSet}[1]{\alpha(#1)} % Set of DFAs usable in a decomposition operator
+\newcommand{\opInd}[1]{\symInd{}(#1)} % Ind operator
+\newcommand{\opLang}[1]{\mathcal{L}(#1)} % Language operator
+\newcommand{\opLinLen}[1]{\text{len}(#1)} % Linear length operator (length of the longest word on which an ADFA does not enter a sink)
+\newcommand{\opPump}[2]{{#1}[#2]} % Pumping operator, #1 gets pumped according to #2, where #2 should be of the form i,j;l.
+\newcommand{\opSize}[1]{|#1|} % Size operator
+\newcommand{\opWidth}[1]{\text{width}(#1)} % Width operator
+\newcommand{\highlightDef}[1]{\textit{#1}} % Definition highlighting
+\newcommand{\fontComplexityClass}[1]{\textsc{#1}} % Complexity class font
+\newcommand{\fontProblem}[1]{\textsc{#1}} % Problem font
+\newcommand{\probPrimeDFA}[1]{\fontProblem{#1Prime-DFA}}
+% For restated theorems
+\makeatletter
+\newcommand\IfRestateTF{%
+  \ifx\label\thmt@gobble@label % or just compared to \@gobble
+    \expandafter\@firstoftwo
+  \else
+    \expandafter\@secondoftwo
+  \fi
+}
+\makeatother
+\newcommand{\RestateRemark}{\IfRestateTF{{\normalfont\bfseries (Restated) }}{}}
+\theoremstyle{definition}
+\newtheorem{definitionRoman}[theorem]{Definition}

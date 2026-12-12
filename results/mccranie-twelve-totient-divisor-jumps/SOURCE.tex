@@ -1,0 +1,37 @@
+% Blume and Mayle, arXiv:2612.11267v1, Introduction (excerpts).
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+Let $\varphi$ denote Euler's totient function, and let $\sigma$ denote the sum-of-divisors function. If $p$ is a prime and $h$ is a positive integer such that $p+h$ is also prime, then
+\begin{align*}
+  \varphi(p+h) &= (p+h)-1=(p-1)+h=\varphi(p)+h,\\
+  \sigma(p+h) &= (p+h)+1=(p+1)+h=\sigma(p)+h.
+\end{align*}
+More generally, we ask which positive integers $n$ and $h$ satisfy both \emph{jump conditions}
+\begin{equation}\label{E:jump}
+  \varphi(n+h)=\varphi(n)+h \qquad\text{and}\qquad \sigma(n+h)=\sigma(n)+h.
+\end{equation}
+Indeed, these jump conditions can also hold when $n$ and $n+h$ are composite. For instance,
+\[
+  \varphi(65+12)=60=\varphi(65)+12 \qquad\text{and}\qquad \sigma(65+12)=96=\sigma(65)+12.
+\]
+
+The composite integers $n$ satisfying \eqref{E:jump} with $h = 12$ form the sequence A056777 in the On-Line Encyclopedia of Integer Sequences (OEIS) \cite{OEIS}.  In the example above, the prime factors of $65=5\cdot 13$ and $77=7\cdot 11$ are $5,7,11,13$ in increasing order.  In an OEIS comment dated October 2000, McCranie conjectured that every term of the sequence has the form $n = p(p+8)$, where $p$, $p+2$, $p+6$, and $p+8$ are all prime.  In 2004, Stephan \cite[Equation 33]{stephan2004provedisprove} conjectured that every term $n$ of the sequence satisfies the following congruence (with a typographical error corrected):
+\[ n \equiv 65 \pmod{72}. \]
+
+Recently, Roy Choudhury and Wei \cite{choudhury2026primequadrupletsjumpconditions} noted that Stephan's conjecture would follow from McCranie's. Using a computer search, the same authors verified McCranie's conjecture for $n \leq 10^{12}$ and proved it when both $n$ and $n+12$ are squarefree semiprimes, that is, products of two distinct primes. McCranie's conjecture remains open in general.
+
+Our first theorem settles McCranie's conjecture under the assumption that both $n$ and $n+12$ are squarefree, removing the semiprime assumption of \cite{choudhury2026primequadrupletsjumpconditions}. Moreover, it characterizes the squarefree composite solutions to \eqref{E:jump} for every positive jump $h$ not divisible by $8$.
+
+\begin{theorem}\label{T:Quadruples}
+Let $h$ be a positive integer such that $8\nmid h$. Suppose that $n$ and $n+h$ are squarefree composite positive integers. Then the jump conditions \eqref{E:jump} hold if and only if there exist integers $p,a,b$ with $a>b>0$ such that $p,p+a-b,p+a+b,p+2a$ are all prime and
+\[
+  n=p(p+2a) \quad\text{and}\quad n+h=(p+a-b)(p+a+b).
+\]
+In this case, $h=a^2-b^2$ and $h\geq 12$.
+\end{theorem}
+
+\begin{corollary}\label{C:4}
+Let $n$ be a composite positive integer such that $n$ and $n+12$ are squarefree. Then the jump conditions \eqref{E:jump} hold for $h=12$ if and only if $n=p(p+8)$ for some $p$ such that $p,p+2,p+6$, and $p+8$ are all prime.
+\end{corollary}

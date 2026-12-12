@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsfonts, amssymb,amsthm,multicol,graphicx,tikz, enumitem}
+\usepackage{makeidx}
+
+
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsfonts, amssymb, bbm}
+%\usepackage{geometry}
+\usepackage{hyperref}
+%\usepackage[shortlabels]{enumitem}
+
+
+
+
+
+
+%\usepackage[dvips]{graphics}
+\textheight22cm
+\textwidth6.25in
+\oddsidemargin0.125in
+\evensidemargin0.125in
+\setlength{\topmargin}{-0.2in}
+\parskip3mm
+\baselineskip1mm
+
+\DeclareMathOperator{\conv}{conv}
+\renewcommand{\a}{\alpha}
+\renewcommand{\b}{c}
+\renewcommand{\d}{\delta}
+\newcommand{\D}{\Delta}
+\renewcommand{\l}{\lambda}
+\newcommand{\no}{\emptyset}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\ep}{\epsilon}
+%use before summations or integrals
+\newcommand{\ZZ}{\mathbb{Z}}%shorthand for integers
+\newcommand{\QQ}{\mathbb{Q}}%shorthand for rational numbers
+\newcommand{\RR}{\mathbb{R}} %shorthand for real numbers
+\newcommand{\CC}{\mathbb{C}} %shorthand for complex numbers
+\newcommand{\NN}{\mathbb{N}} %shorthand for natural numbers
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\bS}{\mathbb{S}}
+
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cS}{\mathcal{S}}
+
+\newcommand{\EE}{\mathbb{E}}
+
+\newcommand\dd{\,\mathrm{d}}
+
+\newcommand{\empt}{\varnothing}
+
+
+\newcommand\xpar[1]{(#1)}
+\newcommand\bigpar[1]{\bigl(#1\bigr)}
+\newcommand\Bigpar[1]{\Bigl(#1\Bigr)}
+\newcommand\biggpar[1]{\biggl(#1\biggr)}
+\newcommand\Biggpar[1]{\Biggl(#1\Biggr)}
+%\newcommand\lrpar[1]{\left(#1\right)}
+\newcommand\bigsqpar[1]{\bigl[#1\bigr]}
+\newcommand\Bigsqpar[1]{\Bigl[#1\Bigr]}
+\newcommand\biggsqpar[1]{\biggl[#1\biggr]}
+\newcommand\Biggsqpar[1]{\Biggl[#1\Biggr]}
+\newcommand\lrsqpar[1]{\left[#1\right]}
+\newcommand\xcpar[1]{\{#1\}}
+\newcommand\bigcpar[1]{\bigl\{#1\bigr\}}
+\newcommand\Bigcpar[1]{\Bigl\{#1\Bigr\}}
+\newcommand\biggcpar[1]{\biggl\{#1\biggr\}}
+\newcommand\Biggcpar[1]{\Biggl\{#1\Biggr\}}
+\newcommand\lrcpar[1]{\left\{#1\right\}}
+%\newcommand\abs[1]{|#1|}
+\newcommand\bigabs[1]{\bigl|#1\bigr|}
+\newcommand\Bigabs[1]{\Bigl|#1\Bigr|}
+\newcommand\biggabs[1]{\biggl|#1\biggr|}
+\newcommand\lrabs[1]{\left|#1\right|}
+
+%\newcommand\ceil[1]{\lceil#1\rceil}
+\newcommand\bigceil[1]{\bigl\lceil#1\bigr\rceil}
+\newcommand\Bigceil[1]{\bigl\lceil#1\Bigr\rceil}
+\newcommand\lrceil[1]{\left\lceil#1\right\rceil}
+%\newcommand\floor[1]{\lfloor#1\rfloor}
+\newcommand\floorn[1]{\lfloor#1\rfloor}
+\newcommand\bigfloor[1]{\bigl\lfloor#1\bigr\rfloor}
+\newcommand\Bigfloor[1]{\Bigl\lfloor#1\Bigr\rfloor}
+\newcommand\lrfloor[1]{\left\lfloor#1\right\rfloor}
+
+\newcommand{\indic}[1]{\mathbbm{1}_{\{{#1}\}}}
+\newcommand{\indicbig}[1]{\mathbbm{1}_{\bigl\{{#1}\bigr\}}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newtheorem{prop}{Proposition}   %Use this to start a numbered Proposition
+\newtheorem{lem}[prop]{Lemma} %Use this to start a numbered Lemma
+\newtheorem{thm}[prop]{Theorem} %Use this to start a numbered Theorem
+\newtheorem{defn}{Definition} %Use this to start a numbered Definition
+\newtheorem{ex}{Example} %Use this to start a numbered Example
+\newtheorem{corollary}[prop]{Corollary}
+\newtheorem{notation}{Notation}
+\newtheorem{rem}[prop]{Remark}
+
+\title{The $k$-color poset Ramsey number of the diamond is $2k$}
+\author{Tom Bohman \, \and Will Cong \and Quentin Dubroff
+\and Teresa Huang \and Zheyuan Li \and BangTam Ngo}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The $k$-color Ramsey number of a poset $P$ is
+the smallest dimension $d$ such that any $k$-coloring
+of the $d$-dimensional Boolean lattice contains a monochromatic
+induced copy of $P$. For $ j\ge 2$ the $j$-diamond is the poset that consists of a maximum
+element, a minimum element and an antichain of size $j$. We
+prove that the $k$-color Ramsey number of the $j$-diamond is at
+most $jk$. Colorings of the Boolean lattice that assign sets of the
+same size the same color provide matching lower bounds for $j \in \{2,3,4\}$.
+\end{abstract}
+
+
+
+\section{Introduction}
+
+We consider Ramsey numbers for induced posets, a
+line of inquiry that was initiated by Axenovich and Walzer \cite{AW}.
+Let
+$B_n$ denote the $n$-dimensional Boolean lattice, which is
+the subset lattice of an $n$-element set.
+We define the $k$-color Ramsey number of a finite poset
+$P$ to be the smallest $n$ such that any coloring of
+the elements of $B_n$ with $k$ colors contains a
+monochromatic induced copy of $P$, where we say that
+$ {\mathcal P} \subseteq B_n$ is an induced copy of $P$ if there
+is a bijection $ \varphi: P \to \mathcal P $ such that
+$ x \le y $ if and only if $ \varphi(x) \subseteq \varphi(y)$.
+
+As we are working within the Boolean lattice, which is
+universal in the sense that every poset can be embedded
+in a Boolean lattice of sufficiently large dimension, the natural
+starting point for this study is the induced poset Ramsey numbers of
+the Boolean lattices themselves. There are a number of works that
+address the 2-color case (i.e. the diagonal poset Ramsey numbers).
+See \cite{AW},
+\cite{LT},
+\cite{CoxStolee},  \cite{BohmanPeng} and \cite{Winterlower}.
+The currently best known bounds are
+\[ 2.7n \le  R_2( B_n) \le n^2 - (1-o(1))n \log n, \]
+which were established by Ivan and Wessels \cite{IvanWessels}
+and Axenovich and Winter \cite{AWinterDiag}, respectively.
+
+Here we focus on the multi-color poset Ramsey numbers. Let $ X = [n]$.
+The Lubell mass of a collection of sets $ \cF \subseteq 2^{X}$ is defined to
+be
+\[  \ell( \cF) = \sum_{A \in \cF} \frac{1}{ |A| }.\]
+M\'eroueh \cite{LYM} proved that for any fixed poset $P$ there is some constant $ C_P$ such that the
+Lubell mass of
+$ \cF \subseteq 2^X$  that contains no copy of $P$ is at most $ C_P$. This result
+directly implies that for any fixed poset $P$ we have $ R_k(P) \le C_P k$.
+
+Our focus is on the 2-dimensional Boolean lattice $B_2$, which is also
+known as the diamond. This Ramsey number has been discussed in
+the literature \cite{Vshaped} \cite{katona}. For example, Chen, Chen, Cheng, Li and Liu
+note that forbidden poset theory implies $ R_k(B_2) \le 8k/3$ and ask
+for the limit as $k$ tends to infinity of $ R_k(B_2)/k$. Here we resolve
+this question in a strong form.
+\begin{thm}\label{thm:diamond}
+\[ R_{k}(B_2) = 2k.\]
+\end{thm}
+\noindent
+This result is somewhat surprising in light of the recent progress on the
+corresponding poset Tur\'an problem. It turns out that the maximum number
+of sets in a family $ \cF \subset 2^X$ that does not contain a copy of $ B_2$
+is significantly larger than the middle two layers of the Boolean lattice \cite{Tompkins}. In light of
+this result, one might be tempted to believe that a number of such collections could be worked
+into a partition of $2^X$ and thereby establish that the $k$-color Ramsey number is more
+than $2k$. We show that this is not the case.
+
+
+The proof of  Theorem~\ref{thm:diamond} adapts to the setting of
+general poset diamonds. For $j \ge 2$ define the $j-diamond$ to be the height 3 poset that
+consists of a maximum element, a minimum element, and an antichain with
+$j$ elements. Note that $ D_2 = B_2$. Our main result is the following.
+\begin{thm}\label{thm:main}
+Let $ j \ge 2$. Then
+\[R_k( D_j) \le jk. \]
+\end{thm}
+\noindent
+Note that $ B_{j-1}$ does not contain a copy of $ D_j$ for $ j=2,3,4$. It follows that in these
+cases the coloring of $B_n$ that assigns $j$ consecutive level-sets the same color does not
+contain a monochromatic induced copy of $ D_j$. This then implies $ R_k(D_j) \ge jk $ for $ j \in \{2,3,4\}$.
+\begin{corollary}
+We have $ R_k( D_3) = 3k $ and $ R_k(D_4) = 4k$.
+\end{corollary}
+\noindent
+The smallest diamond for which the $k$-color Ramsey number remains open is $ D_5$. The best known
+bounds in this case are $ 4k \le R_k( D_5) \le 5k$.
+
+\end{document}

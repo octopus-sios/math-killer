@@ -1,0 +1,38 @@
+% Jan Goedgebeur, Jarne Renders and Steven Van Overberghe
+% Generation of Cycle Permutation Graphs and Permutation Snarks
+% https://arxiv.org/abs/2411.12606
+% Excerpts: preamble, sections 1, 2.1, 3.2 and 4 (open problem from
+% Brinkmann et al., J. Combin. Theory Ser. B 103 (2013), Problem 1).
+\newcommand{\Jarne}[1]{{\color{red} Jarne: #1}}
+\newcommand{\Jan}[1]{{\color{cyan} Jan: #1}}
+\newcommand{\steven}[1]{{\color{green} Steven: #1}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{observation}{Observation}
+
+A \emph{cycle permutation graph} is a cubic graph containing a $2$-factor consisting of two chordless cycles. One can easily see that both of these cycles must have length $n/2$, where $n$ is the order of the graph.
+
+We are also interested in cycle permutation graphs which are \emph{snarks}, i.e.\ non-$3$-edge colourable. In this case we call them \emph{permutation snarks}. We note that in some definitions, snarks are required to be \emph{cyclically $4$-edge-connected} and/or of \emph{girth} at least $5$,
+however, this is always the case for permutation snarks of order $n > 6$. A graph is \emph{cyclically $k$-edge-connected} if the removal of fewer than $k$ edges cannot separate the graph into two components each containing a cycle and its \emph{girth} is the length of a shortest cycle. Note that a cycle permutation graph with a cycle of length $4$ is always hamiltonian and hamiltonian graphs cannot be snarks.
+Moreover, an edge cut $X$ can only separate a cycle permutation graph into components if $X$ either contains all edges connecting the two chordless cycles or if $X$ contains at least two edges in one of the chordless cycles. If $\lvert X \rvert \le 3$, the former can only happen if the cycle permutation graph has order $6$ and the latter if one of the components is a single vertex.
+
+We first define some terminology. Let $G$ be a \emph{subcubic} graph of even order $n$, i.e.\ a graph in which all vertices have degree at most $3$.
+If $G$ contains two vertex-disjoint chordless cycles $C_1$ and $C_2$ of length $k:= n/2$, then $F := \{C_1, C_2\}$ is called a \emph{permutation $2$-factor} of $G$, i.e.\ a $2$-factor consisting of chordless cycles $C_1$ and $C_2$. We call any edges of $G$ that have one endpoint in $C_1$ and one endpoint in $C_2$ \emph{spokes} of $F$. If the vertices of degree $2$ in $G$ on one of the cycles induce a path, we call this cycle $\emph{consecutive}$ and we call $F$ a \emph{consecutive permutation $2$-factor} of $G$.
+
+
+It is easy to see that a permutation snark cannot have order $0\bmod 4$. Otherwise, the induced cycles of a permutation $2$-factor are even and we can colour their edges using two colours and give all other edges the third colour. Hence, a permutation snark can only exist for orders $2\bmod 4$. It was shown by Má\v{c}ájova and \v{S}koviera~\cite{MS19} that there exist (cyclically $5$-edge-connected) permutation snarks on every order $n\equiv 2\bmod 8$ for $n\geq 10$ ($n\geq 34$). However, so far no examples of order $n\equiv 6\bmod 8$ are known and in fact this was posed as an open problem in \cite[Problem~1]{BGHM13}, where all permutation snarks up to order $34$ were determined. Má\v{c}ájova and \v{S}koviera proved~\cite{MS19} that a smallest example, if it exists, must be cyclically $5$-edge-connected. From the permutation snarks, we filtered the ones which are cyclically $5$-edge-connected. These counts are found in the fourth column of Table~\ref{tab:counts_nonham_cycle_permutation_graphs}.
+
+Using the results of Algorithm~\ref{alg:recursive_method_weak_orderly_snark} found in Table~\ref{tab:counts_nonham_cycle_permutation_graphs}, we showed the following.
+\begin{proposition}
+    A smallest permutation snark of order $6\bmod 8$ has order at least $54$.
+\end{proposition}
+
+One can define cycle permutation graphs of order $n=2k$ given a $k$-permutation. Let $G(\pi)$ be the cubic graph consisting of two disjoint $k$-cycles $x_0x_1\ldots x_{k-1}$ and $y_0y_1\ldots y_{k-1}$ and edges $x_iy_{\pi(i)}$ for $0\leq i\leq k-1$.
+
+% Original question (transcribed from the PDF; Brinkmann, Goedgebeur,
+% Hägglund and Markström, https://arxiv.org/pdf/1206.6690, §4.2, p. 9).
+\textbf{Problem 1.} Do all permutation snarks have $8k+2$ vertices, where
+$k=1,2,3,\ldots$?

@@ -5,6 +5,8 @@ See PROOF.md for why the finite computations suffice.
 """
 from itertools import combinations
 
+from itertools import product
+
 if not __debug__:
     raise RuntimeError("run without -O")
 
@@ -409,6 +411,175 @@ def compute(layers, exponent=False):
     return g
 
 
+# Simple (left-associated) brackets. The premise for these three is [a,b]=1.
+LAWS = ("cdbadc", "cdbcadcb", "cdbdadcb")
+
+
+class Edge(Presentation):
+    def relations(self, c, exponent):
+        assert not exponent
+        yield self.pair(1, 2)
+        yield from self.commute_rule(1, 2, c - 2)
+        yield from super().relations(c, False)
+        B = self.pair
+        for x, i in self.letters(c):
+            for y, j in self.letters(c - i):
+                for z, k in self.letters(c - i - j):
+                    if 2*i + j + k <= c:
+                        t = B(B(x, y), B(x, z))
+                        yield self.mul(t, B(B(B(x, y), z), x))
+                        for v in (x, y, z):
+                            yield B(t, v)
+        for z, i in self.letters(c):
+            x, y = B(1, z), B(2, z)
+            for u, j in self.letters(c - 2*i - 2):
+                yield self.mul(B(B(x, u), y), B(B(y, u), x))
+
+
+def left(word, letters, bracket):
+    x = letters[word[0]]
+    for y in word[1:]:
+        x = bracket(x, letters[y])
+    return x
+
+
+def certify_laws():
+    g = Edge()
+    layers = [4]
+    for c in range(2, 9):
+        layers.append(g.extend(c))
+    print("One-edge central layers:", layers)
+    assert layers == [4, 5, 6, 10, 10, 12, 8, 0]
+    g.certify()
+
+    def check(word):
+        assert not left(word, dict(zip("abcd", (1, 2, 4, 8))), g.pair), word
+
+    for word in LAWS:
+        check(word)
+    try:
+        mutant = LAWS[0][:-1] + "a"
+        check(mutant)
+    except AssertionError as e:
+        assert e.args == (mutant,)
+        print("Corrupted law rejected")
+    else:
+        raise AssertionError("corrupted law accepted")
+
+
+def prove(bound, edge=False):
+    """First exact equalities, then deductions about membership in upper centers."""
+    G = [1, 2, 3, 4]
+    levels = [[], G]
+    P = list(range(5))  # disjoint-set forest; zero is the identity
+    table = {}
+    triangles = []
+    pairs = []
+
+    def root(x):
+        while P[x] != x:
+            P[x] = P[P[x]]
+            x = P[x]
+        return x
+
+    def equate(x, y):
+        x, y = root(x), root(y)
+        P[max(x, y)] = min(x, y)
+
+    def B(x, y):
+        if not x or not y or x == y:
+            return 0
+        return table[min(x, y), max(x, y)]
+
+    for m in range(2, bound + 1):
+        fresh = []
+        first = len(P)
+        for i in range(1, m//2 + 1):
+            for x, y in product(levels[i], levels[m-i]):
+                if x < y:
+                    fresh.append((x, y))
+                    table[x, y] = len(P)
+                    P.append(len(P))
+        if edge and m == 2:
+            equate(B(1, 2), 0)
+
+        start = len(triangles)
+        for i in range(1, m):
+            for j in range(i, (m-i)//2 + 1):
+                for x, y, z in product(levels[i], levels[j], levels[m-i-j]):
+                    if x <= y <= z:
+                        p, q, r = B(x, y), B(y, z), B(z, x)
+                        u, v, w = B(p, z), B(q, x), B(r, y)
+                        triangles.append((u, v, w))
+                        if x == y:
+                            equate(v, 0)
+                        if y == z:
+                            equate(u, 0)
+                        if not p:
+                            equate(v, w)
+                        if not q:
+                            equate(w, u)
+                        if not r:
+                            equate(u, v)
+
+        for i in range(1, m//2):
+            for j in range(1, (m-2*i)//2 + 1):
+                for x, y, z in product(levels[i], levels[j], levels[m-2*i-j]):
+                    t = B(B(x, y), B(x, z))
+                    if not B(y, z):
+                        equate(t, 0)
+
+        if not edge:
+            for word in LAWS:
+                cost = tuple(word.count(a) for a in "abcd")
+                for weights in product(range(1, m), repeat=4):
+                    if sum(x*y for x, y in zip(weights, cost)) != m:
+                        continue
+                    for h in product(*(levels[i] for i in weights)):
+                        if not B(h[0], h[1]):
+                            equate(left(word, dict(zip("abcd", h)), B), 0)
+
+        # Cyclic rule: any two trivial imply the third is trivial.
+        new = triangles[start:]
+        changed = True
+        while changed:
+            changed = False
+            for x, y, z in new:
+                a, b, c = root(x), root(y), root(z)
+                if (a == 0) + (b == 0) + (c == 0) == 2:
+                    equate(a+b+c, 0)
+                    changed = True
+        for x, y in fresh:
+            v = root(B(x, y))
+            table[x, y] = v
+            if v:
+                pairs.append((x, y, v))
+        levels.append([x for x in range(first, len(P)) if root(x) == x])
+
+    print("Exact stage:", [len(row) for row in levels[1:]])
+    # height[x] = h records a proof that x belongs to Z_h.
+    height = {0: 0}
+    triangles = [tuple(map(root, t)) for t in triangles]
+    while not all(x in height for x in G):
+        before = len(height)
+        for row in reversed(levels[1:-1]):
+            for x in row:
+                if x not in height:
+                    vs = [B(x, y) for y in G]
+                    if all(v in height for v in vs):
+                        height[x] = 1 + max(map(height.get, vs))
+        for x, y, v in pairs:
+            if v not in height and (x in height or y in height):
+                height[v] = min(height[t] for t in (x, y) if t in height)
+        for tri in triangles:
+            if sum(t in height for t in tri) == 2:
+                (v,) = (t for t in tri if t not in height)
+                height[v] = max(height[t] for t in tri if t in height)
+        assert len(height) > before, "upper center did not reach generators"
+    print("Upper central bounds for generators:", [height[x] for x in G])
+    assert max(height[x] for x in G) <= (11 if edge else 29)
+
+
 if __name__ == "__main__":
     print("Exponent-four comparison")
     group = compute([4, 6, 8, 13, 7, 0], exponent=True)
@@ -419,3 +590,8 @@ if __name__ == "__main__":
     Law(group).verify()
     mutation(group)
     print("Verified: log2 orders 38 (exponent four) and 268 (involution law)")
+    print("Unrestricted nilpotence (eliminating perfect residual)")
+    prove(9, edge=True)
+    certify_laws()
+    prove(11)
+    print("Nilpotence verified: unrestricted |G_4| = 2^268")
