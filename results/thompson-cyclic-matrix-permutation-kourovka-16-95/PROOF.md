@@ -143,7 +143,7 @@ The checker also constructs and tests rank-one witnesses over small fields and r
   $D\le k<(D+1)qpH'\le H$, since $(D+1)qp\le q^D-1$. The baseline therefore has enough copies, and the remaining length is a positive multiple of $qp$. This variant avoids needing the general zero-sum theorem for the cutoff.
 
 * [ThompsonGeneral](../../lean/Conjectures/ThompsonGeneral.lean) proves `rank_one_blocks` (part 2) with the stated $h\ge d(p-1)$. For the block lemma, take the same $2h$ positions and use the group algebra of $F\times\mathbb Z/h\mathbb Z$ over $F$. Denote the basis element at $g$ by $[g]$. For each of the $d$ prime-field basis directions $e$, the factor $1-[e]$ has $p$-th power zero by Frobenius. For the last cyclic direction its $h$-th power vanishes. By
-  $1-[g+g']=(1-[g])+[g](1-[g'])$,
+  $1-[g+g']=(1-[g])+[g]\,(1-[g'])$,
   a product of more than $d(p-1)+h-1$ such differences in arbitrary directions vanishes: expand along the generators and some exponent must reach its limit. Apply this to the $2h$ directions $(u_i,1)$. The coefficient at zero would be one from the empty subset if there were no nonempty zero-sum subset. The second coordinate forces a multiple of $h$ positions and the first rules out all $2h$, giving the required block.
 
 ## Binary matrices without a rank restriction: the Lean argument
