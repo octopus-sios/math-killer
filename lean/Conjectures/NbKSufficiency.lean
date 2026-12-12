@@ -67,4 +67,3 @@ theorem sufficient (h : G.Admissible) (q : G.Layout A B s t I P)
 
 end Net
 end NbK
-

@@ -104,4 +104,3 @@ theorem witnesses (n : ℕ) (hn : 12 ≤ n) :
 
 end Net
 end NbK
-

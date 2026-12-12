@@ -167,4 +167,3 @@ theorem avg_close (h : G.Admissible) {t : V} (ht : G.AtHead T t) (x : V) :
 
 end Net
 end NbK
-

@@ -102,4 +102,3 @@ theorem separated (h : G.Admissible) {S T : Finset V} (hd : Disjoint S T)
 
 end Net
 end NbK
-

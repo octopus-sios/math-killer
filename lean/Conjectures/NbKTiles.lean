@@ -180,4 +180,3 @@ theorem tiles_lower {ι : Type*} (h : G.Admissible) (I : Finset ι) (P : ι → 
 
 end Net
 end NbK
-

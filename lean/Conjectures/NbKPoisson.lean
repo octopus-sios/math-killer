@@ -214,4 +214,3 @@ theorem solve (h : G.Admissible) (b : V → ℝ) (hb : ∑ x, b x = 0) :
 
 end Net
 end NbK
-

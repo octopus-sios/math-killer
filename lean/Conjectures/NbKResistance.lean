@@ -108,4 +108,3 @@ theorem R_diag (h : G.Admissible) (s : V) : G.R s s = 0 := by
 
 end Net
 end NbK
-

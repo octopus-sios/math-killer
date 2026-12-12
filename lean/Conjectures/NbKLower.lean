@@ -119,4 +119,3 @@ theorem separated_lower (h : G.Admissible) (A B : Finset V) (s t : V) (hd : Disj
 
 end Net
 end NbK
-

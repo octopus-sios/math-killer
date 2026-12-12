@@ -138,4 +138,3 @@ theorem hit_div (h : G.Admissible) {t : V} (ht : G.AtHead T t) (x : V) :
 
 end Net
 end NbK
-

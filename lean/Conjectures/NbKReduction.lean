@@ -126,4 +126,3 @@ theorem both (h : G.Admissible) (K : ℝ) (hk : K = G.KE ∨ K = G.KV) :
 
 end Net
 end NbK
-

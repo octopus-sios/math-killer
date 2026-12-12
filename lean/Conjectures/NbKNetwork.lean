@@ -261,4 +261,3 @@ theorem Electrical.bound (h : G.Admissible) (e : G.Electrical F v b)
 
 end Net
 end NbK
-
