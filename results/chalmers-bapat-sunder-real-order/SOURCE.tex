@@ -1,0 +1,114 @@
+% Logan R. Chalmers, arXiv:2611.23269v2, excerpts: preamble and Secs. 1, 2 (end).
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+The permanent of an $n\times n$ matrix $A=[a_{i,j}]$ is
+\begin{equation}
+\per(A)=\sum_{\sigma\in S_n}\prod_{i=1}^{n}a_{i,\sigma(i)},
+\end{equation}
+where $S_n$ denotes the symmetric group. For positive semidefinite $A$
+one has $\per(A)\ge 0$ \cite{Minc}. Given a positive semidefinite
+Hermitian $A$, define the $n\times n$ matrix $F_A=[f_{i,j}]$ by
+\begin{equation}\label{eq:FA}
+f_{i,j}=a_{i,j}\,\per\bigl(A(i,j)\bigr),
+\end{equation}
+where $A(i,j)$ is the $(n-1)\times(n-1)$ submatrix of $A$ obtained by
+deleting the $i$-th row and the $j$-th column; we call $F_A$ the
+\emph{Bapat--Sunder matrix} of $A$. The Laplace expansion of
+the permanent gives $\sum_j f_{i,j}=\per(A)$ for every $i$, so
+$\per(A)$ is an eigenvalue of $F_A$ with the all-ones eigenvector;
+moreover $F_A$ is again positive semidefinite \cite{BapatSunder1986,
+Drury2018}. When $A$ is real, $F_A$ is moreover real symmetric: since
+$A(i,j)^{\mathsf T}=A(j,i)$ and $\per(M^{\mathsf T})=\per(M)$, we have
+$f_{j,i}=a_{j,i}\per(A(j,i))=a_{i,j}\per(A(i,j))=f_{i,j}$.
+
+In 1986 Bapat and Sunder \cite{BapatSunder1986} asked whether $\per(A)$
+is necessarily the \emph{largest} eigenvalue of $F_A$; since $\per(A)$
+is always an eigenvalue, the question is equivalent to the following,
+which we call the \emph{Bapat--Sunder eigenvalue conjecture}.
+
+\begin{conjecture}[Bapat--Sunder \cite{BapatSunder1986}]\label{conj:BS}
+If $A$ is an $n\times n$ positive semidefinite Hermitian matrix, then
+$\lambda_1(F_A)\le\per(A)$, where $\lambda_1$ denotes the largest
+eigenvalue.
+\end{conjecture}
+
+In 2018 Drury \cite{Drury2018} disproved the Bapat--Sunder eigenvalue
+conjecture with a complex rank-two $8\times 8$ Gram matrix for which
+$\lambda_1(F_A)>\per(A)$. Because Drury's witness has non-real
+entries, his example did not decide whether the property might still hold for
+real symmetric matrices. Drury made this remaining possibility
+explicit in the following conjecture:
+
+\begin{conjecture}[Drury {\cite[Conjecture~3]{Drury2018}}]\label{conj:D3}
+If $A$ is a real positive semidefinite matrix, then
+$\lambda_1(B)=\per(A)$. Here $B=F_A$ is defined by \eqref{eq:FA} and
+$\lambda_1(B)$ is its largest eigenvalue.
+\end{conjecture}
+\begin{theorem}\label{thm:main}
+Conjecture~\ref{conj:D3} is false. There is a real positive
+semidefinite $32\times 32$ integer matrix $A$ of rank $4$ and an
+integer vector $x\in\Z^{32}$ with
+\[
+x^{\mathsf T}F_A\,x>\per(A)\,x^{\mathsf T}x,
+\qquad\text{hence}\qquad
+\lambda_1(F_A)>\per(A).
+\]
+\end{theorem}
+The behavior under one- and two-column deletion can also be certified
+exactly. For an
+$m\times m$ matrix $A'$ obtained by deleting columns of $V$, put
+$p=\per(A')$ and let $J$ be the all-ones matrix. Exact evaluation gives
+$p>0$ for every $A'$ considered below. If $r,s$ are positive
+integers, then positive definiteness of the integer matrix
+\[
+C_{r,s}=rm p\,I-smF_{A'}+spJ
+\]
+is equivalent to every eigenvalue of $F_{A'}$ on the orthogonal
+complement of the all-ones vector being strictly less than
+$(r/s)p$. Fraction-free Bareiss elimination, applied to $C_{123,125}$,
+verifies that all its leading principal minors are positive for each of
+the $32$ single-column deletions. Thus every resulting $31\times31$
+matrix $A'$ satisfies $\lambda_1(F_{A'})=\per(A')$, with every competing
+eigenvalue below $0.984\,\per(A')$. Applying the same exact test to
+$C_{1,1}$ verifies that none of the $496$ matrices obtained by deleting
+two columns violates the inequality either. These computations probe
+only subsets of the present witness, and the minimal order of a real
+counterexample remains unknown:
+Conjecture~\ref{conj:BS} holds for all Hermitian $A$ of order at most
+$3$ \cite{BapatSunder1986}, while the present example shows that the
+minimal real order is at most $32$.
+
+% Anonymous, Sharp logarithmic growth of the Bapat--Sunder eigenvalue ratio
+% Evidence Press 0.1.0-candidate, November 2026, DOI 10.5281/zenodo.24509057
+% Verbatim excerpts from manuscript.tex (CC0), preamble, Sec. 1.1 and
+% Open problems, items 1 (answered here) and 2 (still open).
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathbb K}
+\newcommand{\cD}{\mathcal D}
+\subsection{The question}
+Throughout, $\K$ denotes either $\R$ or $\C$. A \emph{Gram matrix} over $\K$ is a matrix $A=(a_{ij})$ with $a_{ij}=v_i^*v_j$ for vectors $v_1,\dots,v_n\in\K^d$; these are exactly the positive semidefinite (Hermitian or real symmetric) matrices, and the \emph{rank} of $A$ is the dimension of the span of the $v_i$. A \emph{correlation matrix} is a Gram matrix with unit diagonal. The \emph{permanent} of an $n\times n$ matrix is $\per A=\sum_{\sigma\in S_n}\prod_{i=1}^n a_{i\sigma(i)}$.
+For positive semidefinite $A$ of order $n$ with positive diagonal set
+\[
+ F_A=\bigl(a_{ij}\per A(i,j)\bigr)_{i,j=1}^n,\qquad
+ B(A)=\frac{\lambda_{\max}(F_A)}{\per A},
+\]
+where $A(i,j)$ is the $(n-1)\times(n-1)$ matrix obtained by deleting row $i$ and column $j$. Expanding $\per A$ along row $i$ gives $F_A\one=(\per A)\one$, where $\one$ is the all-ones vector. So $\per A$ is always an eigenvalue of $F_A$ and $B(A)\ge1$. Bapat and Sunder \cite[Conjecture~3]{BS} conjectured that $\per A$ is the \emph{largest} eigenvalue, that is, that $B(A)=1$ for every positive semidefinite $A$.
+In their paper it arises as a special case of a stronger problem about the whole Schur power matrix (see Section~1.2), which they proved for $n\le3$ \cite[Theorem~2]{BS}. Multiplying $A$ on both sides by a positive diagonal matrix leaves $B(A)$ unchanged (Section~\ref{sec:poly}), so it suffices to study correlation matrices. We write
+\[
+ b_\K(n)=\sup\{B(A): A \text{ a correlation matrix of order } n \text{ over }\K\}.
+\]
+
+\section{Open problems}\label{sec:open}
+This section lists questions the paper leaves open.
+\begin{enumerate}
+\item \emph{Second-order term.} Is $b_\R(n)=\frac12\log n+O(1)$? The gap between our bounds is $O(\log\log n)$, and the constants in the lower bound have not been optimised.
+\item \emph{Minimal real order.} The smallest order of a real counterexample is at most $27$. What is it?
+\end{enumerate} % excerpt ends after second item
+
