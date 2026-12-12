@@ -1,0 +1,28 @@
+% Colin Defant, Log-Concavity in Narayana Transforms and Stack-Sorting Fibers
+% arXiv:2611.13479v2. Excerpts (including preamble commands).
+\definecolor{Teal}{rgb}{0,0.60,0.60}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{question}[theorem]{Question}
+\newcommand{\dfn}[1]{\textcolor{Teal}{\emph{#1}}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\renewcommand{\aa}{\mathbf a}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\p}{\widetilde{N}}
+For a nonnegative integer $n$, let $[n]=\{1,\ldots,n\}$.
+A nonnegative sequence $(b_j)_{j=0}^d$ is \dfn{log-concave} if $b_j^2\geq b_{j-1}b_{j+1}$ for $1\leq j\leq d-1$, and it has \dfn{no internal zeros} if the indices of its positive terms form an interval. A polynomial with nonnegative coefficients is \dfn{log-concave} if its coefficient sequence is log-concave. A polynomial $\sum_{j=0}^db_jx^j$ is called \dfn{ultra-log-concave of order $d$} if the sequence
+$(b_j/\binom{d}{j})_{j=0}^d$ is log-concave and has no internal zeros. Ultra-log-concave polynomials are log-concave.
+Let $N_0(x)=1$, and let $N_q(x)=\sum_{j=1}^{q}q^{-1}\binom qj\binom q{j-1}x^j$ for each integer $q\geq 1$. Let $C_j=\frac1{j+1}\binom{2j}{j}$ be the $j$th Catalan number. The shifted Narayana polynomials $\p_m(x)=N_{m+1}(x)/x$ satisfy
+\begin{equation}\label{eq:NarayanaGamma}
+ \p_m(x)=\sum_{j=0}^{\lfloor m/2\rfloor}
+ C_j\binom m{2j}x^j(1+x)^{m-2j}.
+\end{equation}
+For a nonempty subset $J$ of $[r]$, let
+$\Delta_J=\conv\{e_j:j\in J\}\subseteq\RR^r$, where $\conv$ denotes convex hull.
+\begin{question}\label[question]{ques:dilatedTrees}
+Fix a tree $T$ on $[r]$, a tuple $\aa\in\ZZ_{>0}^{r}$, and a positive integer $m_e$ for each edge $e\in E(T)$. Set
+\[P=\aa+\sum_{e\in E(T)}m_e\Delta_e\subseteq\RR_{>0}^r. \]
+Is the polynomial
+\[ \sum_{(q_1,\ldots,q_r)\in P\cap\,\ZZ^r}\prod_{i=1}^rN_{q_i}(x)\]
+real-rooted? Is it log-concave?
+\end{question}
