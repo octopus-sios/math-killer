@@ -10,11 +10,11 @@ Every entry below links directly to its verbatim primary source (`SOURCE.tex`), 
 
 | Metric | Count |
 |---|---:|
-| **Total Published Results** | **38** |
+| **Total Published Results** | **39** |
 | `✅` Lean 4 Verified (zero `sorry`, kernel-replayed) | 13 |
 | `🟢` Exact Computational Proof + Independent Audit | 20 |
 | `🟡` Lean 4 Formalization In Progress | 0 |
-| `⬜` Written Proof Independently Audited (queued for Lean) | 5 |
+| `⬜` Written Proof Independently Audited (queued for Lean) | 6 |
 
 ## Results
 
@@ -58,6 +58,7 @@ Every entry below links directly to its verbatim primary source (`SOURCE.tex`), 
 | 36 | **[The binary q-analog of the Fano plane: a hyperplane section has at most 19 β-flats, down from Kurz's 22.](results/q-fano-packing/PROOF.md)** Equivalently $\lvert X_H\rvert \ge 44$ (Kurz: 41), with no spanning hypothesis. So if the design exists, it has at least 92 non-α-points and at most 35 α-points (Kurz: 85 and 42). Kurz exhibits a section with 15 β-flats, so the maximum now lies between 15 and 19. | `🟢` Exact Compute + Audited | [Proof](results/q-fano-packing/PROOF.md) · [Source](results/q-fano-packing/SOURCE.tex) · [Verify](results/q-fano-packing/verify.py) · [Kurz, Thm 6.10 & Problems 8.1–8.2](https://arxiv.org/abs/2611.30333v1) |
 | 37 | **[Sheehan's 1975 Conjecture at treewidth four: every Hamiltonian 4-regular graph of treewidth ≤ 4 has at least 12 Hamilton cycles.](results/sheehan-four-regular-second-hamiltonian-cycle/PROOF.md)** More strongly, for every edge $e$, the number of Hamilton cycles using $e$ and the number avoiding $e$ are each either $0$ or at least $6$ — both sharp on $K_5$, at unbounded order (treewidth $4$ is the first non-vacuous width for $4$-regular graphs). Proved by exact integer capped boundary-table closure across 2,030 orbit representatives; unrestricted treewidth $\ge 5$ remains open. | `🟢` Exact Compute + Audited | [Proof](results/sheehan-four-regular-second-hamiltonian-cycle/PROOF.md) · [Source](results/sheehan-four-regular-second-hamiltonian-cycle/SOURCE.tex) · [Verify](results/sheehan-four-regular-second-hamiltonian-cycle/verify.py) · [Liu–Liu–Ning (restatement)](https://arxiv.org/abs/2611.06985v1) |
 | 38 | **[Disproof of Hao–Luo–Máčajová's Black-Spectrum Interval Conjecture (Conjecture 4.1): Counterexample at 36 Vertices & Infinite 18m-Vertex Family.](results/cubic-two-quasi-bisection/PROOF.md)** **Disproved** (end-to-end Lean 4; first assertion of Conjecture 4.1): for every $m \ge 2$, constructs a connected simple cubic graph $G_m$ on $18m$ vertices with a perfect matching whose valid $2$-colouring black spectrum is $\{8m, 8m+1, \dots, 10m\} \setminus \{8m+1, 10m-1\}$ — two noncentral holes at distance $m-1$ from the midpoint (starting at 36 vertices with spectrum $\{16, 18, 20\}$). Because the midpoint $9m$ is attained, the separate conditional in Conjecture 4.1 about graphs missing $n/2$ remains open. | `✅` Lean 4 | [Proof](results/cubic-two-quasi-bisection/PROOF.md) · [Source](results/cubic-two-quasi-bisection/SOURCE.tex) · [Verify](results/cubic-two-quasi-bisection/verify.py) · [Lean](lean/Conjectures/CubicTwoQuasiBisection.lean) · [arXiv](https://arxiv.org/abs/2612.10042v1) |
+| 39 | **[Exact Ramsey Number of Even Cycles with Pendant Leaves: R(Cₙᵏ) = 2k + n − 1 (Om Shah, Question 6.1).](results/ramsey-pendant-hexagon-broom/PROOF.md)** **Proved (yes, full range):** for every even $n \ge 8$ and every $k \ge n/2$ with $k + n/2$ odd, closing the broom $B_{k,n}$ into a cycle $C_n^k$ with all $k$ leaves at one centre vertex leaves the diagonal Ramsey number unchanged at $R(C_n^k) = 2k + n - 1$ — settling Shah's Question 6.1 and giving the lower broom value rather than the star value predicted by Low–Kapbasov Conjecture 4.2 in this parity. Self-contained proof via neighbourhood path-shifting in balanced colourings and a unified bipartite covering lemma in unbalanced colourings. | `⬜` Audited (queued for Lean) | [Proof](results/ramsey-pendant-hexagon-broom/PROOF.md) · [Source](results/ramsey-pendant-hexagon-broom/SOURCE.tex) · [arXiv](https://arxiv.org/abs/2612.03131v1) |
 
 ## Verification Standard
 

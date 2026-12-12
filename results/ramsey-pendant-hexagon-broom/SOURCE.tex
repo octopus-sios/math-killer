@@ -1,0 +1,34 @@
+% Om Shah, "The Ramsey number of a hexagon with $k$ pendant edges at one
+% vertex is $2k+5$ for even $k\ge 4$", arXiv:2612.03131v1.
+% Excerpts from the preamble, Section 1 and Section 6, Question 6.1.
+% Original citation keys retained: LK26 = Low and Kapbasov (2026),
+% YL16 = Yu and Li (2016).
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+All graphs are finite and simple. For a graph $G$, the \emph{diagonal Ramsey
+number} $R(G)=R(G,G)$ is the least integer $N$ such that every colouring of
+the edges of the complete graph $K_N$ with the colours red and blue contains a
+monochromatic copy of $G$. Copies are subgraphs, which need not be induced.
+Following Low and Kapbasov~\cite{LK26}, we let $C_n^k$ denote
+``a cycle $C_n$ with $k$ pendant edges at a common vertex of the cycle''.
+This vertex is the \emph{centre} of $C_n^k$.
+
+They write $B_{k,\ell}$ for the tree on
+$k+\ell$ vertices formed by a path on $\ell$ vertices with $k$ leaves
+attached at one end, and prove that
+$R(B_{k,\ell})=2(k+\ell)-2\lceil\ell/2\rceil-1$ for $k\ge2$ and
+$4\le\ell\le2k-2$ \cite[Theorem~2]{YL16}.
+
+\begin{question}\label{q:general}
+Let $n\ge8$ be even and let $k\ge n/2$ with $k+n/2$ odd. Is
+$R(C_n^k)=2k+n-1$? Equivalently, does closing the broom $B_{k,n}$ into
+$C_n^k$ leave the Ramsey number unchanged? Here $k+n/2$ odd forces
+$k\ge n/2+1$, so $4\le n\le2k-2$ and~\cite[Theorem~2]{YL16} gives
+$R(B_{k,n})=2k+n-1$.
+\end{question}
+
+% Our notation in PROOF.md: n = 2m and h = k+m-1; the quoted broom
+% value is background, not used as a hypothesis.
