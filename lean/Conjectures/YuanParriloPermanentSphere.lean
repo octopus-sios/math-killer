@@ -103,4 +103,30 @@ theorem permanent_four_matching (M : Matrix (Fin 4) (Fin 4) ℂ) {s : ℝ}
       exact edge_estimate _ _ _ _ _ _ _ (norm_nonneg _) (norm_nonneg _)
         (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) h₁ h₂ h₃ hs
 
+
+theorem permanent_three_matching (M : Matrix (Fin 3) (Fin 3) ℂ) {s : ℝ}
+    (diag : ∀ i, ‖M i i‖ = 1)
+    (symm : ∀ i j, ‖M i j‖ = ‖M j i‖)
+    (h₁ : ‖M 0 1‖ ≤ s) (h₂ : ‖M 0 2‖ ≤ s) (h₃ : ‖M 1 2‖ ≤ s)
+    (hs : s+s^2 ≤ 1) :
+    ‖M.permanent‖ ≤ (1+s)^2 := by
+  let a := ‖M 0 1‖
+  let b := ‖M 0 2‖
+  let c := ‖M 1 2‖
+  let N := !![1,a,b; a,1,c; b,c,1]
+  have hN (i j) : ‖M i j‖ = N i j := by
+    fin_cases i <;> fin_cases j <;> simp [N,a,b,c,diag] <;> apply symm
+  have he : N.permanent = (edges a 0 b 0 0 c).permanent := by
+    rw [edge_expansion]
+    simp only [expand3, expand2, Matrix.permanent_unique]
+    change 1 * (1 * 1 + c * c) + a * (a * 1 + c * b) + b * (a * c + 1 * b) = _
+    ring
+  calc
+    ‖M.permanent‖ ≤ ∑ σ : Equiv.Perm (Fin 3), ‖∏ i, M (σ i) i‖ := norm_sum_le _ _
+    _ = N.permanent := by simp only [Matrix.permanent, norm_prod, hN]
+    _ ≤ _ := by
+      rw [he]
+      exact edge_estimate _ _ _ _ _ _ _ (norm_nonneg _) le_rfl (norm_nonneg _) le_rfl
+        le_rfl (norm_nonneg _) (by simpa using h₁) (by simpa using h₂) (by simpa using h₃) hs
+
 end YuanParriloPermanentSphere
