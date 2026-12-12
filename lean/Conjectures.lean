@@ -1,3 +1,6 @@
+import Conjectures.Alspach.Rect
+import Conjectures.Alspach.Read
+import Conjectures.Alspach.Triples
 import Conjectures.Alspach.Packing
 import Conjectures.Alspach.Process
 import Conjectures.Alspach.Track
