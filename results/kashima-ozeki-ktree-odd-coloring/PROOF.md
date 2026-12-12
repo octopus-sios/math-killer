@@ -57,4 +57,24 @@ Work from the leaves towards the root. When every child forest of a branch is in
 
 For sharpness use Kashima and Ozeki's construction. Take a $(k+1)$-clique with center $z$ and other vertices $v_1,\ldots,v_k$. For each $i$ add one vertex on the face omitting $v_i$. In any proper $(k+1)$-coloring this vertex must take the color of $v_i$, so $z$ sees each of the $k$ other colors exactly twice. The resulting $(2k+1)$-vertex $k$-tree is not odd $(k+1)$-colorable.
 
-**Verification scope.** The Python certificates and the structural induction prove the two all-orders results. The accompanying Lean module proves the slice-cover recursion, cover/avoidance duality, and the parity criterion on a finite simple graph. It does not verify the tables or the two theorems end to end.
+## Lean verification
+
+The Lean modules use the addition sequence in [the source](SOURCE.tex) directly: `Built` records the successive vertex sets in the final simple graph, and `KTree` requires the last set to be all vertices. `OddColorable` requires a proper coloring and odd multiplicity of some color at every non-isolated vertex. In the namespace `KashimaOzekiKtreeOddColoring`:
+
+- [`Closure.color`](../../lean/Conjectures/KashimaOzekiKtreeOddColoringGraph.lean) proves the all-orders induction at arbitrary width given finite local closure.
+- [`odd_six`](../../lean/Conjectures/KashimaOzekiKtreeOddColoringFour.lean) proves the unconditional upper bound for **all 4-trees**.
+- [`Sharp.sharp_four` and `Sharp.sharp_five`](../../lean/Conjectures/KashimaOzekiKtreeOddColoringSharp.lean) prove the two lower bounds.
+
+The 5-tree **upper** bound is proved by the Python certificate and written argument above, not yet by Lean.
+
+### A smaller equivalent calculation for the induction
+
+Lean uses virtual labels rather than requiring exact sets of all signatures. A label $X$ can replace a label $Y$ if, whenever a forbidden tuple can be avoided using $X$, it can also be avoided using $Y$. It suffices to check this separately for each row $x$ of $X$: the slice test for $Y$ allows precisely those forbidden values in coordinate $i$ that differ from $x_i$. This permits strengthening a certificate by deleting unnecessary options, as well as adjoining options whose avoidance guarantees already follow. There is no assumption that a virtual option is itself realized by a graph.
+
+Order the slots of each face at its creation. Every later attachment has such a face by `more_faces`. The induction allows an arbitrary label at each currently available face, with the goal of choosing one row per label so the resulting masks are nonzero. Eliminate the newest vertex by combining its child labels, trying both center colors, and requiring the center mask to be nonzero. Replace this branch and the existing label at its parent face by a single label with the implication above. Applying the induction hypothesis and then reversing the replacement gives the desired coloring and rows. At the bare root use the terminal test; on the final graph give every face just the zero row.
+
+At width four the [packed checker](../../lean/Conjectures/KashimaOzekiKtreeOddColoringCheck.lean) uses 68 labels including the zero label. It checks all sibling merges and branch cases via the following shortcuts:
+
+- Every nonempty label contains a translate of the pair of leaf signatures. A family that avoids every forbidden tuple, including tuples with zeros, retains that property under translation. This allows other independent factors to be fixed arbitrarily and leaf pairs to be used in place of larger factors ([rules](../../lean/Conjectures/KashimaOzekiKtreeOddColoringRules.lean)).
+- For two children, one on the face omitting $i$, a [shield](../../lean/Conjectures/KashimaOzekiKtreeOddColoringPins.lean) lists possible obstructing contributions of the other child at the center. Outside this list the first child can repair all coordinates except $i$. Two different outcomes at $i$ outside the shield suffice, allowing both choices of center color. Otherwise the checker tests the branch directly.
+- For three or more children, take a non-leaf label and two translated leaf pairs if available. If either pair together with the label can repair all coordinates on the label’s face, choose the remaining pair first so neither option of the repairing pair spoils the omitted coordinate. This works because the two differences at that coordinate are distinct and nonzero ([sweep lemma](../../lean/Conjectures/KashimaOzekiKtreeOddColoringSweep.lean)). All-leaf cases are checked directly.

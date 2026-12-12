@@ -1,4 +1,5 @@
 import Conjectures.KashimaOzekiKtreeOddColoringRules
+import Conjectures.KashimaOzekiKtreeOddColoringSweep
 
 /-! The two-face test can avoid forming most products. For a face missing i,
 a shield P lists possible obstructions at the center when the k-1 overlapping
@@ -210,7 +211,7 @@ def both (k : ℕ) (D W : Menu) :=
   (List.range k).all fun i => (List.range k).all fun j => !(decide (i < j)) ||
     two k i j D W W
 
-def certify {k : ℕ} (hk : k ≤ 5) (L M : Menu) (E R : Pins)
+def certify {k : ℕ} (geo : Geometry k) (L M : Menu) (E R : Pins)
     (act : (L ++ M ++ (tracks E ++ tracks R)).all (active k))
     (ends : ([0] :: (L ++ M ++ (tracks E ++ tracks R))).all (terminal k))
     (kill : (tracks R).all (kills k))
@@ -220,8 +221,9 @@ def certify {k : ℕ} (hk : k ≤ 5) (L M : Menu) (E R : Pins)
     (armor : (E ++ R).all (armed k))
     (duo : (E ++ R).all (screen k ([0] :: (L ++ M ++ (tracks E ++ tracks R)))
       (L ++ M ++ (tracks E ++ tracks R))))
-    (fans : (M ++ (tracks E ++ tracks R)).all (three k))
+    (fans : (M ++ (tracks E ++ tracks R)).all (trySweep k))
     (small : tails k ([0] :: (L ++ M ++ (tracks E ++ tracks R))) L) : Closure k := by
+  have hk := geo.1
   let W := L ++ M
   let Y := tracks E ++ tracks R
   let A := W ++ Y
@@ -253,7 +255,7 @@ def certify {k : ℕ} (hk : k ≤ 5) (L M : Menu) (E R : Pins)
       exact branch_swap (pair j i hj hi (Ne.symm ij.ne) _ hy' _ hs)
     exact pair i j hi hj ij.ne _ hy _ ht
   · intro s hs hz
-    apply three_ok
+    apply trySweep_ok geo
     apply List.all_eq_true.mp fans
     simpa only [A,W,Y,List.mem_append,hz,false_or] using hs
 
