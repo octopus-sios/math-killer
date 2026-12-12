@@ -126,3 +126,7 @@ is symmetric, has only sign entries and has order $2m+2(q+1)=4q$. Its square is 
 ## Reproduction
 
 Run `python3 verify.py` in this directory (Python 3.10 or later, standard library). Besides checking the autocorrelations and rejecting a one-sign mutation, it constructs all rows of $H$, checks symmetry and the sign alphabet, and checks every distinct pair of rows by exact Hamming distance.
+
+## Lean 4 formalization
+
+The complete construction and lift are formally verified in Lean 4 in [`lean/Conjectures/SymmetricHadamard6484.lean`](../../lean/Conjectures/SymmetricHadamard6484.lean) via `Symmetric6484.symmetric_hadamard_6484`, which proves the existence of $M : \mathrm{Fin}\,6484 \to \mathrm{Fin}\,6484 \to \mathbb{Z}$ with entries in $\{1, -1\}$, $M_{i,j} = M_{j,i}$, and $\sum_{\ell} M_{i,\ell} M_{j,\ell} = 6484\,\delta_{i,j}$.

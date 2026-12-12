@@ -171,6 +171,7 @@ import Conjectures.SolusStableHypersimplex.Series
 import Conjectures.SolusStableHypersimplex.Tokens
 import Conjectures.SolusStableHypersimplex.Windows
 import Conjectures.StanleyJackNearPieri
+import Conjectures.SymmetricHadamard6484
 import Conjectures.ThompsonBatches
 import Conjectures.ThompsonBinary
 import Conjectures.ThompsonBlocks
