@@ -150,6 +150,7 @@ import Conjectures.YiboGaoCoxeterGeodesicHull
 import Conjectures.YiboGaoWeylConvexBalance
 import Conjectures.YiboGaoWeylConvexBalance.IdealBalance
 import Conjectures.YiboGaoWeylConvexBalance.Shapes
+import Conjectures.YiboGaoWeylConvexBalance.DualExample
 import Conjectures.YiboGaoWeylConvexBalance.Walls
 import Conjectures.YiboGaoWeylConvexBalance.Transport
 import Conjectures.YiboGaoWeylConvexBalance.ComponentRank
