@@ -1,3 +1,9 @@
+import Conjectures.Alspach.Finite
+import Conjectures.Alspach.Bridge
+import Conjectures.Alspach.Prepare
+import Conjectures.Alspach.Entropy
+import Conjectures.Alspach.Est
+import Conjectures.Alspach.Far
 import Conjectures.Alspach.Rect
 import Conjectures.Alspach.Read
 import Conjectures.Alspach.Triples
