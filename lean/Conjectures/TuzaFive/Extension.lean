@@ -31,6 +31,9 @@ theorem Core.ind {K : Finset V} (p : Core G K) (s : Simple G) (hx : x ∉ K) :
 def Threshold (G : Ed V) (j : ℕ) := ∀ H ⊆ G, 2 * pk H < cv H →
   ∀ R : Finset V, Two (J H (univ \ R)) → j ≤ #R
 
+def SameThreshold (G : Ed V) (j : ℕ) := ∀ H ⊆ G, trianglesOn H = trianglesOn G → 2 * pk H < cv H →
+  ∀ R : Finset V, Two (J H (univ \ R)) → j ≤ #R
+
 theorem six_threshold (G : Ed V) (s : Simple G) : Threshold G 6 := by
   intro H sub h R b
   obtain ⟨D,d,p⟩ := critical_sub (s.mono sub) h
@@ -42,7 +45,7 @@ theorem six_threshold (G : Ed V) (s : Simple G) : Threshold G 6 := by
   exact hc x y (mem_J.mpr ⟨d k,i,t⟩)
 
 theorem Core.delete {K I L : Finset V} {j : ℕ} (p : Core G K)
-    (b : 2 * pk G < cv G) (obs : Threshold G j) (i : Indep G I) (l : Indep G L) :
+    (b : 2 * pk G < cv G) (obs : SameThreshold G j) (i : Indep G I) (l : Indep G L) :
     j ≤ #(K \ (I ∪ L)) := by
   let H := inside G K
   have eq : trianglesOn H = trianglesOn G := by
@@ -51,7 +54,7 @@ theorem Core.delete {K I L : Finset V} {j : ℕ} (p : Core G K)
     obtain ⟨t,a⟩ := mem_trianglesOn.mp ht
     exact mem_trianglesOn.mpr ⟨t,subset_inter a (p _ ht)⟩
   have bad : 2 * pk H < cv H := by unfold pk cv; rw [eq]; exact b
-  apply obs H (inside_sub _ _) bad
+  apply obs H (inside_sub _ _) eq bad
   refine ⟨fun x => decide (x ∈ I),?_⟩
   intro x y e
   obtain ⟨a,u,v⟩ := mem_J.mp e
@@ -94,7 +97,7 @@ theorem extension_arith {h n j d r t i l e : ℕ} (large : 3*h+j ≤ n) (jd : j 
   nlinarith [sq_nonneg ((r : ℤ)+l-(t+i)),mul_nonneg sub gap]
 
 theorem Core.extension {K : Finset V} {j : ℕ} (p : Core G K) (s : Simple G)
-    (b : 2 * pk G < cv G) (obs : Threshold G j)
+    (b : 2 * pk G < cv G) (obs : SameThreshold G j)
     (large : 3*#K+j ≤ Fintype.card V) (nonempty : #K < Fintype.card V) :
     4*#G + 2*j*Fintype.card V ≤ (Fintype.card V)^2+j^2+4*j*#K := by
   let R := univ \ K
@@ -145,7 +148,7 @@ theorem Core.extension {K : Finset V} {j : ℕ} (p : Core G K) (s : Simple G)
 
 /-- Quantitative core estimate for a counterexample after peeling.
 The packing number of the *peeled* graph controls the additive term. -/
-theorem peeled_bound {H : Ed V} {j : ℕ} (s : Simple G) (obs : Threshold G j)
+theorem core_bound {H : Ed V} {j : ℕ} (s : Simple G) (o : SameThreshold H j)
     (sub : H ⊆ G) (flat : Flat H) (bad : 2 * pk H < cv H)
     (k : ℕ) (bound : pk H ≤ k) (lost : #G ≤ #H + k)
     (large : 3 * (3*k*(6*k+2))+j+1 ≤ Fintype.card V) :
@@ -153,7 +156,6 @@ theorem peeled_bound {H : Ed V} {j : ℕ} (s : Simple G) (obs : Threshold G j)
   obtain ⟨K,h,n⟩ := flat.core
   have t := n.trans (Nat.mul_le_mul (Nat.mul_le_mul_left 3 bound)
     (Nat.add_le_add_right (Nat.mul_le_mul_left 6 bound) 2))
-  have o : Threshold H j := fun _ h => obs _ (h.trans sub)
   have := h.extension (s.mono sub) bad o (by omega) (by omega)
   have := Nat.mul_le_mul_left (4*j) t
   omega
@@ -164,7 +166,7 @@ theorem bounded_quantization {j k : ℕ} (s : Simple G) (obs : Threshold G j)
     (large : 3 * (3*k*(6*k+2))+j+1 ≤ Fintype.card V) :
     4*#G + 2*j*Fintype.card V ≤ (Fintype.card V)^2+j^2+4*j*(3*k*(6*k+2))+4*k := by
   obtain ⟨H,sub,h,b,eq⟩ := peel bad
-  exact peeled_bound s obs sub h b k ((pk_mono sub).trans bound) (by omega) large
+  exact core_bound s (j := j) (fun _ a _ => obs _ (a.trans sub)) sub h b k ((pk_mono sub).trans bound) (by omega) large
 
 /-- The exact endpoint constant of §5, here for graphs with at most
 3645 edge-disjoint triangles. Here 240540133549 is (693600 choose 2) + 349. The edge condition is written without
