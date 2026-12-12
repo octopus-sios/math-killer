@@ -181,6 +181,8 @@ import Conjectures.YiboGaoWeylConvexBalance.Transport
 import Conjectures.YiboGaoWeylConvexBalance.TypeA
 import Conjectures.YiboGaoWeylConvexBalance.Walk
 import Conjectures.YiboGaoWeylConvexBalance.Walls
+import Conjectures.YiboGaoWeylConvexBalance.Beam
+import Conjectures.YiboGaoWeylConvexBalance.BPeak
 import Conjectures.YiboGaoWeylConvexBalance.Arm
 import Conjectures.YiboGaoWeylConvexBalance.Width
 import Conjectures.YiboGaoWeylConvexBalance.Four
