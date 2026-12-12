@@ -179,7 +179,6 @@ import Conjectures.YiboGaoWeylConvexBalance.Sweep
 import Conjectures.YiboGaoWeylConvexBalance.Transport
 import Conjectures.YiboGaoWeylConvexBalance.TypeA
 import Conjectures.YiboGaoWeylConvexBalance.Walk
-import Conjectures.YiboGaoWeylConvexBalance.Walk
 import Conjectures.YiboGaoWeylConvexBalance.Walls
 import Conjectures.YoshizakiNondegeneratePicf
 import Conjectures.YuanParriloPermanentSphere
