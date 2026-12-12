@@ -55,7 +55,7 @@ lemma combine (v : I → E) (a b : E) (h : ‖a‖^2 + ‖b‖^2 = (Fintype.card
     conj ⟪v i,b⟫_ℂ + z * conj ⟪v i,a⟫_ℂ
   let G (z : ℂ) := (∏ i, F i z) * Complex.exp (-(z * ⟪a,b⟫_ℂ))
   have hf (i : I) : Differentiable ℂ (F i) := by
-    by_cases hi : p i <;> simp [F, hi] <;> fun_prop
+    by_cases hi : p i <;> simp [F, hi]
   have hg : Differentiable ℂ G := by unfold G; fun_prop
   have hb : (0:ℂ) ∈ ball (0:ℂ) 1 := by simp
   obtain ⟨z,hz,hmax⟩ := Complex.exists_mem_frontier_isMaxOn_norm isBounded_ball

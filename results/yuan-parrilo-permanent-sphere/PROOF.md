@@ -1,6 +1,6 @@
 # The Yuan–Parrilo permanent bound in order four and at low rank
 
-Let $A=V^*V$ be Hermitian positive semidefinite of order $n\ge 1$, with Gram vectors $v_1,\ldots,v_n$. Write $P(z)=\prod_i v_i^*z$ and let $M$ denote its maximum absolute value on the **complex unit sphere** of the Gram span. Thus the objective in [Yuan–Parrilo, Conjecture 5.1](https://doi.org/10.1007/s10107-021-01616-3) is $r(A)=n^nM^2$. Restricting to the Gram span does not change this maximum: projection preserves every linear factor, and normalization can only increase the product.
+Let $A=V^*V$ be Hermitian positive semidefinite of order $n\ge 1$, with Gram vectors $v_1,\ldots,v_n$. Write $P(z)=\prod_i v_i^*z$ and let $M$ denote its maximum absolute value on the **complex unit sphere** of the Gram span (set $M=0$ if the span is zero). Thus the objective in [Yuan–Parrilo, Conjecture 5.1](https://doi.org/10.1007/s10107-021-01616-3) is $r(A)=n^nM^2$. Restricting to the Gram span does not change this maximum for a nonzero span: projection preserves every linear factor, and normalization can only increase the product.
 
 **Results.**
 
@@ -16,7 +16,7 @@ The third result is an approximation, **not** the conjectured constant $1$. The 
 
 ## Normalizations and two lower bounds on the sphere maximum
 
-A zero column makes both sides zero. Otherwise, scaling individual columns multiplies both sides by the product of their squared scale factors. For the order-four proof take $\|v_i\|=1$ and put $h=\operatorname{per}(A)$. Let $T$ be the average of the $n!$ elementary tensors obtained by permuting $v_1\otimes\cdots\otimes v_n$. Symmetrization is an orthogonal projection, so
+A zero column makes both sides zero in all three results, so throughout the proofs we may suppose that there is no zero column. Scaling individual columns multiplies both sides by the product of their squared scale factors. For the order-four proof take $\|v_i\|=1$ and put $h=\operatorname{per}(A)$. Let $T$ be the average of the $n!$ elementary tensors obtained by permuting $v_1\otimes\cdots\otimes v_n$. Symmetrization is an orthogonal projection, so
 
 $$
 \|T\|^2=\langle T,v_1\otimes\cdots\otimes v_n\rangle=\frac{h}{n!}.
@@ -80,12 +80,12 @@ where $\Pi_{\mathrm{sym},q}$ is orthogonal projection onto symmetric $q$-tensors
 Contract the first $n-1$ legs of $T$ against $U^{\otimes(n-1)}$. Banach's theorem bounds the norm of the remaining vector by $M$, since its norm tests just one additional unit direction. By the moment identity the mean squared norm of the contraction is $\|T\|^2/\binom{d+n-2}{n-1}$. Hence
 
 $$
-\frac{\operatorname{per}(A)}{r(A)}
-\le \frac{n!\binom{d+n-2}{n-1}}{n^n}
-=\frac{(d)_{n-1}}{n^{n-1}}.
+n^{n-1}\operatorname{per}(A)
+\le (n-1)!\binom{d+n-2}{n-1}\,r(A)
+=(d)_{n-1}\,r(A).
 $$
 
-For $n\ge2$, the $n-1$ factors in the numerator have arithmetic mean $d+(n-2)/2$, which is at most $n$ when $n\ge 2d-2$. The $n=1$ case is immediate.
+For $n\ge2$, the $n-1$ factors of $(d)_{n-1}$ have arithmetic mean $d+(n-2)/2$, which is at most $n$ when $n\ge 2d-2$. The $n=1$ case is immediate.
 
 ## A dimension-free approximation by doubling the polynomial
 
@@ -133,4 +133,12 @@ This argument does not give the general upper bound with constant one. Already f
 
 The paper's lower bound $(n!/n^n)r(A)\le\operatorname{per}(A)$ is not at issue. [Chalmers, Theorem 1.1](https://doi.org/10.13140/RG.2.2.15004.86408) treats the stronger Pate tensor-product conjecture in order three; this proof of order four uses neither that result nor permanent-on-top.
 
-The Lean theorem <code>YuanParriloPermanentSphere.permanent_four_matching</code> verifies the cycle estimate for actual complex order-four permanents, even without positive semidefiniteness. It does **not** formalize the analytic comparisons with the sphere maximum, the rank theorem, or (3). The Python verifier independently audits the cycle polynomial and the rational constant estimate; neither numerical search nor a computational certificate is needed as a premise of the proof.
+[Lean formalization](../../lean/Conjectures/YuanParriloBounds.lean). In the namespace <code>YuanParriloPermanentSphere</code>, <code>yuan_parrilo</code> takes any complex square factor $V$ of positive order $n=q+1$ and $A=V^*V$. By <code>hpsd_iff_gram</code>, such factorizations cover exactly the complex HPSD matrices. The theorem proves that $r$ is the **attained maximum** of the source objective on $\|x\|^2=n$, and that the complex permanent equals its nonnegative real modulus. It gives the known lower bound, the rank inequality without dividing by $r$, the exact upper bound in cases 1 and 2, and the universal bound with the stated series and $c>5/6$. No nonsingularity or nonzero-column hypothesis is needed. This does not prove the upper bound with constant one outside the stated cases.
+
+The formal proof differs from the presentation above in three places:
+
+- <code>banach</code> proves the diagonal principle for the polarized product. Among maximizing unit tuples it maximizes the norm of the sum; polarization and the parallelogram law force all entries to agree. For (2), <code>combine</code> uses maximum modulus: reverse and conjugate the second block's linear factors on the circle, then multiply by $\exp(-z a^*b)$ to compensate for the cross term in $\|a+zb\|^2$. Orders three and four are treated directly.
+- <code>rule_exists</code> and <code>Rule.wick</code> replace Gaussian integration with nonnegative finite quadrature exact to any prescribed bidegree. Cauchy–Schwarz applied to the two products for the columns $v_i$ and for $n$ copies of a sphere maximizer gives the known lower bound. The one-free-leg argument for <code>rank_bound</code> uses the same quadrature in the Gram span.
+- <code>moment_double</code> uses the matrix $K$ with entries $\sqrt{w_xw_y}P(x+y)^k$ on quadrature nodes. Here $\operatorname{tr}(KK^*)=2^{nk}a_k$ and $\operatorname{tr}((KK^*)^2)=a_{2k}$: each unbarred argument in the fourth moment shares exactly one independent summand with each barred argument. The radial bound $n^{nk}a_k\le(nk+n)!\,r(A)^k$ and a telescoping log-factorial estimate suffice for <code>dyadic_bound</code>; no asymptotic equality is needed.
+
+The Python verifier independently checks the cycle polynomial and the rational constant estimate. Neither numerical search nor a computational certificate is a premise of the Lean proof.

@@ -100,7 +100,18 @@ import Conjectures.YiboGaoCoxeterGeodesicHull
 import Conjectures.YiboGaoWeylConvexBalance
 import Conjectures.YiboGaoWeylConvexBalance.IdealBalance
 import Conjectures.YiboGaoWeylConvexBalance.Shapes
+import Conjectures.YuanParriloAsymptotic
+import Conjectures.YuanParriloBanach
+import Conjectures.YuanParriloBlocks
+import Conjectures.YuanParriloBounds
+import Conjectures.YuanParriloConstant
+import Conjectures.YuanParriloDoubling
 import Conjectures.YuanParriloPermanentSphere
+import Conjectures.YuanParriloQuadrature
+import Conjectures.YuanParriloRank
+import Conjectures.YuanParriloSmall
+import Conjectures.YuanParriloTrace
+import Conjectures.YuanParriloWick
 
 /-! Root module importing every verified conjecture module under `Conjectures/`.
 

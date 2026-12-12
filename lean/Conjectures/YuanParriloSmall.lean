@@ -62,7 +62,7 @@ private lemma unit3 (v : Fin 3 → E) (hv : ∀ i, ‖v i‖ = 1) :
       (fun r => r = 0 ∨ r = 1)
     norm_num [Fin.prod_univ_three] at hp
     have hr : (‖⟪v 0,u⟫_ℂ‖ * ‖⟪v 1,u⟫_ℂ‖ * ‖⟪v 2,w⟫_ℂ‖ )^2 ≤ sphereR v := by
-      convert hp using 1 <;> ring
+      convert hp using 1
     rw [eu, ew, mul_one] at hr
     exact hr
   let b := ‖⟪v 0,v 2⟫_ℂ‖
@@ -75,7 +75,7 @@ private lemma unit3 (v : Fin 3 → E) (hv : ∀ i, ‖v i‖ = 1) :
       (fun r => r = 0 ∨ r = 2)
     norm_num [Fin.prod_univ_three] at hp
     have hr : (‖⟪v 0,u⟫_ℂ‖ * ‖⟪v 2,u⟫_ℂ‖ * ‖⟪v 1,w⟫_ℂ‖ )^2 ≤ sphereR v := by
-      convert hp using 1 <;> ring
+      convert hp using 1; ring
     rw [eu, ew, mul_one] at hr
     exact hr
   let c := ‖⟪v 1,v 2⟫_ℂ‖
@@ -88,7 +88,7 @@ private lemma unit3 (v : Fin 3 → E) (hv : ∀ i, ‖v i‖ = 1) :
       (fun r => r = 1 ∨ r = 2)
     norm_num [Fin.prod_univ_three] at hp
     have hr : (‖⟪v 1,u⟫_ℂ‖ * ‖⟪v 2,u⟫_ℂ‖ * ‖⟪v 0,w⟫_ℂ‖ )^2 ≤ sphereR v := by
-      convert hp using 1 <;> ring
+      convert hp using 1; ring
     rw [eu, ew, mul_one] at hr
     exact hr
   let s := max a (max b c)
@@ -125,7 +125,7 @@ private lemma unit4 (v : Fin 4 → E) (hv : ∀ i, ‖v i‖ = 1) :
       (fun r => r = 0 ∨ r = 1)
     norm_num [Fin.prod_univ_four] at hp
     have hr : (‖⟪v 0,u⟫_ℂ‖ * ‖⟪v 1,u⟫_ℂ‖ * ‖⟪v 2,w⟫_ℂ‖ * ‖⟪v 3,w⟫_ℂ‖)^2 ≤ sphereR v := by
-      convert hp using 1 <;> ring
+      convert hp using 1
     rw [mul_assoc (‖⟪v 0,u⟫_ℂ‖ * ‖⟪v 1,u⟫_ℂ‖), eu, ew] at hr
     exact (mid _ _ (norm_nonneg _) (norm_nonneg _)).trans hr
   let b := ‖⟪v 0,v 2⟫_ℂ‖ + ‖⟪v 1,v 3⟫_ℂ‖
@@ -136,7 +136,7 @@ private lemma unit4 (v : Fin 4 → E) (hv : ∀ i, ‖v i‖ = 1) :
       (fun r => r = 0 ∨ r = 2)
     norm_num [Fin.prod_univ_four] at hp
     have hr : (‖⟪v 0,u⟫_ℂ‖ * ‖⟪v 2,u⟫_ℂ‖ * ‖⟪v 1,w⟫_ℂ‖ * ‖⟪v 3,w⟫_ℂ‖)^2 ≤ sphereR v := by
-      convert hp using 1 <;> ring
+      convert hp using 1; ring
     rw [mul_assoc (‖⟪v 0,u⟫_ℂ‖ * ‖⟪v 2,u⟫_ℂ‖), eu, ew] at hr
     exact (mid _ _ (norm_nonneg _) (norm_nonneg _)).trans hr
   let c := ‖⟪v 0,v 3⟫_ℂ‖ + ‖⟪v 1,v 2⟫_ℂ‖
@@ -147,7 +147,7 @@ private lemma unit4 (v : Fin 4 → E) (hv : ∀ i, ‖v i‖ = 1) :
       (fun r => r = 0 ∨ r = 3)
     norm_num [Fin.prod_univ_four] at hp
     have hr : (‖⟪v 0,u⟫_ℂ‖ * ‖⟪v 3,u⟫_ℂ‖ * ‖⟪v 1,w⟫_ℂ‖ * ‖⟪v 2,w⟫_ℂ‖)^2 ≤ sphereR v := by
-      convert hp using 1 <;> ring
+      convert hp using 1; ring
     rw [mul_assoc (‖⟪v 0,u⟫_ℂ‖ * ‖⟪v 3,u⟫_ℂ‖), eu, ew] at hr
     exact (mid _ _ (norm_nonneg _) (norm_nonneg _)).trans hr
   let s := max a (max b c)

@@ -186,6 +186,7 @@ private lemma updateSum (y : I → E) (i : I) (a : E) :
 
 variable [FiniteDimensional ℂ E] [Nontrivial E]
 
+omit [Nontrivial E] in
 theorem banach [Nonempty I] (v y : I → E) (hy : ∀ i, ‖y i‖ = 1) :
     ∃ x : E, ‖x‖ = 1 ∧ ‖(cross v y).permanent‖ ≤
       ((Fintype.card I)! : ℝ) * ‖prodForm v x‖ := by
