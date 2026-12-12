@@ -157,6 +157,7 @@ import Conjectures.QFanoPacking.Quad
 import Conjectures.QFanoPacking.Shadow
 import Conjectures.QFanoPacking.Spanning
 import Conjectures.QFanoPacking.Trade
+import Conjectures.RandicClawFreeInfimum
 import Conjectures.ReinerStantonQBinomialUnimodality
 import Conjectures.SolusStableHypersimplex
 import Conjectures.SolusStableHypersimplex.Chains

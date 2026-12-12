@@ -1108,6 +1108,29 @@
       "summary": "Settles the log-concavity half of Colin Defant's question ques:dilatedTrees (arXiv:2611.13479v2): for any tree on [r] and any positive integer weights a_v, m_e, the Narayana transform over the arbitrarily dilated tree zonotope P = a + sum_e m_e Delta_e has log-concave coefficients with no internal zeros. Proved via Chebyshev-basis divided-difference matrices and Brändén–Huh Lorentzian polynomials. Real-rootedness remains open; independently audited and queued for Lean 4 formalization.",
       "proof_file": "results/defant-dilated-tree-narayana/PROOF.md",
       "source_file": "results/defant-dilated-tree-narayana/SOURCE.tex"
+    },
+    {
+      "slug": "randic-claw-free-infimum",
+      "title": "Sharp Randić constant for claw-free graphs: inf R(G)/|V(G)| = 2/9 (Ilić Problem 3.5, first question)",
+      "verdict": "partially_proved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "A. Ilić",
+        "paper": "A sharp lower bound for line graphs and counterexamples to two claw-free Randić conjectures",
+        "arxiv_id": "2612.04870v1",
+        "url": "https://arxiv.org/abs/2612.04870v1",
+        "target": "Problem 3.5 (first question)"
+      },
+      "summary": "Determines the exact infimum inf R(G)/|V(G)| = 2/9 over all connected claw-free graphs G on at least 2 vertices, settling the first question of Ilić Problem 3.5 (arXiv:2612.04870v1) and improving the upper bound sqrt(3) - 3/2 approx 0.2321 of Remark 3.4(b). The lower bound R(G) >= (2/9)|V(G)| holds for every finite simple claw-free graph without isolated vertices, matched asymptotically by an iterated layered clique-partition construction. Formalized end-to-end in Lean 4 (RandicClawFree.sharp, RandicClawFree.lower, RandicClawFree.Layers.construction). The second question of Problem 3.5 (for line graphs) is not addressed.",
+      "proof_file": "results/randic-claw-free-infimum/PROOF.md",
+      "source_file": "results/randic-claw-free-infimum/SOURCE.tex",
+      "lean_file": "lean/Conjectures/RandicClawFreeInfimum.lean",
+      "lean_theorem": "RandicClawFree.sharp",
+      "lean_supporting_theorems": [
+        "RandicClawFree.lower",
+        "RandicClawFree.Layers.construction"
+      ]
     }
   ]
 }
