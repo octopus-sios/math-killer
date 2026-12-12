@@ -155,6 +155,7 @@ import Conjectures.YiboGaoWeylConvexBalance.BPeak
 import Conjectures.YiboGaoWeylConvexBalance.Beam
 import Conjectures.YiboGaoWeylConvexBalance.Blockers
 import Conjectures.YiboGaoWeylConvexBalance.Boundary
+import Conjectures.YiboGaoWeylConvexBalance.BoxBM
 import Conjectures.YiboGaoWeylConvexBalance.Branch
 import Conjectures.YiboGaoWeylConvexBalance.Bridge
 import Conjectures.YiboGaoWeylConvexBalance.Budget
@@ -236,6 +237,7 @@ import Conjectures.YiboGaoWeylConvexBalance.Tiles
 import Conjectures.YiboGaoWeylConvexBalance.TraceBound
 import Conjectures.YiboGaoWeylConvexBalance.Transport
 import Conjectures.YiboGaoWeylConvexBalance.TypeA
+import Conjectures.YiboGaoWeylConvexBalance.Uniform
 import Conjectures.YiboGaoWeylConvexBalance.Volume
 import Conjectures.YiboGaoWeylConvexBalance.Walk
 import Conjectures.YiboGaoWeylConvexBalance.Walls
