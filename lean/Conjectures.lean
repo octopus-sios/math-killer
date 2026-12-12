@@ -27,6 +27,7 @@ import Conjectures.KashimaOzekiKtreeOddColoring
 import Conjectures.KashimaOzekiKtreeOddColoringGraph
 import Conjectures.KashimaOzekiKtreeOddColoringCheck
 import Conjectures.KashimaOzekiKtreeOddColoringRules
+import Conjectures.KashimaOzekiKtreeOddColoringPins
 import Conjectures.KashimaOzekiKtreeOddColoringSharp
 import Conjectures.Kourovka1846SquareOvergroup
 import Conjectures.Kourovka1846SquareOvergroup.Chart
