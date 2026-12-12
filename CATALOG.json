@@ -947,6 +947,30 @@
         "EmcK3LpTightness.point_feasible",
         "EmcK3LpTightness.point_beats_U"
       ]
+    },
+    {
+      "slug": "ding-li-ruzsa-numbers-r-m-six",
+      "title": "Ruzsa numbers: uniform upper bound improved from 128 to R_m <= 96 for every positive integer m",
+      "verdict": "partially_proved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Yuchen Ding, Huixi Li, Junfeng Li, Wei Niu, and Xiamiao Zhao (Conjecture 2.3); Yuchen Ding, Yu-Chen Sun, and Lilu Zhao (Theorem 1.1)",
+        "paper": "Adjacent comparison bounds and extremal sets for Ruzsa numbers (2606.11069v1); An improved upper bound on the Ruzsa number (2607.06167v1)",
+        "arxiv_id": "2606.11069v1",
+        "url": "https://arxiv.org/abs/2606.11069v1",
+        "target": "Uniform upper bound on Ruzsa numbers R_m (improving 128 to 96; Conjecture 2.3 predicts R_m = 6 for m >= 40)"
+      },
+      "summary": "Proves the factor-three periodic transfer 2P <= m <= 4P => R_m <= 3 R_P and combines it with R_{8p^2} <= 32 (for prime p >= 11) to establish R_m <= 96 for every positive integer m, improving the uniform bound R_m <= 128 of Ding, Sun, and Zhao (arXiv:2607.06167v1, Theorem 1.1). Formalized end-to-end in Lean 4 (DingLiRuzsa.uniform96, zero sorry) with exact prime-ladder and digit-cap checks in verify.py. Conjecture 2.3 (R_m = 6 for m >= 40) remains open; the adjacent <= 72 bound is prose only.",
+      "proof_file": "results/ding-li-ruzsa-numbers-r-m-six/PROOF.md",
+      "source_file": "results/ding-li-ruzsa-numbers-r-m-six/SOURCE.tex",
+      "verify_script": "results/ding-li-ruzsa-numbers-r-m-six/verify.py",
+      "lean_file": "lean/Conjectures/DingLiRuzsaNumbersRMSix.lean",
+      "lean_theorem": "DingLiRuzsa.uniform96",
+      "lean_supporting_theorems": [
+        "DingLiRuzsa.transfer",
+        "DingLiRuzsa.localBound"
+      ]
     }
   ]
 }
