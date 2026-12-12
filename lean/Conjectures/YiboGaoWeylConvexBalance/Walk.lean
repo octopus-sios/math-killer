@@ -109,7 +109,7 @@ lemma step_sum (w : Row) (F : Walk S q → ℕ → ℕ)
     · intro z hz
       simp [g,clip,mt (in_range z) hz,zero]
     · intro p
-      simp only [g,last_encode,clip,p.room _ (le_refl _),ite_true]; rfl
+      simp only [g,last_encode,clip,p.room _ (le_refl _)]; rfl
   · rw [Fintype.sum_prod_type]
     apply Fintype.sum_congr
     intro p
@@ -161,7 +161,7 @@ lemma sum_cut (v : S.Valid q) (w : Row) {t : ℕ} (ht : t ≤ q) (k : ℕ) :
       have idclip (i) : S.clip (n+1) (S.suffix q w (n+1)) i = S.suffix q w (n+1) i := by
         unfold suffix; cases q-(n+1) <;> simp only [suffixAux,clip] <;> split_ifs <;> rfl
       rw [suf,idclip,idclip]
-      simp only [clip,p.room n (le_refl _),ite_true,pascal]
+      simp only [clip,p.room n (le_refl _),pascal]
       split <;> simp
   rw [← aux q ht (le_refl _)]
   apply Fintype.sum_congr

@@ -151,6 +151,8 @@ import Conjectures.YiboGaoWeylConvexBalance
 import Conjectures.YiboGaoWeylConvexBalance.IdealBalance
 import Conjectures.YiboGaoWeylConvexBalance.Shapes
 import Conjectures.YiboGaoWeylConvexBalance.Walk
+import Conjectures.YiboGaoWeylConvexBalance.Interlace
+import Conjectures.YiboGaoWeylConvexBalance.Walk
 import Conjectures.YiboGaoWeylConvexBalance.Rank
 import Conjectures.YiboGaoWeylConvexBalance.HeapInterval
 import Conjectures.YiboGaoWeylConvexBalance.HeapWords
