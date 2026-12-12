@@ -140,6 +140,7 @@ import Conjectures.SolusStableHypersimplex.Windows
 import Conjectures.StanleyJackNearPieri
 import Conjectures.ThompsonCyclicMatrix
 import Conjectures.TuzaConjecture
+import Conjectures.WellVeCoveredGirth
 import Conjectures.WillemsBrauerCharacterSquares
 import Conjectures.YiboGaoCoxeterGeodesicHull
 import Conjectures.YiboGaoWeylConvexBalance
