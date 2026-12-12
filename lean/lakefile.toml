@@ -1,6 +1,8 @@
 name = "math_killer"
 version = "0.1.0"
-defaultTargets = ["Warmup", "Conjectures", "ProofAudit"]
+# Use `python3 scripts/replay_lean.py --all` for full-repo verification (avoids
+# single-process monolithic imports of all conjectures in `Conjectures`/`ProofAudit`).
+defaultTargets = ["Warmup"]
 
 [[require]]
 name = "mathlib"
@@ -12,7 +14,7 @@ name = "Warmup"
 
 [[lean_lib]]
 name = "Conjectures"
-moreLeanArgs = ["-j1", "-M4500"]
+moreLeanArgs = ["-j1", "-M6144"]
 
 [[lean_lib]]
 name = "ProofAudit"

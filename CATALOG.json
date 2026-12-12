@@ -519,7 +519,7 @@
     },
     {
       "slug": "erdos-86",
-      "title": "Square-free subgraphs of high-dimensional cubes: limiting edge density pi_e(C4) <= 0.59145 (improving Baber's 2012 bound), finite Q_n bounds, and structural obstructions",
+      "title": "Square-free subgraphs of high-dimensional cubes: independent exact-rational bound pi_e(C4) <= 0.59145, primal Q_4 barriers, and structural obstructions",
       "verdict": "partially_proved",
       "status": "🟢",
       "date": "2026-11-28",
@@ -529,7 +529,7 @@
         "url": "https://www.erdosproblems.com/86",
         "target": "Is every C4-free subgraph of Q_n of size at most (1/2 + o(1)) n 2^(n-1)? Equivalently pi_e(C4) = 1/2."
       },
-      "summary": "Proves the asymptotic upper bound pi_e(C4) <= 253730158483485323/429000000000000000 = 0.591445... < 0.59145, improving Baber's 2012 flag-algebra bound 0.603173 (without asserting a unique record history; note Eriksson, Dec 3, 2026 independently reported <0.5956), via a coupled full-Q4 + rooted-B5 + finite-lattice-cut + edge-book inventory dual certificate replayed in exact rationals. The same framework gives six finite upper bounds ex(Q8,C4) <= 684 (lower bound 682), ex(Q9,C4) <= 1536 (lower bound 1532), ex(Q10,C4) <= 3369, ex(Q11,C4) <= 7379, ex(Q12,C4) <= 16072, ex(Q16,C4) <= 337372, strictly below iterated facet averaging from ex(Q7,C4) = 304 (not claimed sharp). Exact primal SDP floors show pure full-Q4 flag algebra cannot go below 692 on Q8; three structural obstructions restrict non-odd-square escapes. Lean 4 formalizes flag-algebra soundness and the obstruction theorems (80 theorems), not the numeric rational certificates; exact zero-float verify.py replays all certificates with mutation rejection. Erdős Problem #86 (pi_e(C4) = 1/2) is not solved here.",
+      "summary": "Independent exact-rational coupled flag-algebra bound (not a current record): proves pi_e(C4) <= 253730158483485323/429000000000000000 = 0.591445... < 0.59145 (improving Baber's 2012 bound 0.603173) and finite bounds ex(Q8,C4) <= 684, ex(Q9,C4) <= 1536, ex(Q10,C4) <= 3369, ex(Q11,C4) <= 7379, ex(Q12,C4) <= 16072, ex(Q16,C4) <= 337372 via exact rational replay in verify.py, alongside exact primal Q4 SDP relaxation barriers (proving pure full-Q4 flag algebra cannot pass 692 on Q8) and three Lean-verified structural obstructions (80 theorems). Prior-art note (2026-12-12): Zhou et al. (arXiv:2611.27284v2, Nov 29, 2026) independently reported sharper bounds pi_e(C4) < 0.59088405 and ex(Q8,C4) <= 683 (implying ex(Q9,C4) <= floor(18*683/8) = 1536 by facet averaging); Eriksson (Dec 3, 2026) reported <0.5956 and an unreviewed Dec 12 gist also notes sharper numerical bounds. Lean 4 formalizes flag-algebra soundness and the obstruction theorems, not the numeric rational certificates; Erdős Problem #86 (pi_e(C4) = 1/2) remains open.",
       "proof_file": "results/erdos-86/PROOF.md",
       "source_file": "results/erdos-86/SOURCE.tex",
       "verify_script": "results/erdos-86/verify.py",
@@ -1128,7 +1128,7 @@
       "slug": "dyson-regular-induced-six",
       "title": "Every 47-vertex graph has six vertices inducing equal degrees (improving Dyson's N_6 upper bound from 52 to 47)",
       "verdict": "partially_proved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-12-12",
       "source": {
         "authors": "P. W. Dyson",
@@ -1137,10 +1137,12 @@
         "url": "https://arxiv.org/abs/2612.14762v1",
         "target": "Upper bound for N_6 (regular induced subgraph of exact order 6; improved from 52 to 47)"
       },
-      "summary": "Proves that every finite simple graph on 47 vertices contains an induced regular subgraph on exactly 6 vertices, lowering P. W. Dyson's upper bound (arXiv:2612.14762v1) from N_6 <= 52 to N_6 <= 47 (so 28 <= N_6 <= 47). Certified by an exact integer finite-window sum-of-squares witness (data/forms.json) checked across all 5,240 complement-representative 8-vertex windows with a corruption test in verify.py. Concerns exact order 6 only (not N_{>=6}); exact threshold N_6 remains open.",
+      "summary": "Proves in Lean 4 (DysonSix.regular_induced_six, 13-module kernel-checked proof) that every finite simple graph on 47 vertices contains an induced regular subgraph on exactly 6 vertices, lowering P. W. Dyson's upper bound (arXiv:2612.14762v1) from N_6 <= 52 to N_6 <= 47 (so 28 <= N_6 <= 47). The Lean proof uses an independent four-root Gram integer certificate over all 5,240 complement-representative 8-vertex windows (independent of the companion verify.py + data/forms.json witness), adapting the eight-vertex SOS method of Freitas Ramos–Barros Hulak–de Queiroz (whose order-six bound concerns at least six vertices). Concerns exact order 6 only (not N_{>=6}); exact threshold N_6 remains open.",
       "proof_file": "results/dyson-regular-induced-six/PROOF.md",
       "source_file": "results/dyson-regular-induced-six/SOURCE.tex",
-      "verify_script": "results/dyson-regular-induced-six/verify.py"
+      "verify_script": "results/dyson-regular-induced-six/verify.py",
+      "lean_file": "lean/Conjectures/DysonSix.lean",
+      "lean_theorem": "DysonSix.regular_induced_six"
     },
     {
       "slug": "defant-dilated-tree-narayana",

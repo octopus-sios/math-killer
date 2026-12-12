@@ -79,11 +79,15 @@ jobs:
           test: false
           lint: false
 
-      - name: Build and audit Lean targets
+      - name: Fetch Mathlib cache
         working-directory: lean
-        run: |
-          lake exe cache get
-          lake build Warmup Conjectures ProofAudit
+        run: lake exe cache get
+
+      - name: Build Lean modules (per-module, no monolithic import)
+        run: python3 scripts/replay_lean.py --build --timeout 1800
+
+      - name: Per-batch axiom audit
+        run: python3 scripts/replay_lean.py --audit --jobs 2 --timeout 1800
 
       - name: Kernel replay via leanchecker
-        run: python3 scripts/replay_lean.py --jobs 3 --timeout 1800
+        run: python3 scripts/replay_lean.py --replay --jobs 3 --timeout 1800

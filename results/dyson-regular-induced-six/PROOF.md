@@ -44,3 +44,22 @@ Run `python3 verify.py` in this directory (Python 3.10+, standard library only).
 * **Scoring.** The checker takes dot products of columns to sum products across tests. It uses both tail orders for distinct tails and only one for equal tails. It checks strict negativity on each representative, then corrupts the data by adding a large single-pattern form and checks that this fails the same inequality.
 
 **How the certificate was found.** We searched for a sum of Gram matrices, one per root type, constrained to give negative scores on all allowed windows. We alternated projections using Douglas–Rachford splitting: one projection to positive semidefinite matrices and nonnegative slack variables, the other to the affine equations for the window scores with slack. Factoring the matrices and rounding the scaled factors produced the integer tests. Only the displayed identity and the integer checks matter for validity.
+
+## Lean verification of the bound
+
+[DysonSix.regular_induced_six](../../lean/Conjectures/DysonSix.lean) proves the stated existence theorem for an arbitrary finite vertex type of cardinality 47. The Lean proof uses a second integer certificate for the **same upper bound**, with only four-root tests. It verifies the bound independently of the Python data and numerical maximum.
+
+* [Incidence](../../lean/Conjectures/DysonSix/Incidence.lean) and [Graphs](../../lean/Conjectures/DysonSix/Graphs.lean) give the global reduction above with all weights divided by seven. The weights for disjoint, overlapping and identical tails are respectively $1640,41,2$.
+* [Coverage](../../lean/Conjectures/DysonSix/Coverage.lean) verifies that every graph on eight vertices with no regular induced six occurs up to relabelling and complement among [5,240 entries](../../lean/Conjectures/DysonSix/WindowTables.lean). [The checker](../../lean/Conjectures/DysonSix/Search.lean) starts at order zero. For each one-vertex extension it checks a map to a table entry or a witness to an induced regular six. At the final step it suffices to add back a vertex minimizing $\min(d,7-d)$, with $d$ its degree. This rule is preserved by complementation; ties need no special treatment.
+* [Evaluate](../../lean/Conjectures/DysonSix/Evaluate.lean) contains the integer vectors and the schedule of four-subsets. [Symmetries](../../lean/Conjectures/DysonSix/Symmetries.lean) and [Labels](../../lean/Conjectures/DysonSix/Labels.lean) check the index table under transpositions and the expanded coordinates under complementation. Complementation acts by a coordinate permutation depending only on the root graph. The score therefore already includes both orientations.
+* [Packed](../../lean/Conjectures/DysonSix/Packed.lean) and [Codec](../../lean/Conjectures/DysonSix/Codec.lean) justify extracting a dot product from the central digit of a product of base $2^{72}$ signed palindromes. [Bridge](../../lean/Conjectures/DysonSix/Bridge.lean) verifies the schedule and relates the packed integer calculation to the weighted sum, and [Checks](../../lean/Conjectures/DysonSix/Checks.lean) proves the strict sign test on every entry by kernel reduction.
+
+In particular, if $x_i$ are the six packed tail values for one root, its contribution is
+
+$$
+41\left(\sum_i x_i\right)^2 + 1599\sum_{\{i,j\}\text{ opposite}}(x_i+x_j)^2 - 1638\sum_i x_i^2,
+$$
+
+where opposite tails are disjoint.
+
+From the Lean project directory build and replay the subtree with `lake build Conjectures.DysonSix` and `lake env leanchecker Conjectures.DysonSix`.
