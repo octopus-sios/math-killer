@@ -1,0 +1,41 @@
+% Maria Axenovich and Christian Winter, Diagonal poset Ramsey numbers,
+% https://arxiv.org/abs/2402.13423v1 (Theorem 4; see also §4.2).
+% Verbatim excerpts, including the relevant preamble declarations.
+% The target here is the remaining additive gap in this theorem, not
+% a separately numbered conjecture. We take n >= 2 as in the beta setup;
+% n in the source is j in PROOF.md.
+\newtheorem{theorem}{Theorem}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\QQ}{\ensuremath{\mathcal{Q}}}
+
+A \textit{poset} is a set $P$ equipped with a partial order $\le_P$, i.e., a binary, transitive, reflexive, and antisymmetric relation.
+Usually, we refer to such a poset $(P,\le_P)$ just as $P$ and call the elements of $P$ \textit{vertices}.
+Let $P$ and $Q$ be two posets. A \textit{(strong) embedding} $\phi: P\to Q$ of $P$ into $Q$ is an injective function where for any two $X,Y\in P$, $X\le_P Y$ if and only if $\phi(X)\le_Q \phi(Y)$. We say that the image of $\phi$ is an \textit{(induced) copy} of $P$ in $Q$.
+Given a non-empty set $Z$, we denote by $\QQ(Z)=(2^Z,\subseteq)$ the \textit{Boolean lattice} on ground set $Z$ with \textit{dimension} is $|Z|$.
+We use $Q_n$ to denote a Boolean lattice with an arbitrary $n$-element ground set. For $\ell\in\{0,\dots,|Z|\}$, the \textit{$\ell$-th layer} of $\QQ(Z)$ is the set $\{X\in\QQ(Z):~ |X|=\ell\}$.
+
+A \textit{blue/red coloring} of a poset $Q$ is a mapping $c\colon Q\to\{\text{blue},\text{red}\}$. We say that a poset is \textit{blue} if every of its vertices is colored blue, and \textit{red} if every of its vertices is colored red.
+
+For posets $P$ and $Q$, let
+\begin{multline*}
+R(P,Q)=\min\{N\in\N \colon \text{ every blue/red coloring of $Q_N$ contains either}\\
+\text{a blue induced copy of $P$ or a red induced copy of $Q$}\}.
+\end{multline*}
+
+The \textit{$n$-fork} $V_n$ is the poset consisting of an antichain on $n$ vertices with an added vertex smaller than all other vertices.
+
+Let $n\in\N$. We denote by $\alpha(n)$ the minimal dimension $N$ such that $Q_N$ contains an antichain of size $n$. We call $\alpha(n)$ the \textit{Sperner number} of $n$.
+Sperner \cite{Sperner} showed that $\alpha(n)$ is the minimal integer such that $\binom{N}{\lfloor N/2\rfloor}\ge n$.
+It is a basic observation that $\alpha(n)\le \alpha(2n-1)\le \alpha(n)+2$, which we will use repeatedly.
+
+For the next result, we need two further extremal parameters. Given $n,N\in\N$ with $N\ge \alpha(n)$, let $\beta(N,n)$ and $N^*(n)$ be integers with
+$$\beta(N,n)=\min\big\{\beta: ~ \binom{N}{\beta}\ge n\big\}\ \text{ and }\ N^*(n)=\max\big\{N\ge\alpha(n): ~ N-\beta(N,n)< \alpha(n)\big\},$$
+
+\begin{theorem}\label{thm:VnVn}
+For every $n\in\N$, $N^*(n)+1\le R(V_n,V_n)\le N^*(n)+3$.\\
+Let $d=\frac{1}{1-c}$ where $c$ is the unique real solution of $\log\big(c^{-c}(1-c)^{c-1}\big)=1-c$, i.e., $d\approx 1.29$.
+Then $R(V_n,V_n)=(d+o(1))\log(n).$
+\end{theorem}
+
+Similarly to Theorem \ref{thm:DnDn}, by using more careful estimates our proof provides $R(V_n,V_n)\le N^*(n)+2$ whenever $\alpha(2n-1)\le \alpha(n)+1$.
