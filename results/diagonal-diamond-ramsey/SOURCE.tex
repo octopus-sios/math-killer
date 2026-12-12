@@ -1,0 +1,28 @@
+% Maria Axenovich and Christian Winter, Diagonal poset Ramsey numbers,
+% arXiv:2402.13423v1, Introduction, Theorem 3 and relevant definitions.
+% https://arxiv.org/abs/2402.13423v1
+% Discrete Mathematics 349 (2026), 114858. DOI: 10.1016/j.disc.2025.114858
+% The target here is sharpness of the lower bound for n >= 2,
+% not a conjecture stated by the authors. Source excerpts follow.
+\newtheorem{theorem}{Theorem}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\QQ}{\ensuremath{\mathcal{Q}}}
+
+A \textit{poset} is a set $P$ equipped with a partial order $\le_P$, i.e., a binary, transitive, reflexive, and antisymmetric relation.
+Usually, we refer to such a poset $(P,\le_P)$ just as $P$ and call the elements of $P$ \textit{vertices}.
+Let $P$ and $Q$ be two posets. A \textit{(strong) embedding} $\phi: P\to Q$ of $P$ into $Q$ is an injective function where for any two $X,Y\in P$, $X\le_P Y$ if and only if $\phi(X)\le_Q \phi(Y)$. We say that the image of $\phi$ is an \textit{(induced) copy} of $P$ in $Q$.
+Given a non-empty set $Z$, we denote by $\QQ(Z)=(2^Z,\subseteq)$ the \textit{Boolean lattice} on ground set $Z$ with \textit{dimension} is $|Z|$.
+We use $Q_n$ to denote a Boolean lattice with an arbitrary $n$-element ground set. For $\ell\in\{0,\dots,|Z|\}$, the \textit{$\ell$-th layer} of $\QQ(Z)$ is the set $\{X\in\QQ(Z):~ |X|=\ell\}$.
+A \textit{blue/red coloring} of a poset $Q$ is a mapping $c\colon Q\to\{\text{blue},\text{red}\}$. We say that a poset is \textit{blue} if every of its vertices is colored blue, and \textit{red} if every of its vertices is colored red.
+For posets $P$ and $Q$, let
+\begin{multline*}
+R(P,Q)=\min\{N\in\N \colon \text{ every blue/red coloring of $Q_N$ contains either}\\
+\text{a blue induced copy of $P$ or a red induced copy of $Q$}\}.
+\end{multline*}
+Similarly, the \textit{$n$-diamond} $D_n$ is the poset consisting of an antichain on $n$ vertices and a vertex smaller than all others as well as a vertex larger than all others.
+Let $n\in\N$. We denote by $\alpha(n)$ the minimal dimension $N$ such that $Q_N$ contains an antichain of size $n$. We call $\alpha(n)$ the \textit{Sperner number} of $n$.
+Sperner \cite{Sperner} showed that $\alpha(n)$ is the minimal integer such that $\binom{N}{\lfloor N/2\rfloor}\ge n$.
+\begin{theorem}\label{thm:DnDn}
+For every $n\in\N$, $2\alpha(n)\le R(D_n,D_n)\le  \alpha(n)+\alpha(2n-1)$.
+In particular, $2\alpha(n)\le R(D_n,D_n)\le 2\alpha(n)+2$  and thus $R(D_n,D_n)=\big(2+o(1)\big)\log n$.
+\end{theorem}
