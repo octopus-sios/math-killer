@@ -237,7 +237,7 @@
       "slug": "ma-mattiolo-steffen-wolf-five-regular-class-two",
       "title": "Five edge colours suffice at carving width <= 7 (and for elementary-abelian Petersen lifts) among 5-edge-connected 5-regular loopless multigraphs",
       "verdict": "partially_proved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-11-27",
       "source": {
         "authors": "Yulai Ma, Davide Mattiolo, Eckhard Steffen, and Isaak H. Wolf",
@@ -248,10 +248,12 @@
         "url": "https://arxiv.org/abs/2206.10975v2",
         "target": "Problem 1.6 (prob:5_reg_class_2)"
       },
-      "summary": "Proves that every 5-edge-connected 5-regular loopless multigraph of carving width at most 7 (via 7 parity-allowed port templates across 20,979 oriented joins), as well as every 5-edge-connected F_p^d-voltage lift (p in {2,3,5,7}, d >= 0) of P+M+N for perfect matchings M, N of the Petersen graph P (via exact cubic profiles and 131 verified 50-vertex quintic colorings), is 5-edge-colorable, while edge-connectivity 4 is sharp across cyclic covers of every degree n >= 2 without triple edges. Ma–Mattiolo–Steffen–Wolf Problem 1.6 remains open in general.",
+      "summary": "Formalized end-to-end in Lean 4 across 38 modules (zero sorry, kernel-replayed): proves that every 5-edge-connected 5-regular loopless multigraph of carving width at most 7 is 5-edge-colorable (FiveRegular.Graph.carving, via 7 parity-allowed port templates and kernel-checked port products); proves the same for every 5-edge-connected F_p^d-voltage lift (p in {2,3,5,7}, arbitrary rank d >= 0) of P+M+N for every ordered pair of perfect matchings M, N of the Petersen graph P (FiveRegular.Voltage.covers); and proves edge-connectivity 4 is sharp across cyclic covers of every degree n >= 2 without triple edges (FiveRegular.Cyclic.sharpness). Ma–Mattiolo–Steffen–Wolf Problem 1.6 remains open in general.",
       "proof_file": "results/ma-mattiolo-steffen-wolf-five-regular-class-two/PROOF.md",
       "source_file": "results/ma-mattiolo-steffen-wolf-five-regular-class-two/SOURCE.tex",
-      "verify_script": "results/ma-mattiolo-steffen-wolf-five-regular-class-two/verify.py"
+      "verify_script": "results/ma-mattiolo-steffen-wolf-five-regular-class-two/verify.py",
+      "lean_file": "lean/Conjectures/FiveRegular/Carving.lean",
+      "lean_theorem": "FiveRegular.Graph.carving"
     },
     {
       "slug": "conway-thrackle",
@@ -1323,6 +1325,24 @@
       "proof_file": "results/distance-biregular-15-36/PROOF.md",
       "source_file": "results/distance-biregular-15-36/SOURCE.tex",
       "verify_script": "results/distance-biregular-15-36/verify.py"
+    },
+    {
+      "slug": "ramsey-multiplicity-tensor",
+      "title": "Counterexample to Even-Zohar–Feinstein's Abelian-Cayley Optimality Suggestion for 4-Clique Ramsey Multiplicity (on the Same Group of Order 3072)",
+      "verdict": "disproved",
+      "status": "🟢",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Chaim Even-Zohar and Noam Feinstein",
+        "paper": "Improved Constructions for Ramsey Multiplicities",
+        "arxiv_id": "2612.16697v1",
+        "url": "https://arxiv.org/abs/2612.16697v1",
+        "target": "Section 8 suggestion that W_3072 is optimal among all weighted Cayley graphs on Abelian groups"
+      },
+      "summary": "Refutes the Section 8 optimality suggestion of Even-Zohar–Feinstein (arXiv:2612.16697v1) that W_3072 is optimal among weighted Cayley graphs on Abelian groups, even on the exact same Abelian group F_2^6 x Z/3 x F_2^4 of order 3072: constructs symmetric weighted Cayley graphs V_4 (order 3072, c_4(V_4) = 679433162988741019/22543424343244800000 < 0.030138863) and V_5 (order 6144, c_4(V_5) = 7863804753128183/260919263232000000 < 0.030138844) via codimension-two coset splits. Independently certifies c_4(W_3072(gamma, delta)) > 0.030138877991 for every (gamma, delta) in [0,1]^2 by exact symbolic polynomial enumeration, Hessian convexity, and rational tangent-plane lower bound in verify.py (with corrupted-witness rejection). Does not challenge Proposition 22's narrower orthogonal-splitting optimality or claim an unrestricted c_4 record (unrestricted step-graphon candidates on Tao's 89a page, such as G. Du ~0.030138830123 and Iqbal ~0.030138835536, are not weighted Cayley graphs).",
+      "proof_file": "results/ramsey-multiplicity-tensor/PROOF.md",
+      "source_file": "results/ramsey-multiplicity-tensor/SOURCE.tex",
+      "verify_script": "results/ramsey-multiplicity-tensor/verify.py"
     }
   ]
 }

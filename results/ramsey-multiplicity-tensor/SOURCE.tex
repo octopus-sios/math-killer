@@ -1,0 +1,185 @@
+% Verbatim excerpts from Chaim Even-Zohar and Noam Feinstein,
+% Improved Constructions for Ramsey Multiplicities, arXiv:2612.16697v1.
+% The target is the Abelian optimality suggestion in Section 8, not Theorem 1.
+
+\documentclass{article}
+\usepackage[english]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage{amsmath,amsthm}
+\usepackage{amssymb,bbm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{listings}
+
+\linespread{1.25}
+
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{clm}[thm]{Claim}
+\newtheorem{st}{Step}
+\newtheorem{ass}{Assumption}
+\newtheorem{open}{Open problem}
+\newtheorem{construction}{Construction$\backslash$Notation}
+\newtheorem{conj}[thm]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{algorithm}[thm]{Algorithm}
+\newtheorem{nn}[thm]{Notation}
+\newtheorem{cv}[thm]{Convention}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{summary}[thm]{Summary}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{obs}[thm]{Observation}
+
+\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+
+
+\title{Improved Constructions for Ramsey Multiplicities}
+\author{Chaim Even-Zohar\thanks{Department of Mathematics, Technion, Haifa, Israel, \href{mailto:chaime@technion.ac.il}{\texttt{chaime@technion.ac.il}}} \and Noam Feinstein\thanks{Department of Mathematics, Technion, Haifa, Israel, \href{mailto:fma@campus.technion.ac.il}{\texttt{fma@campus.technion.ac.il}}}}
+\date{January 27, 2026}
+
+% [...]
+
+We start by describing the classical Ramsey multiplicity problem. The basic phenomenon in Ramsey theory is that for every natural number~$t$, a large enough graph contains either a clique on $t$ vertices or an anticlique on $t$ vertices. The Ramsey multiplicity problem examines a quantitative version of this phenomenon. It asks, asymptotically as $n \to \infty$, how few $t$-cliques and $t$-anticliques an $n$-vertex graph can have. More formally, denote by $\#K_t(G)$ the number of cliques of size~$t$ in a graph $G$ with $|G| = n$ vertices for $n \geq t$, and define for every $t \in \mathbb{N}$ the \emph{Ramsey multiplicity} constant of order~$t$:
+$$ c_t \;=\; \lim_{n\to\infty} \frac{\min  \left\{\#K_t(G) + \#K_t(\overline{G}) : |G| = n \right\}}{\binom{n}{t}} $$
+This limit can be shown to exist by monotonicity in~$n$ of the normalized minimum, which follows from a standard averaging argument.
+
+% [...]
+
+\begin{definition}
+Given a graph $G$, the \emph{$m$-fold blow-up} of $G$ is a graph whose vertices are given by the set $V(G) \times \{1,...,m\}$ and edges are given by $(g,i) \sim (g',i') \iff g \sim g'$.
+\end{definition}
+
+% [...]
+
+\begin{definition}
+Given two graphs $G$ and $H$, their \emph{tensor product} $G \otimes H$ is a graph whose vertices are $V(G) \times V(H)$ and edges are given by 
+$$ (g,h) \sim (g',h') \iff (g \sim g' \;and \;h \nsim h')\; or \;(g \nsim g'\; and \;h \sim h') $$
+\end{definition}
+
+% [...]
+
+\begin{definition}
+\label{limiting}
+The \emph{limiting Ramsey multiplicity} of order $t \in \mathbb{N}$ of a finite graph $G$ is
+$$ c_t(G) \;=\; \lim_{m\to\infty} \frac{\#K_t(G \otimes A_m)+\#K_t(\overline{G\otimes A_m})}{\binom{|G| \cdot m}{t}} $$
+\end{definition}
+
+% [...]
+
+\begin{definition}
+\label{def-weighted-graph}
+A \emph{weighted graph} is a pair $W = (V,p)$ where $V$ is a finite set of vertices, and the \emph{weight function} $p:V^2 \to [0,1]$ is symmetric, meaning $p(u,v) = p(v,u)$ for all $u,v \in V$. 
+\end{definition}
+
+% [...]
+
+Let $W = (V,p)$ be a weighted graph.
+Instead of using blow-up as in regular graphs, here we consider a \emph{random graph} $W_m$ for some $m \in \mathbb{N}$. The vertices of $W_m$ are $V \times \{1,2,..,m\}$ and there is an edge between $(u,i)$ and $(v,j)$ with probability $p(u,v)$, where different edges are independent. Now, the number of $t$-cliques $\#K_t(W_m)$ is a random variable, and Definition~\ref{limiting} extends as follows.
+
+% [...]
+
+\begin{definition}
+\label{limiting-weighted}
+The \emph{limiting Ramsey multiplicity} of order $t$ of a weighted graph $W = (V,p)$ is 
+$$c_t(W) \;=\;  \lim_{m\to\infty} \frac{\mathbb{E}\left[\#K_t(W_m)+\#K_t(\overline{W_m})\right]}{\binom{|V| \cdot m}{t}} $$
+\end{definition}
+
+% [...]
+
+\begin{definition}
+Let $\Gamma$ be a group, and let $S \subseteq \Gamma$ be a symmetric set, meaning $g \in S \Rightarrow g^{-1} \in S$. The \emph{Cayley graph} $C(\Gamma,S)$ on the group $\Gamma$ with generating set $S$, is a graph with vertex set $\Gamma$ and an edge between two vertices $g_1$ and $g_2$ if and only if $g_1g_2^{-1} \in S$. 
+\end{definition}
+
+% [...]
+
+\begin{ex}
+\label{m4}
+The matching with $4$ vertices is given by the following Cayley graph:
+$$ M_4 \;\simeq\; C\left(\mathbb{Z}_2^2, \{(1,1)\}\right) $$
+\end{ex}
+
+% [...]
+
+\begin{definition}
+\label{def-weighted-cayley}
+A \emph{weighted Cayley graph} is a pair $W = (\Gamma,p)$, where $\Gamma$ is a group and $p$ is a weight function $p:\Gamma \longrightarrow [0,1]$ such that $p(g)=p(g^{-1})$ for all $g \in \Gamma$. 
+\end{definition}
+
+% [...]
+
+We regard a weighted Cayley graph $(\Gamma, p)$ as a weighted graph $(\Gamma,\Tilde{p})$ in the sense of Definition~\ref{def-weighted-graph}, where $\Tilde{p}(g_1,g_2) = p(g_1g_2^{-1})$. We note that the above definitions allow for loops, in the sense that the generating set $S$ may contain the identity element $1$ of $\Gamma$, and it is possible that $p(1) > 0$ in a weighted Cayley graph. 
+
+In order to find new weighted constructions, we used continuous variants of the local search algorithms mentioned before, specifically a basic greedy search over weighted Cayley graphs which is described in \cref{fox} below.
+
+% [...]
+
+\begin{definition}
+\label{def:13zw}
+Let $S_{13}$ be the following set of $13$ \emph{special} elements in $\mathbb{Z}_2^6 \times \mathbb{Z}_3$: 
+\begin{align*}
+z_1\;=\;&(0,0,\;1,1,\;0,1,\;0)  &
+z_3\;=\;&(0,0,\;0,1,\;1,1,\;0)  &
+z_5\;=\;&(0,1,\;0,0,\;1,1,\;0) \\
+\overline{z_1}\;=\;&(1,1,\;0,0,\;1,0,\;0) &
+\overline{z_3}\;=\;&(1,1,\;1,0,\;0,0,\;0) &
+\overline{z_5}\;=\;&(1,0,\;1,1,\;0,0,\;0) \\[0.5em]
+z_2\;=\;&(0,0,\;1,1,\;1,0,\;0) &
+z_4\;=\;&(0,0,\;1,0,\;1,1,\;0) &
+z_6\;=\;&(1,0,\;0,0,\;1,1,\;0) \\
+\overline{z_2}\;=\;&(1,1,\;0,0,\;0,1,\;0) &
+\overline{z_4}\;=\;&(1,1,\;0,1,\;0,0,\;0) &
+\overline{z_6}\;=\;&(0,1,\;1,1,\;0,0,\;0) \\[0.5em]
+w \;=\; & (1,1,\;1,1,\;1,1,\;0) &&&&&
+\end{align*}
+\end{definition}
+
+% [...]
+
+The best construction is achieved from another matroid, of rank $4$, with two disjoint untwisted 3-element circuits, represented as $\{123, 456\}$. We end this section by stating this final construction, that with optimized fine-tuned parameters achieves our best upper bound on~$c_4$, as stated in \cref{main}.
+Recall from previous constructions the Cayley graph representation $H_1 = C(\mathbb{Z}^6_2 \times \mathbb{Z}_3, S_1)$ for the tensor product $H_1 = M_4 \otimes M_4 \otimes M_4 \otimes K_3$ where each $M_4$ is represented by $C(\mathbb{Z}^2_2, \{(1,1)\})$ as in \cref{m4}, and the $13$ special generators from \cref{def:13zw}. An explicit definition of the construction with optimized constants is summarized in the following proposition.
+
+% [...]
+
+\begin{prop}
+\label{w3072}
+The weighted Cayley graph $W_{3072} = ((\mathbb{Z}_2^6 \times \mathbb{Z}_3) \times \mathbb{Z}_2^4, r)$, 
+with the weight function   $r(g,h)$ for $g \in \mathbb{Z}_2^6 \times \mathbb{Z}_3$ and $h = (h_1,h_2,h_3,h_4) \in \mathbb{Z}_2^4$, given by 
+$$ r(z_i,h) \;=\; r(\overline{z_i},h) \;=\; \begin{cases} \gamma \;\;\;\; & \begin{cases}
+(i=1, h_1=0) \text{ or } (i=2, h_2=0) \text{ or } (i=3, h_1=h_2) \text{ or} \\
+(i=4, h_3=0) \text{ or } (i=5, h_4=0) \text{ or } (i=6, h_3=h_4)
+\end{cases} \\ 1 & \text{else} \end{cases} 
+$$
+$$ r(w,h) \;=\; \begin{cases} 0 & h_1=h_2=0 \text{ or } h_3=h_4=0 \\ \delta' & \text{else} \end{cases} $$
+and for other values of $g$
+$$ r(g,h) \;=\; \mathbbm{1}[g \in S_1] $$ where
+$$ \gamma \;\approx\; 0.55833, \;\;\;\; \delta' \;\approx\;  0.95311 $$
+yields the upper bound
+$$ c_4 \;\leq\; c_4(W_{3072})\;<\; 0.030138877993 $$
+\end{prop}
+
+% [...]
+
+Once again as in \cref{w192}, the constants $(\gamma,\delta')$ are algebraic and computable to arbitrary precision by minimizing the bivariate polynomial which expresses $3072^3 \cdot c_4(W_{3072})$:
+\begin{align*}
+P_{3072}(\gamma,\delta) \;=\; & 5184\gamma^4\delta^2 - 27648\gamma^4\delta - 20736\gamma^3\delta^2 + 350208\gamma^4 + 442368\gamma^3\delta + 88128\gamma^2\delta^2 + 1323\delta^4 \\& - 2482176\gamma^3 - 165888\gamma^2\delta - 41472\gamma\delta^2 - 11664\delta^3 + 59830272\gamma^2 + 7409664\gamma\delta \\& + 1065312\delta^2 - 72032256\gamma - 6165504\delta + 896673792
+\end{align*}
+
+% [...]
+
+From a different angle, one may ask whether \cref{w3072} gives the best upper bound on the number of monochromatic 4-cliques among a class of graphs that satisfy a certain condition. We believe that it is the best among all weighted Cayley graphs on Abelian groups, based on the extensive search by \cite{parczyk2024new}, and our further search and insights discussed in this paper. In the most narrow sense, we certainly know it is optimal within orthogonal $\mathbb{Z}_2^d$-splittings of~$W_{192}$, of the type discussed in \cref{sec:analysis-splittings} and \cref{sec:config-splittings}. Also, we do not expect splitting by other group factors or  non-orthogonal splittings to 
+improve upon it. More broadly, general weighted Cayley graphs on non-Abelian groups have not been as exhausted as Abelian ones, and wider classes of weighted graphs to consider are all vertex-transitive ones, or all regular ones. It seems plausible, albeit presently unjustified, that extremal constructions for the Ramsey $t$-multiplicity problem should admit some degree of symmetry and structure.
+
