@@ -1,4 +1,8 @@
 import Conjectures.QFanoPacking.Basic
+
+/-! All statements in this file concern an actual design. The transfer
+takes a universal section bound as input; the final module discharges it. -/
+
 noncomputable section
 open Finset Submodule
 open scoped Classical
@@ -108,7 +112,6 @@ lemma Design.alpha_focal (a : Design V D) (h : H ≤ V) (e : d H = 6)
   exact (mt.mp (mi.mp (z.symm ▸ (mi.mpr ⟨l,q⟩ : L ∈ inside (inside D H) (B ⊔ C)) :
     L ∈ inside (through D p) (B ⊔ C))).1).2
 
-
 /-- Greedy subspace extension (dual Griesmer argument). -/
 lemma step {A : Finset E} (s : A ⊆ pts V) (big : 36 ≤ #A) (e : d V = 7)
     {i a b : ℕ} (u : H ≤ V) (h : d H = i) (l : a ≤ cnt A (· ∈ H))
@@ -133,8 +136,8 @@ lemma step {A : Finset E} (s : A ⊆ pts V) (big : 36 ≤ #A) (e : d V = 7)
     by_cases w : y ∈ H
     · have eq : T.filter (fun x => y ∈ H ⊔ pt x) = T :=
         filter_true_of_mem fun x _ => (le_sup_left : H ≤ H ⊔ pt x) w
-      rw [cnt,eq,ct,if_pos w]; omega
-    · rw [if_neg w,zero_mul,zero_add]
+      rw [cnt,eq,ct,ite_eq_left w]; omega
+    · rw [ite_eq_right w,zero_mul,zero_add]
       let W := H ⊔ pt y
       have j : W ≤ V := sup_le u (ptl (mp.mp (s hy)).2)
       have z : #(vs W \ vs H) = 2^i := by

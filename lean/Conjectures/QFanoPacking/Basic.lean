@@ -1,4 +1,17 @@
-import Mathlib
+import Mathlib.Data.SetLike.Fintype
+import Mathlib.FieldTheory.Finiteness
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.Convert
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Tauto
+
 /-! Binary section geometry and incidence counts. Dimensions are vector dimensions. -/
 noncomputable section
 open Finset Submodule
@@ -6,7 +19,6 @@ open scoped Classical
 namespace QFanoPacking
 attribute [local instance] Fintype.ofFinite
 set_option linter.unusedSectionVars false
-
 
 abbrev 𝔽 := ZMod 2
 abbrev Space (E : Type*) [AddCommGroup E] [Module 𝔽 E] := Submodule 𝔽 E
@@ -122,7 +134,6 @@ def foc (H : Space E) (K : Finset (Space E)) :=
 def beta (H : Space E) (K : Finset (Space E)) :=
   Finset.univ.filter fun F => ∃ p, FocalAt H K p F
 
-
 variable {K : Finset (Space E)} {F G : Space E}
 lemma ptl (h : x ∈ A) : pt x ≤ A := (span_singleton_le_iff_mem _ _).mpr h
 
@@ -206,7 +217,6 @@ lemma FocalAt.cover (a : FocalAt H K x F) (k : Section H K) :
   obtain ⟨B,b,m⟩ := cpos.mp (show 0 < cnt T (y ∈ ·) by
     rw [hh y (mem_erase.mpr ⟨r,mp.mpr ⟨z,hy⟩⟩)]; decide)
   exact ⟨B,(mt.mp b).1,(mt.mp b).2,m⟩
-
 
 lemma FocalAt.unique (a : FocalAt H K x F) (b : FocalAt H K y F) (k : Section H K) :
     x = y := by

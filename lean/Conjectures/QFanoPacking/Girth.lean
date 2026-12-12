@@ -1,4 +1,10 @@
 import Conjectures.QFanoPacking.Shadow
+
+/-! Weighted incidence inequalities on the graph of nonspread lines.
+In an induced graph on t vertices the non-returning walks of lengths one
+and two starting at a fixed vertex have distinct endpoints. This bounds
+the sum of squared degrees by t(t-1). -/
+
 noncomputable section
 open Finset Submodule
 open scoped Classical
@@ -61,8 +67,8 @@ lemma radius (i : A ∈ T) : weight R T (degree R T) A + 1 ≤ #T := by
     by_cases v : adj R A L
     · have n := miss (T:=T) (P:=fun B => adj R A B ∧ adj R B L ∧ L ≠ A)
         (fun B k a => q.no_tri (s i) (s k) (s j) a.1 v a.2.1)
-      rw [n,if_neg h,if_pos v]
-    simp only [if_neg h,if_neg v,add_zero]
+      rw [n,ite_eq_right h,ite_eq_left v]
+    simp only [ite_eq_right h,ite_eq_right v,add_zero]
     apply cle.mpr
     intro B k x C u y
     exact q.no_square (s i) (s j) (s k) (s u) (Ne.symm h) x.1 x.2.1.rev y.1 y.2.1.rev
@@ -93,7 +99,7 @@ lemma degree_eq (i : A ∈ T) :
     · subst B
       rw [hit (fun _ p => (mq.mp p).2.2),(q.nd (s i)).three]
       simp [adj]
-    rw [(q.nd (s i)).inc (q.nd (s j)) (Ne.symm e),if_neg e]; simp
+    rw [(q.nd (s i)).inc (q.nd (s j)) (Ne.symm e),ite_eq_right e]; simp
   have e : cnt T (· = A) = 1 := uniq.mpr ⟨A,⟨i,rfl⟩,fun _ j => j.2⟩
   rw [flip (points R A) T (· ≤ ·),sum_congr rfl t,sum_add_distrib,← sum_mul,
     Flat.indicator T (· = A),e,ind,degree,one_mul]
@@ -126,7 +132,6 @@ lemma identity :
   rw [sum_congr rfl z] at w
   change _ + 2 * #(support R F T) = _ at m
   omega
-
 
 lemma isolated (j : #T = 4) (m : #(support R F T) ≤ 9) (i : A ∈ T) :
     1 ≤ degree R T A := by

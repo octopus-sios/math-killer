@@ -1,4 +1,11 @@
 import Conjectures.QFanoPacking.Shadow
+
+/-! Rule out precisely four isotropic inner blocks. Complete them to a spread
+by inserting A. At most one eligible point outside A and the fifth block C is
+not marked. Every node not contained in R + C is full, and at most two nodes
+are contained in R + C. Thus at most three exceptional traces and four holes
+are available, contradicting the shadow bound. -/
+
 noncomputable section
 open Finset Submodule
 open scoped Classical
@@ -108,9 +115,8 @@ lemma inner_missing (a : A ∈ S) (u : ∀ L ∈ S, L ≠ A → L ∈ innerTI K 
   intro b'
   exact ne ⟨v,(mem_filter.mp b').1,by rw [← project p v]; exact z y yf ya⟩
 
-
 omit g q in
-lemma cut_points {U : Space E} (s : node b R F L) (u : R ≤ U) (n : ¬L ≤ U) :
+lemma cut_points {U : Space E} (s : node b R F L) (_u : R ≤ U) (n : ¬L ≤ U) :
     2 ≤ cnt (points R L) (fun P => ¬P ≤ U) := by
   have t := spl (points R L) (· ≤ U)
   rw [s.three] at t
@@ -144,7 +150,7 @@ lemma small_holes (a : A ∈ S) (m : ¬R ≤ C) (e : ∀ P ∈ points R F, ¬ P 
   have r := e P p v y w l (fun z => n ⟨y,z⟩)
   exact mem_insert.mpr (Or.inl (by rw [← r,project p w]))
 
-lemma outside_full (a : A ∈ S) (m : ¬R ≤ C) (u : A ≤ R ⊔ C)
+lemma outside_full (_a : A ∈ S) (_m : ¬R ≤ C) (u : A ≤ R ⊔ C)
     (e : ∀ P ∈ points R F, ¬ P ≤ A →
       ∀ y ∈ fiber R P, y ∉ C → ¬ Mark H F R K b S P y → y = x)
     (l : L ∈ D) (n : ¬ L ≤ R ⊔ C) : #(lifts K R F L) = 4 := by
@@ -181,7 +187,6 @@ lemma inner_shared {M : Space E} (a : A ∈ S) (d' : d M = d R + 3) (z : A ≤ M
   have t : A ≠ B := by rintro rfl; exact q.ns j a
   exact ⟨_,p,inf_le_left,inf_le_right,s.unique li bj n p inf_le_left inf_le_right
     ⟨r,_,meet A L s z li l r,inf_le_right⟩ ⟨t,_,meet A B s z bj v t,inf_le_right⟩ q.toQuad⟩
-
 
 lemma missing_absurd (a : A ∈ S) (u : ∀ L ∈ S, L ≠ A → L ∈ innerTI K F b)
     (j : C ∈ inside K F) (n : ¬ TI b C) : False := by

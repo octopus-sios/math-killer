@@ -1,5 +1,12 @@
 import Conjectures.QFanoPacking.Girth
 import Conjectures.QFanoPacking.Missing
+
+/-! The case of five isotropic inner blocks. A node has deficit four minus
+its number of lifts. Each positive-deficit node touches three fibers missing
+at least one focal point. Summing the trace counts on the six lifts of these
+three fibers bounds three times its deficit plus its neighbors' deficits by
+the total deficit. The support and shadow bounds are then incompatible. -/
+
 noncomputable section
 open Finset Submodule
 open scoped Classical
@@ -60,14 +67,14 @@ lemma trace_bound (l : L ∈ D) (i : B ∈ outer K F) :
       rw [dir,o.2.2.1, lift_dim g.rd (show ¬R ≤ tr F B from fun z =>
         g.noncentral q i (z.trans inf_le_left)),g.trace v n,g.rd]))
 
-lemma clean_inter (l : L ∈ D) (i : B ∈ outer K F) (h : dir R F B ∈ D) :
+lemma clean_inter (l : L ∈ D) (i : B ∈ outer K F) (_h : dir R F B ∈ D) :
     cnt (fiber R L) (· ∈ B) ≤ (if dir R F B = L then 1 else 0)*3 +
       (if adj R L (dir R F B) then 1 else 0) := by
   have m := g.trace_bound q l i
   by_cases e : dir R F B = L
-  · rw [if_pos e] at m ⊢; omega
+  · rw [ite_eq_left e] at m ⊢; omega
   by_cases v : adj R L (dir R F B)
-  · rw [if_neg e] at m ⊢; rw [if_pos v]; omega
+  · rw [ite_eq_right e] at m ⊢; rw [ite_eq_left v]; omega
   refine (miss ?_).le.trans (Nat.zero_le _)
   intro x w k
   have a := q.nd l
@@ -97,7 +104,7 @@ lemma constraint (l : L ∈ D) :
       exact g.clean_inter q l i h
     · have n : dir R F B ≠ L := fun e => h (e.symm ▸ l)
       have t := g.trace_bound q l i
-      rw [if_neg n] at t
+      rw [ite_eq_right n] at t
       simp only [h,ite_false,not_false_eq_true,ite_true,zero_add]; exact t
   have t := sl a
   rw [total,sum_add_distrib,← sum_filter,← sum_fiberwise_eq_sum_filter' O D (dir R F) f,
@@ -126,13 +133,12 @@ lemma constraint (l : L ∈ D) :
       unfold f
       by_cases e : A = L
       · subst A; simp [adj]; omega
-      by_cases k : adj R L A <;> simp [e,k] <;> split <;> omega
+      by_cases k : adj R L A <;> simp [e,k]
     rw [sum_congr rfl r,sum_add_distrib,← sum_filter,← sum_filter,
       show D.filter (· = L) = {L} by ext; simp; grind,sum_singleton]; rfl
   rw [expr] at u
   change 3*w L + weight R (changed K R F D) w L ≤ cnt O _
   omega
-
 
 lemma mark_of (p : P ∈ points R F) (v : x ∈ fiber R P) (h : x ∈ foc H K) :
     Mark H F R K b (inside K F) P x := by
@@ -163,7 +169,7 @@ lemma budget :
     · have l : #(fiber R P) ≤ cnt Z (· ∈ P) := card_le_card fun x i =>
         mem_filter.mpr ⟨t x i (fun j => (mem_filter.mp v).2 ⟨x,j⟩),(mf.mp i).1⟩
       rw [p2 p g.rd] at l; split_ifs <;> omega
-    rw [if_neg v,add_zero]
+    rw [ite_eq_right v,add_zero]
     split
     · next a =>
       apply cpos.mpr
@@ -202,7 +208,6 @@ lemma at_least_two (l : L ∈ D) (o : 2 ≤ deficit K R F L) :
   intro P p
   have t := (mem_filter.mp p).1
   exact mem_filter.mpr ⟨mem_filter.mpr ⟨(q.nd l).left t,(mem_filter.mp p).2⟩,(mq.mp t).2.2⟩
-
 
 lemma trade_absurd : False := by
   let T := changed K R F D

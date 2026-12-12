@@ -1,4 +1,10 @@
 import Conjectures.QFanoPacking.Quad
+
+/-! For a chosen isotropic spread S, the other isotropic lines D form the nodes
+of a cubic graph. Each quotient point is on two nodes and gives an edge.
+We prove the girth bound directly and use it to force at least two doubled
+points among any five nodes. In particular S has no disjoint isotropic spread. -/
+
 noncomputable section
 open Finset Submodule
 open scoped Classical
@@ -6,7 +12,6 @@ namespace QFanoPacking
 attribute [local instance] Fintype.ofFinite
 set_option linter.unusedSectionVars false
 variable {E : Type*} [AddCommGroup E] [Module 𝔽 E] [Finite E]
-
 
 variable {R P Q U F A B C : Space E} {S T D : Finset (Space E)} {b : Form E}
 
@@ -35,7 +40,7 @@ lemma node.meet (a : node b R F A) (c : node b R F B) (n : A ≠ B)
     (by rw [a.2.2.1,c.2.2.1])))
   exact (de (le_inf u v) (by rw [(mq.mp p).2.1]; rw [a.2.2.1] at t; omega)).symm
 
-lemma node.transfer (a : node b R F A) (p : P ∈ points R F) (u : P ≤ A) : P ∈ points R A :=
+lemma node.transfer (_a : node b R F A) (p : P ∈ points R F) (u : P ≤ A) : P ∈ points R A :=
   mq.mpr ⟨(mq.mp p).1,(mq.mp p).2.1,u⟩
 
 lemma node.left (a : node b R F A) (p : P ∈ points R A) : P ∈ points R F := qmono a.2.1 p
@@ -136,7 +141,6 @@ lemma no_tri (a : A ∈ D) (c : B ∈ D) (e : C ∈ D)
   exact n ((r _ ⟨mem_erase.mpr ⟨i.1.symm,c⟩,u⟩).trans
     (r _ ⟨mem_erase.mpr ⟨j.1.symm,e⟩,v⟩).symm)
 
-
 lemma no_square {L : Space E} (a : A ∈ D) (c : B ∈ D) (i : C ∈ D) (j : L ∈ D)
     (n : A ≠ B) (r : adj R A C) (s : adj R B C) (t : adj R A L) (u : adj R B L) :
     C = L := by
@@ -189,7 +193,7 @@ lemma no_square {L : Space E} (a : A ∈ D) (c : B ∈ D) (i : C ∈ D) (j : L �
   have hi : ∀ Z ∈ T, cnt (points R A) (· ≤ Z) = 1 := by
     intro Z z
     have w := sub Z z
-    rw [(g.nd a).inc w.1 w.2.1.1,if_pos w.2.1]
+    rw [(g.nd a).inc w.1 w.2.1.1,ite_eq_left w.2.1]
   have lo : ∀ U ∈ points R A, cnt T (U ≤ ·) ≤ 1 := by
     intro U o
     apply cle.mpr
@@ -204,7 +208,6 @@ lemma no_square {L : Space E} (a : A ∈ D) (c : B ∈ D) (i : C ∈ D) (j : L �
   have ne' : C ∉ insert L M := fun w => (mem_insert.mp w).elim v (fun z => g.ns i (lS z))
   dsimp only [T] at le
   rw [card_insert_of_notMem ne',card_insert_of_notMem ne,smul_eq_mul] at le; omega
-
 
 end Grid
 

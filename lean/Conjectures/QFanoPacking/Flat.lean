@@ -1,4 +1,9 @@
 import Conjectures.QFanoPacking.Spanning
+
+/-! If at least twenty foci span only a five-space, the radical R has dimension one.
+At least four of the five inner blocks are totally isotropic. Their images modulo R
+extend uniquely to an isotropic spread. -/
+
 noncomputable section
 open Finset Submodule
 open scoped Classical
@@ -17,7 +22,7 @@ structure Flat (H : Space E) (K : Finset (Space E)) (F R : Space E) (b : Form E)
 
 variable {H F R B C P L : Space E} {K : Finset (Space E)} {b : Form E} {x y : E}
 
-lemma avoid (u : R ≤ F) (e : d R = 1) (n : ¬R ≤ B) :
+lemma avoid (_u : R ≤ F) (e : d R = 1) (n : ¬R ≤ B) :
     d (R ⊓ B) = 0 := by
   have := strict (inf_le_left : R ⊓ B ≤ R) (fun h => n (inf_eq_left.mp h)); omega
 
@@ -137,7 +142,7 @@ lemma four : 4 ≤ #(innerTI K F b) := by
       intro U j
       have h := f U j
       split
-      · next t => rw [if_pos t] at h; omega
+      · next t => rw [ite_eq_left t] at h; omega
       · next t =>
         by_contra! v
         obtain ⟨z,o,u⟩ := cpos.mp (show 0 < cnt A (· ∈ U) by omega)
@@ -157,7 +162,7 @@ lemma four : 4 ≤ #(innerTI K F b) := by
         ⟨(mem_filter.mp m).2,(mem_filter.mp (mem_filter.mp m).1).2⟩) ?_
       rw [cf (g.in_nd i).1,g.rd,g.toPacking.dim (mi.mp bi.1).1]
       change _ ≤ cnt A (· ∈ B)
-      rw [sat B bi.1,if_pos bi.2]; decide
+      rw [sat B bi.1,ite_eq_left bi.2]; decide
     have ne : B ≠ C := by rintro rfl; exact n bi.2
     have le : R ≤ C := by
       have j : B ⊓ C ≤ R := by
@@ -167,16 +172,15 @@ lemma four : 4 ≤ #(innerTI K F b) := by
         rw [← eq] at v
         exact ne (cle.mp (a x (mem_filter.mp v).1).le B bi.1 m.1 C c m.2)
       rw [← de j (by rw [g.rd]; exact g.inner_meet bi.1 c)]; exact inf_le_right
-    -- A fifth block through R is also TI (unique inner through every focal).
+    -- Saturation would now give the non-TI block a focal point off R.
     have satC := sat C c
-    rw [if_neg n] at satC
+    rw [ite_eq_right n] at satC
     obtain ⟨x,m,u⟩ := cpos.mp (show 0 < cnt A (· ∈ C) by omega)
     have pt' := g.foot (mem_filter.mp m).1 (mi.mp c).1 (mi.mp c).2 u
     have eq' : R = orth b C C := de
       (fun _ h => mo.mpr ⟨le h,fun _ j => g.toQuad.vanish h _ ((mi.mp c).2 j)⟩)
       (by rw [g.rd,g.alt.nonTI (mi.mp c).2 (g.toPacking.dim (mi.mp c).1) n])
     exact (mem_filter.mp m).2 (eq'.symm ▸ (mp.mp pt').2)
-
 
 lemma partial_deg (T : Finset (Space E)) (s : T ⊆ innerTI K F b) (p : P ∈ points R F) :
     cnt T (P ≤ ·) ≤ 1 := by

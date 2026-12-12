@@ -145,4 +145,4 @@ lemma degree (p : P ∈ points R F) :
   change #T = 3
   apply Nat.eq_of_mul_eq_mul_right (show 0 < 2^(d R+1) by positivity); omega
 end Quad
-
+end QFanoPacking

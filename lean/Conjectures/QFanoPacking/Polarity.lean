@@ -1,4 +1,9 @@
 import Conjectures.QFanoPacking.Basic
+
+/-! Interpolate the focal hyperplane functionals on the span of the foci.
+Double counting orthogonal pairs gives the dimension identity. A maximal
+totally isotropic subspace then gives the parity of the rank. -/
+
 noncomputable section
 open Finset Submodule
 open scoped Classical
@@ -115,7 +120,6 @@ lemma Alt.lagrange (a : Alt b F) (u : A ≤ F) (t : TI b A) :
   rw [r,s] at w
   exact ⟨B,j,l,g,r,by omega⟩
 
-
 lemma hyper (h : A ≤ H) (e : d A + 1 = d H) :
     ∃ g : E →ₗ[𝔽] 𝔽, ∀ x ∈ H, g x = 0 ↔ x ∈ A := by
   let W := A.comap H.subtype
@@ -169,7 +173,6 @@ lemma interpolation (T : Set E) (g : E → E →ₗ[𝔽] 𝔽)
   | add x y hx hy ih jh =>
     simp only [map_add,LinearMap.add_apply,ih,jh,zero_add,add_zero,sym _ hx _ hy,addself]
   | smul _ _ _ ih => simp [ih]
-
 
 variable {K : Finset (Space E)}
 structure Polar (H : Space E) (K : Finset (Space E)) (F : Space E) (b : Form E) : Prop

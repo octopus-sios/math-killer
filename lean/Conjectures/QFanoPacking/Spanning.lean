@@ -1,4 +1,10 @@
 import Conjectures.QFanoPacking.Grid
+
+/-! Spanning case of Kurz. Good foci are those whose incident blocks are
+all totally isotropic. They are pairwise orthogonal by the disjoint spread
+obstruction. To count the blocks they use, add one good focus at a time:
+at most three of its five blocks can have been counted before. -/
+
 noncomputable section
 open Finset Submodule
 open scoped Classical
@@ -6,7 +12,6 @@ namespace QFanoPacking
 attribute [local instance] Fintype.ofFinite
 set_option linter.unusedSectionVars false
 variable {E : Type*} [AddCommGroup E] [Module 𝔽 E] [Finite E]
-
 
 variable {H F B C U W : Space E} {K : Finset (Space E)} {b : Form E} {x y : E}
 
@@ -179,7 +184,6 @@ lemma friendly (p : x ∈ foc H K) (q : y ∈ foc H K) (a : good K b x) (c : goo
   have eq := g.toPacking.eq b' c' lb lc (by rw [(s.1 _ sl).2.2.1]; omega)
   exact ny (((f.iff g.toSection b').mpr xb) (eq.symm ▸ yc))
 end Polar
-
 
 lemma cnt_filter {α : Type*} (T : Finset α) (P : α → Prop) [DecidablePred P] :
     cnt T P = #(T.filter P) := by

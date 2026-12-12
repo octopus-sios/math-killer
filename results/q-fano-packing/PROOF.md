@@ -4,7 +4,7 @@
 
 In a putative binary q-Fano plane this implies at least 92 non-alpha points, at most 35 alpha points, and at most 19 alpha points in any one hyperplane. Indeed apply Kurz, Lemma 6.11, with $t=44$: for $n=91$ the test fails ($36<g(17)=38$), and for $n=92$ it holds ($35\ge g(16)=33$).
 
-**Attribution.** We use S. Kurz, *Alpha-points of a putative binary q-analog of the Fano plane*, arXiv:2611.30333v1, especially Sections 3–6. Kurz proves at most 22 (Theorem 6.10) and exhibits 15 (Appendix B). The argument here excludes 22, 21 and 20 beta-flats, in *both* types of focal span. Whether 19 is attained is open; the maximum lies between 15 and 19. The finite lemmas below are checked by the accompanying standalone Python 3 script `verify.py` (integer and set operations only).
+**Attribution.** We use S. Kurz, *Alpha-points of a putative binary q-analog of the Fano plane*, arXiv:2611.30333v1, especially Sections 3–6. Kurz proves at most 22 (Theorem 6.10) and exhibits 15 (Appendix B). The argument here excludes 22, 21 and 20 beta-flats, in *both* types of focal span. Whether 19 is attained is open; the maximum lies between 15 and 19. The finite lemmas below are checked by the accompanying standalone Python 3 script `verify.py` (integer and set operations only). The Lean proof at the end uses a different, enumeration-free argument for both cases.
 
 ## 1. Reduction and the shadow bound
 
@@ -67,3 +67,40 @@ Since each exceptional trace contributes at most four affected affine points, at
 ## Replay and integrity check
 
 Run `python3 verify.py` from this directory. The finite lemmas do not rely on group, SAT or geometry software. `python3 verify.py --all-flags` repeats for all six spreads and all 90 marked flags. The default run also corrupts a balanced trade by replacing one of its four lines by another distinct eligible line; the pointwise checker must reject it. Running `python3 verify.py --mutate` feeds the corrupt trade directly to the checker and intentionally exits nonzero.
+
+## Lean verification and an enumeration-free proof
+
+[QFanoPacking.lean](../../lean/Conjectures/QFanoPacking.lean) proves the following statements in the namespace `QFanoPacking`:
+
+- `section_bound`: at most 19 beta-flats and at least 44 nonfocal points in every abstract section.
+- `design_bound`: at most 35 alpha points, at least 92 non-alpha points, and at most 19 alpha points in each hyperplane of a putative design.
+
+The ambient module is any finite binary vector space; the section or design is on a subspace of dimension six or seven, respectively. In [Basic](../../lean/Conjectures/QFanoPacking/Basic.lean), `pts` removes the zero vector, `Section` imposes precisely the plane dimensions, intersection bound and fivefold point coverage, and `FocalAt` uses all contained blocks. [Design](../../lean/Conjectures/QFanoPacking/Design.lean) requires a unique plane through every line. Its `Alpha` uses inverse images in the quotient by the point: the solid spanned by two derived lines lifts to the sum of their two blocks, and the spread lines in it are precisely the blocks through the point in that sum. The numerical transfer uses a direct Griesmer argument: from 36 or more alpha points, successively enlarge the zero subspace by one dimension, securing at least 1, 2, 4, 7, 12 and finally 20 alpha points. At each step the points outside the current subspace split among the extensions according to their nonzero cosets.
+
+The Lean proof includes the polarity, spanning case and spread obstruction used above. It does **not** rely on the Python enumerations or claim to verify their histograms. Here is how it replaces them. See the [helper modules](../../lean/Conjectures/QFanoPacking/).
+
+**Spread graph.** In the symplectic four-space modulo the radical, fix a totally isotropic spread $S$. Use the other ten totally isotropic lines as nodes. The fifteen points are edges: each belongs to two nodes. This cubic graph has no triangles or quadrangles (`Grid.no_tri`, `Grid.no_square`). For example, two nodes admitting two common neighbors would be disjoint. The third point of one common neighbor lies on a spread line missing both nodes (a point off a totally isotropic line is orthogonal to just one point on it), so the two nodes meet at least two common spread lines. This gives four transversals, impossible since they meet the first node in distinct points. Among any five nodes there are at least two internal edges: otherwise at least three nodes are isolated within the five and their neighborhoods occupy at least six of the other five nodes. This is also the obstruction to two disjoint isotropic spreads.
+
+**Uniform shadow inequality.** Suppose the foci number at least 20 and span the hyperplane $F$. At least four inner blocks are totally isotropic (`Flat.four`), and their images extend to such a spread. Call a lift of an edge *marked* if it is focal and in an actual inner spread member. Let $k$ count edges with no marked lift. For a node $L$, let $v_L$ count outer blocks projecting there via their traces; let $n$ count the other outer blocks. Then
+
+$$
+v_L\le4,\qquad \sum_L (4-v_L)=n,\qquad n+k\ge8.
+$$
+
+Indeed each lift of an edge of $L$ is on at most two of the traces counted by $v_L$ (choose the lift at a second edge). A marked point has four outer blocks, distributed two apiece over its two nodes. So an edge with two marks forces both nodes full, while two distinct edges of one node with a mark each force at least three traces there.
+
+At least $32-4n$ affine points have shadows entirely on nodes. Each such shadow uses five distinct nodes, hence doubles at least two edges. A doubled edge is unmarked: if one lift were marked, one of the two blocks would contain it, putting the affine point in its beta-flat. Both traces are orthogonal to that lift, so the two blocks would both lie in its beta-flat and hence both contain the lift. Each edge can be doubled at most eight times: for the two nodes there are two assignments of different lifts, at most two blocks per assigned lift, and at most one common affine point per block pair. This proves $2(32-4n)\le8k$ (`Flat.shadow_bound`).
+
+**Four inner spread members.** Let $A$ be the missing member lifted to $F$, and $C$ the fifth inner block. The latter avoids the radical: otherwise any point of $C$ outside $A$ would give a shared line through the radical with one of the four actual spread members. At least 19 focal points must be outside $A$ and $C$, since $C$ has at most one and every focal point in $A$ must lie in $C$. Counting this complement gives $A\subseteq M=C+\langle r\rangle$ and shows that at most one point of the complement is unmarked. Hence $k\le4$: three edges of $A$ and at most one more. Every node outside $M$ has two edges outside $M$, hence one doubly marked edge and is full. At most two nodes are inside $M$, since any two meet and there are no triangles. They meet on $A$, so among their edges off $A$ only one can lack a mark. Each node inside $M$ therefore contributes at most one unit of deficit, with at most one extra unit overall. This gives $n\le3$, a contradiction (`Flat.missing_absurd`).
+
+**Five inner spread members.** Write $w_L=4-v_L$. Let $T$ be the positive-deficit nodes, $t=|T|$, and $m$ the number of edges touching $T$. Then $m+k\le11$, since each touched edge lacks at least one focal lift and each unmarked edge lacks both. Each of the six lifts at a node $L$ is on four traces. A trace projecting to $L$ contributes three incidences, one projecting to a neighbor contributes one, and any exceptional trace contributes at most one. Hence
+
+$$
+24\le 3v_L+\sum_{J\sim L}v_J+n,
+\qquad
+3w_L+\sum_{J\sim L}w_J\le n.
+$$
+
+If $k\le1$, every node has at least two edges with marks, so $w_L\le1$, $t=n\ge8-k$, and $3t\le2m\le22-2k$, impossible. Otherwise $m\le9$ and $n\ge8-k\ge3$ since $2k\le11$.
+
+Write $d_L$ for the degree in the graph induced by $T$. The walks of lengths one and two from a fixed node, without immediate returns, have distinct endpoints. Thus $\sum d_L^2\le t(t-1)$, giving $4\sum d_L\le t^2+3t$. As $\sum d_L=6t-2m$, we have $t\le4$. If $t=4$, every degree is positive (deleting an isolated vertex would leave degree sum at least six on three vertices). Summing the weighted inequality gives $\sum d_L w_L\le n=\sum w_L$, so all degrees are one, contradicting $6t-2m\ge6$. Thus $t=3$ since $3w_L\le n$ and the weights sum to $n$. All three weights equal $n/3$ and the nodes are pairwise disjoint. Then $m=9$, $k\le2$ and $n\ge6$. Each of the three nodes has deficit at least two and thus at least two unmarked edges, impossible (`Grid.limitations`, `Flat.trade_absurd`).

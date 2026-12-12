@@ -1,4 +1,11 @@
 import Conjectures.QFanoPacking.Flat
+
+/-! For each node L count the outer blocks whose trace projects to L.
+A marked lift is a focal point in a spread member that is an actual inner block.
+It forces two blocks over each incident node. A clean affine shadow has at least
+two doubled points; each is unmarked and can be doubled at most eight times.
+Thus exceptional blocks plus unmarked fibers number at least eight. -/
+
 noncomputable section
 open Finset Submodule
 open scoped Classical
@@ -82,8 +89,6 @@ lemma through_focal (p : x ∈ foc H K) (t : B ∈ innerTI K F b)
     exact r j
   exact ⟨g.toQuad.of_ti k (sup_le g.toQuad.sub h) (by unfold dir; rw [g.rd,d3,d2]),
     fun e => z (le_sup_right.trans e.le)⟩
-
-
 
 end Flat
 
@@ -194,7 +199,6 @@ lemma capacity (l : node b R F L) : #(lifts K R F L) ≤ 4 := by
   rw [flip (fiber R P) _ (fun x B => x ∈ B),se r,sum_const,smul_eq_mul,p2 p g.rd,mul_one] at v
   exact v
 
-
 omit g in
 lemma mark_line (v : x ∈ fiber R P) (p : P ∈ points R L) (u : L ≤ F)
     (r : x ∈ C) : P ≤ dir R F C := by
@@ -265,7 +269,6 @@ lemma almost (l : L ∈ D) (p : P ∈ points R L) (m : Mark H F R K b S P x)
       (by rintro rfl; exact r ((project p m.1).symm.trans (project o n.1)))
   have := cnt_tot (lifts K R F L) (fun B => x ∈ B ∨ y ∈ B)
   omega
-
 
 end Flat
 
@@ -378,7 +381,6 @@ lemma overlap (n : L ≠ A) (h : P ∈ points R L) (k : P ∈ points R A)
   have := g.capacity l
   rw [cnt_filter]
   change #X ≤ 8; omega
-
 
 include q
 lemma shadow_bound :
