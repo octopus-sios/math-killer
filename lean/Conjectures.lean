@@ -1,3 +1,10 @@
+import Conjectures.Alspach.Augment
+import Conjectures.Alspach.Completion
+import Conjectures.Alspach.Free
+import Conjectures.Alspach.Geometry
+import Conjectures.Alspach.Mix
+import Conjectures.Alspach.Seeds
+import Conjectures.Alspach.Switch
 import Conjectures.Alspach.Fans
 import Conjectures.Alspach.Reach
 import Conjectures.Barranca.Basic
