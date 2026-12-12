@@ -1,3 +1,7 @@
+import Conjectures.Alspach.Win
+import Conjectures.Alspach.Balance
+import Conjectures.Alspach.Pairs
+import Conjectures.Alspach.Sample
 import Conjectures.Alspach.Scalar
 import Conjectures.Alspach.Links
 import Conjectures.Alspach.Law
