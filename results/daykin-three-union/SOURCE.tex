@@ -1,0 +1,112 @@
+% Frankl and Wang, arXiv:2612.09658v1, Conjecture 1.4 (r=3)
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsfonts,amsgen,amstext,amsbsy,amsopn,amsfonts,amssymb,amscd}
+\usepackage[leqno]{amsmath}
+\usepackage{amsthm}
+\usepackage{epsf,epsfig}
+\usepackage{float}
+\usepackage{dsfont}
+\usepackage{color}
+\usepackage{diagbox}
+\usepackage{multirow}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{epstopdf}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{150mm} \setlength{\oddsidemargin}{7mm}
+\setlength{\evensidemargin}{7mm} \setlength{\topmargin}{-5mm}
+\setlength{\textheight}{245mm} \topmargin -18mm
+\newif\ifmanuscript
+\manuscriptfalse
+\newcommand{\reading}[2]{\ifmanuscript#1\else#2\fi}
+
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+For a finite set $X$ let $2^X$ be its power set.
+Subsets $\F\subset 2^X$ are called \emph{families},
+\reading{$\F$}{$X$} is the \emph{ground} set.
+For $Y\subset X$ let $\F|_Y=\{F\cap Y:F\in\F\}$ be the trace of
+$\F$ on $Y$. Note that if $X=Y_1\cup\cdots\cup Y_\ell$ is a partition then
+\begin{equation}\label{eq:trace}
+  |\F|\le\prod_{1\le i\le\ell}\bigl|\F|_{Y_i}\bigr|.
+\end{equation}
+Here and below $n=|X|$, and $\subset$ denotes inclusion allowing equality.
+
+For $r\ge2$, $\F\subset 2^X$ is called \emph{$r$-wise union} if
+$F_1\cup\cdots\cup F_r\ne X$ for all choices of $F_1,\ldots,F_r\in\F$.
+Erd\H{o}s, Ko and Rado~\cite{EKR} noted that a $2$-wise union family
+can contain at most one of each complementary pair $(F,F^c)$ where
+$F\subset X$, $F^c=X\setminus F$. Hence
+\begin{equation}\label{eq:half}
+  |\F|\le 2^{|X|-1}\qquad\text{for such families.}
+\end{equation}
+For an arbitrary $x\in X$, $2^{X\setminus\{x\}}$ shows that
+\eqref{eq:half} is best possible for $r\ge3$ as well.
+
+The family $\F\subset 2^X$ is called \emph{covering} if
+$\bigcup_{F\in\F}F=X$. Let us recall
+\begin{theorem}[Brace and Daykin~\cite{BD}]\label{thm:bd}
+Suppose that $\F\subset 2^X$ is $r$-wise union and covering. Then
+\begin{equation}\label{eq:bd}
+  |\F|\le\frac{r+2}{2^{r+1}}\,2^n.
+\end{equation}
+\end{theorem}
+For $r=2$, \eqref{eq:bd} reduces to
+\reading{\eqref{eq:trace}}{\eqref{eq:half}}
+but for $r\ge3$ it is much stronger.
+
+\begin{example}[\cite{BD}]\label{ex:bd}
+Let $|X|\ge r+1$ and $Z\subset X$, $|Z|=r+1$. Define
+\[
+  \mathcal B_Z=\{B\subset X:|B\cap Z|\le1\}.
+\]
+Obviously, $\mathcal B_Z$ is $r$-wise union with
+$|\mathcal B_Z|=(r+2)2^{n-r-1}$.
+\end{example}
+
+Let us recall the following sharpening of Theorem~\ref{thm:bd}.
+
+\begin{theorem}[\cite{F19}]\label{thm:frankl-refinement}
+Let $r\ge 3$ and let $\F\subset 2^X$ be covering and $r$-wise union.
+
+\textup{(i)} If $\F$ is not
+contained in $\mathcal B_Z$ for any $(r+1)$-set $Z\subset X$, then
+\[
+   |\F|\le (r+6)2^{n-r-2}.
+\]
+
+\textup{(ii)} If $|F_1\cup F_2\cup F_3|\le n-3$ for all
+$F_1,F_2,F_3\in\F$, then
+\[
+   |\F|\le 7\cdot 2^{n-6}=\tfrac78\,2^{n-3}.
+\]
+\end{theorem}
+
+For $x\in X$ and $\F\subset 2^X$ define
+\reading{$\F(x)=\F|_{X\setminus\{x\}}$}%
+{$\F(x)=\{F\setminus\{x\}:x\in F\in\F\}$},
+the \emph{link} of $x$.
+Define the \emph{minimum degree} $\delta(\F)=\min_{x\in X}|\F(x)|$.
+Then $\delta(\F)\reading{>1}{\ge1}$ if and only if $\F$ is covering. Note that $\delta(\mathcal B_Z)=2^{n-r-1}$. Based on this,
+in 1978 Daykin~\cite{D} made the following
+conjecture.
+
+\begin{conjecture}\label{conj:daykin}
+Let $r\ge3$ and $|X|=n\ge r+1$.
+Suppose that $\F\subset 2^X$ is
+covering and $r$-wise union. Then
+\begin{equation}\label{eq:daykin}
+   \delta(\F)\le 2^{n-r-1}.
+\end{equation}
+\end{conjecture}
