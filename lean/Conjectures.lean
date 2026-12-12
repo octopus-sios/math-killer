@@ -92,6 +92,17 @@ import Conjectures.NabergallChordalDiagrams.Triangulation
 import Conjectures.PattanayakTwoDegenerateLinearArboricity
 import Conjectures.PetrTemperateIntersecting
 import Conjectures.ReinerStantonQBinomialUnimodality
+import Conjectures.SolusStableHypersimplex
+import Conjectures.SolusStableHypersimplex.Chains
+import Conjectures.SolusStableHypersimplex.Dimension
+import Conjectures.SolusStableHypersimplex.Kernel
+import Conjectures.SolusStableHypersimplex.Lists
+import Conjectures.SolusStableHypersimplex.Midpoint
+import Conjectures.SolusStableHypersimplex.Polytope
+import Conjectures.SolusStableHypersimplex.Resolvent
+import Conjectures.SolusStableHypersimplex.Series
+import Conjectures.SolusStableHypersimplex.Tokens
+import Conjectures.SolusStableHypersimplex.Windows
 import Conjectures.StanleyJackNearPieri
 import Conjectures.ThompsonCyclicMatrix
 import Conjectures.TuzaConjecture

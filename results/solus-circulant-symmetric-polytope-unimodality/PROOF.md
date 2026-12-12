@@ -124,3 +124,57 @@ $$
 This polynomial has degree $m$ with leading coefficient 1 (also immediate from (2) since $m>r$). For $x<-1/8$, take $a=\rho e^{\mathrm i\theta}$ in the upper half plane, $b=\overline a$. Then $\rho^2=x(x-1)>x^2$. As $x$ runs from $-1/8$ to $-\infty$, the argument varies continuously from $0$ to $\pi$ in the limit. At each $\theta=k\pi/m$ for $0\le k<m$, the term $2\rho^m\cos(m\theta)$ strictly dominates $x^m$ in absolute value and has sign $(-1)^k$. The initial sign also holds at $-1/8$. Use the points in first-hitting order and finally use the leading sign $(-1)^m$ at a sufficiently negative argument. The $m$ intervening intervals each contain a distinct zero, exhausting the degree. Newton's inequalities give log-concavity. This remark is an argument-count sketch; the closed formula for this family is checked exactly by `verify.py` only for $m\le 40$.
 
 **Independent checks.** Run `python3 -I verify.py` in this directory: the binomial formula is checked against all distinct sums of vertices through $n=10$ and, independently, against direct enumeration of the window-constrained subsets through $n=16$. The verifier also rejects a corrupted coefficient vector and checks log-concavity for all 25,599 admissible pairs through $n=320$. The optional command `python3 -I verify.py --band 321 1024 --jobs 22` checks all 189,625 pairs in that range with $d\le 2+8\sqrt{7n}$. The theorem covers the parameters outside these computations as well.
+
+## Lean verification
+
+[SolusStableHypersimplex.lean](../../lean/Conjectures/SolusStableHypersimplex.lean)
+and its [supporting modules](../../lean/Conjectures/SolusStableHypersimplex/)
+formalize the theorem and coefficient identity for the entire parameter range
+(in fact also for the pair $n=2,r=1$). The names below are in
+`SolusStableHypersimplex`.
+
+* `stable` is the real convex hull of sums of standard basis vectors,
+  with sites numbered from zero. For $a<b$ the inequalities are
+  $a+r\le b$ and $b+r\le a+n$. `lattice_image` and `ehrhart_tokens`
+  count the actual integer points in each dilation, including $t=0$.
+  `stable_dimension` proves that the affine dimension plus one is $n$
+  for $2r<n$, and $r$ for $2r=n$.
+* `hStar_spec` proves equality of the polynomial with the full formal series
+  $(1-x)^{D+1}\sum_{t\ge0} L(t)x^t$. In particular the truncation in
+  the polynomial definition loses no terms. `hStar_coeff` identifies every
+  coefficient with `windowCount n r k`, including windows crossing site zero.
+* `hStar_logConcave`, `hStar_no_internal_zeros` and `hStar_unimodal`
+  give the three conclusions. The midpoint inequality is proved for
+  natural weights on finite boxes; downward support follows by scaling
+  and rounding prefix paths.
+
+**Transfer argument in Lean.** The formal proof counts sorted token lists
+directly and uses a marked-step recursion instead of logarithms. Write
+$d=n-2r>0$ and index states from $0$ to $d$, subtracting $r$ from
+each distance between opposite tokens. Let $A$ be path adjacency, $E$
+the inner projector and $Z=z^2E$, so $Q=I-zA+Z$. Use $T=WM$, where
+$W=I$ for lattice points and $W=Z$ for subsets. The latter requires
+positive gaps and inner starting states, implementing the shift by one.
+For $t>0$ the two nondecreasing lists of partners give $t-1$ ordinary
+steps followed by a step to the reflected initial state. If the last
+gaps are $a,b$, the first token can be at any of $0,\ldots,b-1$;
+reflection interchanges the gaps. Adding the two orientations thus
+weights the last step by $a+b$. This gives twice the count as
+$[z^n]\operatorname{tr}(JT^{t-1}\mathcal D T)$, where
+$\mathcal D=z\partial_z$ (`Transfer.marked`).
+
+Differentiating $QM=I$ gives $\mathcal D T=TP$, where
+$P=(I-Z)M-I$ for lattice points and $P=(I-Z)M+I$ for subsets.
+Cyclicity and reflection symmetry give the twisted trace of $PT^t$.
+At $t=0$ the corresponding coefficient is also twice the count:
+in $[z^n](I-Z)M$ only the two end states contribute to the twisted
+trace. Set $G=\sum_{t\ge0} MT^t x^t$. Then $(Q-xW)G=I$,
+so the subset version of $[z^n]G$ equals $(1-x)^{n+1}$ times
+the lattice version, by the tridiagonal recursion. Applying the same
+substitution to $\sum_{t\ge0} PT^t x^t$ gives the factor
+$(1-x)^n$ (`Transfer.transform`). At $n=2r$ the sorted lists are
+determined by a multiset in the first $r$ sites, while positive
+subset layers are empty. `Transfer.numerator` combines the two cases.
+
+The supplementary binomial and real-root calculations in the appendix
+are outside the formalization.
