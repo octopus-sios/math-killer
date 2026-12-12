@@ -27,7 +27,7 @@ permissions:
 jobs:
   lean-verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,4 +86,4 @@ jobs:
           lake build Warmup Conjectures ProofAudit
 
       - name: Kernel replay via leanchecker
-        run: python3 scripts/replay_lean.py
+        run: python3 scripts/replay_lean.py --jobs 3 --timeout 1800

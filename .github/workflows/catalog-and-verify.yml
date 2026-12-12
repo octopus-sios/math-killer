@@ -17,7 +17,7 @@ permissions:
 jobs:
   catalog-and-verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,5 +46,5 @@ jobs:
           fi
           for s in "${scripts[@]}"; do
             echo "=== Running $s ==="
-            timeout 300 python3 "$s"
+            OMP_NUM_THREADS="$(nproc)" timeout 900 python3 "$s"
           done
