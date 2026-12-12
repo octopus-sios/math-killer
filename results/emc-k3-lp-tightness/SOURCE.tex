@@ -1,0 +1,55 @@
+% Daniel-Antoniu Bence-Muk, The Erdős Matching Conjecture for families
+% with no three pairwise disjoint edges: the cases r=4, 5 and 6.
+% https://arxiv.org/abs/2612.17085v1, §§2–4 and §6, Question 6.2 (q:tight), p. 7.
+% Verbatim excerpts from the primary TeX; comments and omissions are ours.
+% Preamble
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\raggedbottom
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\dom}{\succcurlyeq}
+\newcommand{\N}{\mathbb{N}}
+
+% Section 2: Shifted families
+Throughout, $[n]=\{0,1,\dots,n-1\}$. We write an $r$-set as its increasing tuple $e=(e_0<e_1<\dots<e_{r-1})$. For $r$-sets $a,b$ we write $a\dom b$ if $a_i\ge b_i$ for all $i$. A \emph{$3$-matching} is a set of three pairwise disjoint edges.
+
+\begin{definition}
+A family $\cF\subseteq\binom{[n]}{r}$ is \emph{left-shifted} if, whenever $e\in\cF$, $j\in e$, $i\notin e$ and $i<j$, we have $(e\setminus\{j\})\cup\{i\}\in\cF$.
+\end{definition}
+
+% Section 3: The link recursion (first sentence only)
+Write $U(n,r)=\binom{n}{r}-\binom{n-2}{r}$.
+
+% Section 4: Linear programming certificates
+Fix $(r,n)$ and a left-shifted $\cF\subseteq\binom{[n]}{r}$ with no $3$-matching. Let $x_e=\mathbf 1[e\in\cF]\in\{0,1\}$. Let $\tau=(2,5,8,\dots,3r-1)$, and for $i\in\{0,1,2\}$ let $m_i=(i,i+3,\dots,i+3(r-1))$. The sets $m_0,m_1,m_2$ are pairwise disjoint and partition $[3r]$.
+
+\begin{lemma}[Valid inequalities]\label{lem:valid}
+The vector $x$ satisfies:
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item[\textup{(S)}] \emph{Shift:} $x_u-x_v\le 0$ whenever $u\dom v$.
+\item[\textup{(T)}] \emph{Threshold:} $x_e=0$ whenever $e\dom\tau$.
+\item[\textup{(M)}] \emph{Matching:} $x_a+x_b+x_c\le 2$ whenever $a,b,c$ are pairwise disjoint.
+\item[\textup{(P)}] \emph{Pair:} $x_e+x_c\le 1$ whenever there are $a,b$ such that $a,b,c$ are pairwise disjoint, $e\dom a$ and $e\dom b$.
+\end{enumerate}
+\end{lemma}
+
+% Section 4: How the certificates were found, and why pair inequalities are needed
+For each base case we solved the LP that maximizes $\sum_ex_e$ subject to $0\le x\le 1$, inequality~\textup{(T)}, the cover relations of~\textup{(S)}, all matching inequalities on partitions of $[3r]$, and all canonical pair inequalities.
+
+% Section 6: Concluding remarks
+\begin{question}\label{q:tight}
+Is the LP given by~\textup{(S)}--\textup{(P)} exactly tight, with value $U(3r+1,r)$, for every $r\ge 2$ at $n=3r+1$? This holds for $2\le r\le 7$. If so, the case $k=3$ of the Erd\H{o}s Matching Conjecture would reduce to a statement about linear programming duality.
+\end{question}
+
+% Our conventions: take the LP relaxation, real 0 <= x_e <= 1, not the
+% indicator constraint in the lemma. Use all (S), (T), (M), (P) rows.
+% A prefix of length k is [k] = {0,...,k-1}; tests use 1 <= k <= n.
