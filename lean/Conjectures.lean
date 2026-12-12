@@ -1,3 +1,6 @@
+import Conjectures.Alspach.Scalar
+import Conjectures.Alspach.Links
+import Conjectures.Alspach.Law
 import Conjectures.Alspach.Reserve
 import Conjectures.Alspach.Weights
 import Conjectures.Alspach.Augment
