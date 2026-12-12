@@ -923,6 +923,30 @@
       "source_file": "results/yoshizaki-nondegenerate-picf/SOURCE.tex",
       "lean_file": "lean/Conjectures/YoshizakiNondegeneratePicf.lean",
       "lean_theorem": "Yoshizaki.nondegenerate"
+    },
+    {
+      "slug": "emc-k3-lp-tightness",
+      "title": "Disproof of Bence-Muk Question 6.2: the pair-inequality (S)-(P) LP for the Erdős Matching Conjecture is not tight (counterexample at r = 58, n = 175)",
+      "verdict": "disproved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Daniel-Antoniu Bence-Muk",
+        "paper": "The Erdős Matching Conjecture for families with no three pairwise disjoint edges: the cases r=4, 5 and 6",
+        "arxiv_id": "2612.17085v1",
+        "url": "https://arxiv.org/abs/2612.17085v1",
+        "target": "Question 6.2 (p. 7): is the (S)-(P) LP always tight (optimal value U(n,r)) for all r >= 4 and n = 3r + 1?"
+      },
+      "summary": "Answers No to Daniel-Antoniu Bence-Muk's Question 6.2 end-to-end in Lean 4: at r = 58 and n = 3r + 1 = 175, an explicit {0, 1/2, 1}-valued prefix-threshold point is feasible for (S)-(P) with 2 * (sum_e x_e - U(175, 58)) = 45038874556070606504774275493918125961158334 > 0. This refutes LP tightness only, not the integer Erdős Matching Conjecture; minimality of r = 58 is not claimed, and the normalized 2/3 limit in PROOF.md is supplemental prose. Formalized in EmcK3LpTightness.counterexample and rechecked by exact DP in verify.py.",
+      "proof_file": "results/emc-k3-lp-tightness/PROOF.md",
+      "source_file": "results/emc-k3-lp-tightness/SOURCE.tex",
+      "verify_script": "results/emc-k3-lp-tightness/verify.py",
+      "lean_file": "lean/Conjectures/EmcK3LpTightness.lean",
+      "lean_theorem": "EmcK3LpTightness.counterexample",
+      "lean_supporting_theorems": [
+        "EmcK3LpTightness.point_feasible",
+        "EmcK3LpTightness.point_beats_U"
+      ]
     }
   ]
 }

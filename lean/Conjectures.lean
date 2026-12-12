@@ -45,6 +45,7 @@ import Conjectures.CardosoSubsetSynchronization
 import Conjectures.ConwayThrackleBound
 import Conjectures.CubicTwoQuasiBisection
 import Conjectures.EggertNilpotentAlgebraKourovka1752
+import Conjectures.EmcK3LpTightness
 import Conjectures.Erdos86FlagAlgebra
 import Conjectures.Erdos86Obstructions
 import Conjectures.FouliSylvesterMatroids
