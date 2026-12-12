@@ -150,6 +150,8 @@ import Conjectures.YiboGaoCoxeterGeodesicHull
 import Conjectures.YiboGaoWeylConvexBalance
 import Conjectures.YiboGaoWeylConvexBalance.IdealBalance
 import Conjectures.YiboGaoWeylConvexBalance.Shapes
+import Conjectures.YiboGaoWeylConvexBalance.Samples
+import Conjectures.YiboGaoWeylConvexBalance.Census
 import Conjectures.YiboGaoWeylConvexBalance.Rows
 import Conjectures.YiboGaoWeylConvexBalance.Counter
 import Conjectures.YiboGaoWeylConvexBalance.Invariance
