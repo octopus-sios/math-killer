@@ -971,6 +971,28 @@
         "DingLiRuzsa.transfer",
         "DingLiRuzsa.localBound"
       ]
+    },
+    {
+      "slug": "kettinger-moles-relative-davenport-monotonicity",
+      "title": "Kettinger–Moles relative Davenport monotonicity (Conjecture 2.16 and corrected Conjecture 2.17) for all finite abelian groups of exponent pq",
+      "verdict": "partially_proved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Jared Kettinger and Grant Moles",
+        "paper": "Elasticity of Orders from the S-relative Davenport Constant: an Arithmetic Application of a Number-Theoretic Investigation",
+        "arxiv_id": "2605.17595v2",
+        "url": "https://arxiv.org/abs/2605.17595v2",
+        "target": "Conjectures 2.16 and 2.17 (settled for all finite abelian groups killed by pq, distinct primes, arbitrary ranks)"
+      },
+      "summary": "Proves Conjecture 2.16 (d_alpha(G) >= d_beta(G) for beta in <alpha> in G/H) and a corrected form of Conjecture 2.17 (d_{g+H_2}(G) = d_{(g+H_2)\\(g+H_1)}(G) for [H_2:H_1] >= 3) for every finite abelian group G killed by pq (p != q prime, arbitrary ranks of both primary components), formalized end-to-end in Lean 4 (monotonicity and deletion, zero sorry). Notes the known G = H_2 = C_2 exception to unrestricted Conjecture 2.17 / Corollary 2.15; general group exponents remain open.",
+      "proof_file": "results/kettinger-moles-relative-davenport-monotonicity/PROOF.md",
+      "source_file": "results/kettinger-moles-relative-davenport-monotonicity/SOURCE.tex",
+      "lean_file": "lean/Conjectures/KettingerMolesRelativeDavenportMonotonicity.lean",
+      "lean_theorem": "KettingerMolesRelativeDavenportMonotonicity.monotonicity",
+      "lean_supporting_theorems": [
+        "KettingerMolesRelativeDavenportMonotonicity.deletion"
+      ]
     }
   ]
 }
