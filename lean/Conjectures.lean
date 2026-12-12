@@ -181,6 +181,8 @@ import Conjectures.YiboGaoWeylConvexBalance.Transport
 import Conjectures.YiboGaoWeylConvexBalance.TypeA
 import Conjectures.YiboGaoWeylConvexBalance.Walk
 import Conjectures.YiboGaoWeylConvexBalance.Walls
+import Conjectures.YiboGaoWeylConvexBalance.Seam
+import Conjectures.YiboGaoWeylConvexBalance.Join
 import Conjectures.YiboGaoWeylConvexBalance.Onion
 import Conjectures.YiboGaoWeylConvexBalance.Peel
 import Conjectures.YiboGaoWeylConvexBalance.Fibre
