@@ -391,3 +391,4 @@ def via_rules (hk : k ≤ 5) (A W : Menu)
   exact build hk D List.mem_cons_self ends siblings single'
 
 
+end KashimaOzekiKtreeOddColoring.Check

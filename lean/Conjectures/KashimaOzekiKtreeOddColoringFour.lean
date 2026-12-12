@@ -216,4 +216,3 @@ theorem odd_six {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
   Check.Four.proof.color h
 
 end KashimaOzekiKtreeOddColoring
-
