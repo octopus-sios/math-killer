@@ -1,0 +1,13 @@
+% D. Ž. Đoković et al., Skew and symmetric Hadamard matrices, arXiv:2612.12658v1.
+% Verbatim excerpts: preamble; Introduction (definition); Problem 3; Appendix, Table 6 (grid).
+% This result treats q=1621 only. Mask notation, the signs of the array and the lift in PROOF.md are our conventions.
+\newtheorem{problem}{Problem}
+\newcommand{\T}{^{\mathsf T}}
+\AtBeginDocument{\let\mod\bmod}
+A Hadamard matrix of order $n$ is an $n \times n$ matrix $H$ with entries $\pm 1$ and $HH\T = nI_n$. It is \emph{skew} if $H + H\T = 2I_n$ and \emph{symmetric} if $H = H\T$.
+\begin{problem}[Symmetric matrices of order $4q$]\label{prob:sym-5mod8}
+Is there a symmetric Hadamard matrix of order $4q$ for every prime power $q \equiv 5 \bmod 8$? For $54$ prime powers $q \equiv 5 \bmod 8$ with $4q \le 10\,000$ the order $4q$ is open, the smallest being $q = 269$.
+\end{problem}
+\caption{One source for each order $4v$, $v < 2500$ odd.}\label{tab:grid}\\
+\hline $v$ & sk & sy & $v$ & sk & sy & $v$ & sk & sy & $v$ & sk & sy & $v$ & sk & sy\\\hline\hline\endfirsthead
+1621 & \textit{3} & \textit{3} & 1623 & P & P & 1625 & \textit{4} & \textit{4} & 1627 & Z & T & 1629 & \textit{5} & T\\ \hline
