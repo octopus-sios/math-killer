@@ -1,3 +1,5 @@
+import Conjectures.Alspach.Fans
+import Conjectures.Alspach.Reach
 import Conjectures.Barranca.Basic
 import Conjectures.Barranca.Cancellation
 import Conjectures.Barranca.Classification
