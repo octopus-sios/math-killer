@@ -2,7 +2,7 @@ import Conjectures.NbKDiscard
 
 /-! Local accounting for splitting a two-terminal flow at an articulation.
 Each pole is charged also for a fictitious external unit stub. A degree-one
-pole instead carries two units of credit. A higher-degree pole which cannot
+pole instead carries two units of credit less the vertex toll. A higher-degree pole which cannot
 belong to a clean K4 saves a fixed discount. -/
 
 noncomputable section
@@ -23,7 +23,7 @@ def toll : ℝ := 1/1000000
 def rate (d : ℕ) : ℝ := 11/2 - 11/(d : ℝ)
 
 def pole (d e : ℕ) (q : ℝ) :=
-  if d = 1 then 2 else rate (d+1)*(q+1) +
+  if d = 1 then 2-toll else rate (d+1)*(q+1) +
     if d = 2 then 1/12 else if e = 1 then 0 else -(1/10)
 
 theorem mono {d e : ℕ} (h : 0 < d) (le : d ≤ e) : rate d ≤ rate e := by
@@ -71,16 +71,16 @@ private theorem save23 {d e : ℕ} (hd : 2 ≤ d) (he : 3 ≤ e) :
   linarith
 
 private theorem glue_one {e : ℕ} (he : 1 ≤ e) {p q : ℝ} (hp : p ≤ 1) (hq : q ≤ 1) :
-    rate (1+e)*(p+q) + 2 ≤ pole 1 e p + pole e 1 q := by
+    rate (1+e)*(p+q) + (2-toll) ≤ pole 1 e p + pole e 1 q := by
   by_cases h : e = 1
-  · subst e; norm_num [pole,rate]
+  · subst e; norm_num [pole,rate,toll]
   rw [add_comm 1 e]
   have hl := mul_le_mul_of_nonneg_left hp (rate_nn (d := e+1) (by omega))
   simp only [pole,h,if_true,if_false]
   split <;> linarith
 
 theorem glue {d e : ℕ} (hd : 1 ≤ d) (he : 1 ≤ e) {p q : ℝ} (hp : p ≤ 1) (hq : q ≤ 1) :
-    rate (d+e)*(p+q) + 2 ≤ pole d e p + pole e d q := by
+    rate (d+e)*(p+q) + (2-toll) ≤ pole d e p + pole e d q := by
   by_cases h1 : d = 1
   · subst d; exact glue_one he hp hq
   by_cases h2 : e = 1
@@ -92,7 +92,7 @@ theorem glue {d e : ℕ} (hd : 1 ≤ d) (he : 1 ≤ e) {p q : ℝ} (hp : p ≤ 1
     (show e+1 ≤ d+e by omega))) (sub_nonneg.mpr hq)
   by_cases small : d = 2 ∧ e = 2
   · obtain ⟨rfl,rfl⟩ := small
-    norm_num [pole,rate] at *
+    norm_num [pole,rate,toll] at *
     <;> linarith
   have hs : 77/30 ≤ 2*(rate (d+1) + rate (e+1) - rate (d+e)) := by
     by_cases h : 3 ≤ e
@@ -100,12 +100,13 @@ theorem glue {d e : ℕ} (hd : 1 ≤ d) (he : 1 ≤ e) {p q : ℝ} (hp : p ≤ 1
     · rw [add_comm d e, add_comm (rate (d+1))]
       exact save23 (by omega) (by omega)
   simp only [pole,h1,h2,if_false]
+  unfold toll
   split_ifs <;> linarith only [u,v,hs]
 
 theorem root {d : ℕ} (hd : 1 ≤ d) {p : ℝ} (hp : 0 ≤ p) :
     11 * max 0 ((1:ℝ)/2 - 1/(d:ℝ)) * p ≤ pole d 0 p := by
   by_cases h : d = 1
-  · subst d; norm_num [pole]
+  · subst d; norm_num [pole,toll]
   have hh : 2 ≤ d := by omega
   have he : 11 * max 0 ((1:ℝ)/2 - 1/(d:ℝ)) = rate d := by
     rw [max_eq_right (sub_nonneg.mpr (one_div_le_one_div_of_le

@@ -120,7 +120,7 @@ theorem price_side' (d : Split G S a b x X Y) (f : Flow G X a x F)
 
 theorem joint (d : Split G S a b x X Y) (h : Zone G s t S a b)
     (f : Flow G X a x F) (g : Flow G Y x b J) :
-    price G S a b (F+J) x + 2 ≤ price G X a x F x + price G Y x b J x := by
+    price G S a b (F+J) x + (2-toll) ≤ price G X a x F x + price G Y x b J x := by
   have hl := f.positive (z := x) (by simp [unitSupply,d.an.symm])
   have hr := g.positive (z := x) (by simp [unitSupply,d.bn.symm])
   have hs := degree_sum d h
@@ -137,7 +137,7 @@ theorem joint (d : Split G S a b x X Y) (h : Zone G s t S a b)
 
 theorem splice (d : Split G S a b x X Y) (h : Zone G s t S a b)
     (f : Flow G X a x F) (g : Flow G Y x b J) :
-    expense G S a b (F+J) + 2 ≤ expense G X a x F + expense G Y x b J := by
+    expense G S a b (F+J) + (2-toll) ≤ expense G X a x F + expense G Y x b J := by
   let c := price G S a b (F+J)
   have he : (∑ z ∈ X ∪ Y, c z) + (∑ z ∈ X ∩ Y, c z) =
       (∑ z ∈ X, c z) + (∑ z ∈ Y, c z) := sum_union_inter
@@ -152,8 +152,8 @@ theorem splice (d : Split G S a b x X Y) (h : Zone G s t S a b)
     have eq : ∑ z ∈ Y.erase x, c z = ∑ z ∈ Y.erase x, price G Y x b J z :=
       sum_congr rfl fun z hz => price_side' d f g (mem_erase.mp hz).2 (mem_erase.mp hz).1
     rw [eq]; ring
-  have hj : c x + 2 ≤ price G X a x F x + price G Y x b J x := joint d h f g
-  change (∑ z ∈ S, c z) + 2 ≤ _
+  have hj : c x + (2-toll) ≤ price G X a x F x + price G Y x b J x := joint d h f g
+  change (∑ z ∈ S, c z) + (2-toll) ≤ _
   linarith only [h1,h2,he,hj]
 
 theorem root_budget (h : a ≠ b) (f : Flow G univ a b F) :

@@ -74,7 +74,7 @@ theorem Plan.join (d : Split G S a b x X Y) (h : Zone G s t S a b)
   have hh : (S.card : ℝ)+1 = X.card + (Y.card : ℝ) := by exact_mod_cast hs
   have hl := splice d h f g
   rw [Nat.cast_add]
-  unfold toll at hf hg ⊢
+  unfold toll at hf hg hl ⊢
   linarith only [hf,hg,hh,hl]
 
 def Atomic (G : Net V) (S : Finset V) (a b : V) :=
