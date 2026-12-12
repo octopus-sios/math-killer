@@ -1,0 +1,65 @@
+% Yasemin B\"uy\"uk\c{c}olak and Kirsti Kuenzel, Girth Bounds for Well-ve-Covered Graphs
+% https://arxiv.org/abs/2612.08962v1 (5 December 2026).
+% Verbatim excerpts: preamble (relevant environments), Section 2, Section 5.
+% No custom command definitions used in these excerpts.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\section{Preliminaries}\label{sec:preliminaries}
+
+All graphs are finite, simple and undirected. We write $V(G)$, $E(G)$,
+$N(v)$ and $N[v]$ for the vertex set, edge set, open neighborhood
+and closed neighborhood, respectively. For $D\subseteq V(G)$,
+put $N(D)=\bigcup_{v\in D}N(v)$ and $N[D]=\bigcup_{v\in D}N[v]$. We write $d_G(v)=|N(v)|$, or $d(v)$ when $G$ is clear.
+{We write $P_n$ for the path on $n$ vertices and,
+for $n\ge 3$, $C_n$ for the cycle on $n$ vertices. A forest is an
+acyclic graph, and a tree is a connected forest. The girth of a graph
+containing a cycle is the length of a shortest cycle.}
+The minimum degree and girth of $G$ are denoted by $\delta(G)$ and
+$g(G)$, respectively, with $g(G)=\infty$ for forests.
+
+
+A set $D$ is \emph{dominating} if $N[D]=V(G)$, and its minimum
+cardinality is the ordinary domination number $\gamma(G)$.
+{{ A set $P\subseteq V(G)$ is a \emph{$2$-packing} if $N[u]\cap N[v]=\emptyset$
+for all distinct $u,v\in P$, and the \emph{packing number} $\rho_2(G)$ is the
+maximum cardinality of a $2$-packing. Since every dominating set {nontrivially intersects} each of
+the pairwise disjoint sets $N[u]$, $u\in P$, we have $\rho_2(G)\le\gamma(G)$.
+An \emph{efficient dominating set} is a dominating set that is also a
+$2$-packing; equivalently, the sets $N[d]$, $d\in D$, partition $V(G)$.
+If $G$ has an efficient dominating set $D$, then
+$|D|=\gamma(G)=\rho_2(G)$~\cite{BBS88}.}}
+A vertex $v$ \emph{ve-dominates} an edge $ab$ if
+$v\in N[a]\cup N[b]$. A set $D\subseteq V(G)$ is
+\emph{ve-dominating} if every edge of $G$ is
+ve-dominated by some vertex of $D$.
+The minimum cardinality of such a set is the
+\emph{vertex-edge domination number} $\gamma_{ve}(G)$.
+Following Caro and Hansberg~\cite{CH17}, a set
+$D\subseteq V(G)$ is an \emph{isolating set} if
+$G-N[D]$ is edgeless, and the minimum cardinality
+of an isolating set is the \emph{isolation number}
+$\iota(G)$. Clearly, $D$ is ve-dominating if and
+only if it is isolating. Consequently,
+$\gamma_{ve}(G)=\iota(G)$.
+A ve-dominating set is \emph{minimal} if none of
+its proper subsets is ve-dominating.
+A graph is \emph{well-ve-covered} if all its minimal independent
+ve-dominating sets have the same cardinality.
+A graph is \emph{well-ve-dominated} if all its minimal ve-dominating
+sets have the same cardinality. Every well-ve-dominated graph is well-ve-covered; however, the converse is not.
+We call a well-ve-covered graph that is not well-ve-dominated \emph{proper}.
+An edge $ab$ is \emph{private} for $d\in D$ if
+$D\cap(N[a]\cup N[b])=\{d\}$.
+We use the standard private-edge criterion in
+\cite{BCHH16}: a ve-dominating set $D$
+is minimal if and only if every vertex of $D$ has a
+private edge.
+
+\begin{conjecture}\label{conj:no-girth-eight}
+There is no connected well-ve-covered graph $G$ with
+$\delta(G)\ge2$ and $g(G)=8$.
+\end{conjecture}
+% Our conventions: independent means pairwise nonadjacent. For an edge ab,
+% membership in N[a] union N[b] is equivalent to membership in N(a) union N(b).
+% Mathlib's girth on a forest is zero; only equality to eight is used.
