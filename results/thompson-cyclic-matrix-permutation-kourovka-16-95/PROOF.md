@@ -2,6 +2,8 @@
 
 **Result.** Over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$, in **every dimension**, every invertible rank-one perturbation of a scalar permutation matrix has a cyclic column ordering. There is no restriction on the supports of the two factors of the perturbation. Over **every fixed finite field**, the same rank-one conclusion holds in **all sufficiently large dimensions** with an explicit cutoff. The proof also gives infinite families over infinite fields of positive characteristic.
 
+Independently, **without any rank restriction**, we prove the conjecture over $\mathbb F_2$ through dimension seven by a spectral argument. For dimension five we also verify the sharp minimum of $24$ cyclic orders. Both the rank-one and binary results below are formalized in Lean.
+
 “Cyclic” means that the minimal and characteristic polynomials agree. It does **not** mean that the column permutation must be a single cycle: our main construction uses two. Thompson's [Kourovka Notebook problem 16.95](https://arxiv.org/abs/1401.0300) asks for the conclusion for *all* invertible matrices; we do not prove that assertion.
 
 ## Theorem
@@ -133,14 +135,16 @@ For coverage, encode a column by its binary integer and maximize the ordered seq
 
 The checker also constructs and tests rank-one witnesses over small fields and rejects a deliberately noncyclic product. Such checks do not replace the all-dimensional proof.
 
-**Lean verification.** The [spectral reduction](../../lean/Conjectures/ThompsonSpectral.lean) gives the polynomial equality over the original field: over its algebraic closure, the nullity of a product is at most the sum of the nullities, so the split image of the minimal polynomial has degree at least the dimension. The [cycle calculation](../../lean/Conjectures/ThompsonLoops.lean) uses the eigenvector recurrence directly, with no semisimplicity assumption. The Lean results concern rank *at most* one and do not require invertibility of the perturbed matrix:
+**Lean verification.** The [spectral reduction](../../lean/Conjectures/ThompsonSpectral.lean) gives the polynomial equality over the original field: over its algebraic closure, the nullity of a product is at most the sum of the nullities, so the split image of the minimal polynomial has degree at least the dimension. The [cycle calculation](../../lean/Conjectures/ThompsonLoops.lean) uses the eigenvector recurrence directly, with no semisimplicity assumption. The following rank-one Lean results concern rank *at most* one and do not require invertibility of the perturbed matrix:
 
 * [ThompsonPartition](../../lean/Conjectures/ThompsonPartition.lean) proves `rank_one_powers` (part 1) and `rank_one_binary` (all dimensions over fields of orders two and four).
 * [ThompsonTernary](../../lean/Conjectures/ThompsonTernary.lean) proves `rank_one_ternary` in all dimensions over fields of order three. It uses a direct consecutive-support argument rather than an external result. In the two-sign case, a sign occurring just once is a one-defect case. Otherwise all row and column counts are at least three. Two opposite cells then each have at least two entries (otherwise two adjacent cells have at most one each). Arrange two from each, consecutively by cell, followed by any fifth index. This gives a consecutive doublet against a constant background for each factor, including in the all-twos table.
 * [ThompsonLarge](../../lean/Conjectures/ThompsonLarge.lean) proves `rank_one_large` with the displayed $N(q)$ for **any** positive $h$. The Lean proof uses a larger block size $qp$ for $q\ge5$. To remove one block, take $q$ successive groups of $p$ equal entries; at each step more than $q(p-1)$ entries remain available, so this is possible by pigeonhole. For the CRT use $H'=H/(q^D-1)$, since the nonzero short polynomials have degree at most $D-1$. A nonnegative solution below $qpH'$ plus $D\cdot qpH'$ gives
   $D\le k<(D+1)qpH'\le H$, since $(D+1)qp\le q^D-1$. The baseline therefore has enough copies, and the remaining length is a positive multiple of $qp$. This variant avoids needing the general zero-sum theorem for the cutoff.
 
-The general block-length statement in part 2 is not fully formalized.
+* [ThompsonGeneral](../../lean/Conjectures/ThompsonGeneral.lean) proves `rank_one_blocks` (part 2) with the stated $h\ge d(p-1)$. For the block lemma, take the same $2h$ positions and use the group algebra of $F\times\mathbb Z/h\mathbb Z$ over $F$. Denote the basis element at $g$ by $[g]$. For each of the $d$ prime-field basis directions $e$, the factor $1-[e]$ has $p$-th power zero by Frobenius. For the last cyclic direction its $h$-th power vanishes. By
+  $1-[g+g']=(1-[g])+[g](1-[g'])$,
+  a product of more than $d(p-1)+h-1$ such differences in arbitrary directions vanishes: expand along the generators and some exponent must reach its limit. Apply this to the $2h$ directions $(u_i,1)$. The coefficient at zero would be one from the empty subset if there were no nonempty zero-sum subset. The second coordinate forces a multiple of $h$ positions and the first rules out all $2h$, giving the required block.
 
 ## Binary matrices without a rank restriction: the Lean argument
 

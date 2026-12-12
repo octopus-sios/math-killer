@@ -120,6 +120,8 @@ import Conjectures.ThompsonLocate
 import Conjectures.ThompsonCounter
 import Conjectures.ThompsonLanes
 import Conjectures.ThompsonSharp
+import Conjectures.ThompsonZeroSum
+import Conjectures.ThompsonGeneral
 import Conjectures.TuzaConjecture
 import Conjectures.WillemsBrauerCharacterSquares
 import Conjectures.YiboGaoCoxeterGeodesicHull
