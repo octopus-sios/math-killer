@@ -4,7 +4,7 @@ import Conjectures.YiboGaoWeylConvexBalance.LightWall
 namespace YiboGaoWeylConvexBalance.Cuts
 
 /-! Remaining volume problem. A failure of the stated bounds
-would give a specific small-moment wall which cannot admit the
+would give a specific small-moment wall incompatible with the
 projected cap law, in any positive dimension. -/
 
 open Real Finset Gaps Peaks Caps

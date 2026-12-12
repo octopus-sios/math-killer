@@ -182,6 +182,7 @@ import Conjectures.YiboGaoWeylConvexBalance.Extensions
 import Conjectures.YiboGaoWeylConvexBalance.Factors
 import Conjectures.YiboGaoWeylConvexBalance.Families
 import Conjectures.YiboGaoWeylConvexBalance.Fibre
+import Conjectures.YiboGaoWeylConvexBalance.FiniteExample
 import Conjectures.YiboGaoWeylConvexBalance.FiniteRank
 import Conjectures.YiboGaoWeylConvexBalance.Forest
 import Conjectures.YiboGaoWeylConvexBalance.Four
