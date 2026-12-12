@@ -278,7 +278,7 @@
       "slug": "thompson-cyclic-matrix-permutation-kourovka-16-95",
       "title": "Thompson's cyclic matrix permutation conjecture (Kourovka 16.95): rank-one finite fields and unrestricted GL(5,2)–GL(7,2)",
       "verdict": "partially_proved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-11-27",
       "source": {
         "authors": "J. G. Thompson (eds. E. I. Khukhro and V. D. Mazurov)",
@@ -287,15 +287,19 @@
         "url": "https://arxiv.org/abs/1401.0300",
         "target": "Problem 16.95"
       },
-      "summary": "Proves Thompson's cyclic column-ordering conjecture for every invertible rank-one perturbation of a scalar permutation matrix over F_2, F_3, and F_4 in every dimension (with no support restrictions), and over every fixed finite field F_q in all dimensions n >= N(q) via an explicit zero-sum block partition and two-cycle criterion. Independently verifies all unrestricted matrices in GL(5,2) (exact minimum 24 = 4! cyclic orders), GL(6,2) (139,629 orbit-cover representatives), and GL(7,2) (28,892,664 orbit-cover representatives, available via --seven). General rank in arbitrary dimension remains open.",
+      "summary": "Proves Thompson's cyclic column-ordering conjecture for every invertible rank-one perturbation of a scalar permutation matrix over F_2, F_3, and F_4 in every dimension (with no support restrictions), and over every fixed finite field F_q in all dimensions n >= N(q) via an explicit zero-sum block partition and two-cycle criterion. Independently proves the unrestricted conjecture over F_2 through dimension 7 by structural spectral descent (without matrix enumeration) and certifies the sharp minimum of 24 = 4! cyclic orders in GL(5,2), all formalized end-to-end in Lean 4 (ThompsonCyclicMatrix.unrestricted_binary, sharp_binary_five, and rank_one_{powers,blocks,binary,ternary,large}). General rank in arbitrary dimension remains open.",
       "proof_file": "results/thompson-cyclic-matrix-permutation-kourovka-16-95/PROOF.md",
       "source_file": "results/thompson-cyclic-matrix-permutation-kourovka-16-95/SOURCE.tex",
       "verify_script": "results/thompson-cyclic-matrix-permutation-kourovka-16-95/verify.py",
-      "lean_partial_file": "lean/Conjectures/ThompsonCyclicMatrix.lean",
-      "lean_partial_theorems": [
-        "ThompsonCyclicMatrix.ker_update_of_notMem_range",
-        "ThompsonCyclicMatrix.finrank_ker_update_of_two",
-        "ThompsonCyclicMatrix.finrank_ker_update_of_injective"
+      "lean_file": "lean/Conjectures/ThompsonBinary.lean",
+      "lean_theorem": "ThompsonCyclicMatrix.unrestricted_binary",
+      "lean_supporting_theorems": [
+        "ThompsonCyclicMatrix.sharp_binary_five",
+        "ThompsonCyclicMatrix.rank_one_powers",
+        "ThompsonCyclicMatrix.rank_one_blocks",
+        "ThompsonCyclicMatrix.rank_one_binary",
+        "ThompsonCyclicMatrix.rank_one_ternary",
+        "ThompsonCyclicMatrix.rank_one_large"
       ]
     },
     {
