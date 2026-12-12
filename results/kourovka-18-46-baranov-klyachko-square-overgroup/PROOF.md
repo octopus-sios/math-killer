@@ -10,6 +10,8 @@ Equality is attainable with *all* elements of $G$ squares. Thus the answer to [K
 
 There is also a small sharp witness for simultaneous roots: the dihedral group of order eight has minimum host order $128$ (Section 4).
 
+**Frontier note (2026-12-12).** Following this November 28, 2026 entry, Galt ([arXiv:2612.12724](https://arxiv.org/pdf/2612.12724#page=2), December 8, 2026, Theorem 1) reported the same one-element alternating-group lower bound for the same permutation type $(4,2)$ starting at degree $n \ge 251$ (and higher roots in Theorem 2), improving on the written CFSG degree threshold $n \ge 4096$ below (external preprint report, not audited here). The Lean 4 `✅` verification in this repository covers the general $2|G|^2$ upper construction and the sharp simultaneous-root lower bound $|H| \ge 128$ for $D_8$ (with no CFSG).
+
 The previous lower bound of Baranov and Klyachko uses a reflection in a dihedral group of order $2p$ for primes $p\equiv3\pmod 4$; this forces order at least $(2p)^2$. See their [main theorem, Theorem 1 and Question 1](https://arxiv.org/pdf/1101.3019). We use alternating groups instead. The alternating-group proof uses the classification of finite simple groups (CFSG).
 
 ## 1. Reduction to a simple group

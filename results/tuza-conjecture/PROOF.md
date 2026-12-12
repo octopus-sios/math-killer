@@ -8,6 +8,8 @@
 
 where $\nu(G)$ is the maximum number of pairwise edge-disjoint triangles. The coefficient $39/14$ improves on [Sichen Wang’s September 12, 2026 arXiv bound](https://arxiv.org/abs/2609.13831v1) of $165/59$ by $9/826$, and on the $81/29$ bound in [Tyler B. Hughes’s November 23, 2026 unrefereed draft](https://mathdiscoveries.org/results/tuza-triangle-cover) by $3/406$. This does not prove Tuza's conjectured coefficient $2$.
 
+**Frontier note (2026-12-12).** Following this November 28, 2026 Lean 4 proof of $14\tau(G) \le 39\nu(G)$, Nguyen Minh Vuong ([arXiv:2612.12882](https://arxiv.org/abs/2612.12882), December 8, 2026, Theorem 1, p. 2) reported the stronger universal bound $3\tau(G) \le 8\nu(G)$ for all finite simple graphs (an external preprint report, not audited or formalized here). Vuong's Theorem 1 does not by itself imply the separate one-red-edge triangle-family inequality $8\tau_R(H) + 5u \le 21\nu_R(H)$ proved below.
+
 The starting packings, the book covering principle and the $8/3$ colored lemma are from [Sichen Wang, *A Bound Below 2.8 for Tuza's Conjecture*, arXiv:2609.13831v1](https://arxiv.org/abs/2609.13831v1). We give the needed proofs. Two additional moves are important. One can free an opposite edge held by another book before testing whether the first book's spine is private. Also, when an opposite is an unused red edge, its four vertices give a complete graph with a red matching. Rotating the two pages to a **blue** spine saves a blue edge, and a packing surviving those blue edges supplies additional pages. Counting **distinct** opposite edges makes the rotations simultaneous.
 
 ### 1. Books and one-red triangles

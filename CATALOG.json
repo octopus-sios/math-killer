@@ -14,7 +14,7 @@
         "url": "https://arxiv.org/abs/2608.13501v1",
         "target": "Conjecture (conj:sharp)"
       },
-      "summary": "For every n >= 4, the second player in the n x n transversal achievement game prevents a first-player win through ply 2n+1 via an (n-2)-matching invariant and an O-transversal counterthreat, proving with Guan's upper bound that the exact optimal winning ply is 2n+3.",
+      "summary": "For every n >= 4, the second player in the n x n transversal achievement game prevents a first-player win through ply 2n+1 via an (n-2)-matching invariant and an O-transversal counterthreat (formalized in Lean 4 as the delaying lower bound); combined with Guan's 2n+3 upper bound, this proves the exact optimal winning ply is 2n+3.",
       "proof_file": "results/guan-transversal-achievement/PROOF.md",
       "source_file": "results/guan-transversal-achievement/SOURCE.tex",
       "verify_script": "results/guan-transversal-achievement/verify.py",
@@ -210,7 +210,7 @@
     },
     {
       "slug": "kourovka-18-46-baranov-klyachko-square-overgroup",
-      "title": "Sharpness of the 2|G|^2 square-root overgroup bound (Kourovka Notebook 18.46)",
+      "title": "Making all elements of the dihedral group D_8 squares requires a host of order at least 128 — sharp (Kourovka Notebook 18.46)",
       "verdict": "proved",
       "status": "✅",
       "date": "2026-11-28",
@@ -221,7 +221,7 @@
         "url": "https://arxiv.org/abs/1401.0300v50",
         "target": "Problem 18.46"
       },
-      "summary": "Affirmatively resolves Kourovka Notebook 18.46 (is the bound |H| <= 2|G|^2 sharp?). Lean 4 proves the general upper bound (Kourovka1846.square_overgroup_upper: every finite G embeds in a host of order exactly 2|G|^2 in which every element of G is a square) and sharpness for the dihedral group D_8 (Kourovka1846.D8.card_ge_128: every simultaneous square-root host of D_8 has order >= 128 = 2|D_8|^2), with no CFSG, Burnside or group-catalogue input and zero sorry, kernel-replayed in CI. Independently, a written CFSG proof shows that for every alternating group A_n with n >= 4096, any finite overgroup in which the single element (1 2 3 4)(5 6) has a square root has order at least 2|A_n|^2; Lean formalizes only that argument's final no-root lemma. verify.py exhausts the 16 marked index-two kernels for D_8 and checks the A_4096 witness with mutation controls.",
+      "summary": "Affirmatively resolves Kourovka Notebook 18.46 (is the bound |H| <= 2|G|^2 sharp?). Lean 4 proves the general upper bound (Kourovka1846.square_overgroup_upper: every finite G embeds in a host of order exactly 2|G|^2 in which every element of G is a square) and sharpness for the dihedral group D_8 (Kourovka1846.D8.card_ge_128: every simultaneous square-root host of D_8 has order >= 128 = 2|D_8|^2), with no CFSG, Burnside or group-catalogue input and zero sorry, kernel-replayed in CI. Independently, a written CFSG proof shows that for every alternating group A_n with n >= 4096, any finite overgroup in which the single element (1 2 3 4)(5 6) has a square root has order at least 2|A_n|^2 (Lean formalizes only that argument's final no-root lemma). Frontier note (2026-12-12): Galt (arXiv:2612.12724, Dec 8, 2026, Theorem 1) subsequently reported the same alternating-group one-element bound starting at degree n >= 251 (and higher roots in Thm 2; external preprint, not audited here). verify.py exhausts the 16 marked index-two kernels for D_8 and checks the A_4096 witness with mutation controls.",
       "proof_file": "results/kourovka-18-46-baranov-klyachko-square-overgroup/PROOF.md",
       "source_file": "results/kourovka-18-46-baranov-klyachko-square-overgroup/SOURCE.tex",
       "verify_script": "results/kourovka-18-46-baranov-klyachko-square-overgroup/verify.py",
@@ -235,7 +235,7 @@
     },
     {
       "slug": "ma-mattiolo-steffen-wolf-five-regular-class-two",
-      "title": "Carving-width and elementary-abelian Petersen-lift obstructions to 5-edge-connected 5-regular class 2 multigraphs",
+      "title": "Five edge colours suffice at carving width <= 7 (and for elementary-abelian Petersen lifts) among 5-edge-connected 5-regular loopless multigraphs",
       "verdict": "partially_proved",
       "status": "🟢",
       "date": "2026-11-27",
@@ -255,7 +255,7 @@
     },
     {
       "slug": "conway-thrackle",
-      "title": "Conway's thrackle conjecture: 5(n-1)/4 upper bound, settlement for n <= 15, and musquash exclusions",
+      "title": "Thrackles: a floor(5(n-1)/4) bound, checks through 15, and short-cycle musquash exclusions",
       "verdict": "partially_proved",
       "status": "🟢",
       "date": "2026-11-27",
@@ -266,7 +266,7 @@
         "url": "https://arxiv.org/abs/2610.31589v2",
         "target": "Conway's Thrackle Conjecture (m <= n) and Global Edge-Bound Problem"
       },
-      "summary": "Settles Conway's thrackle conjecture (m <= n) for all graphs on n <= 15 vertices (improving n <= 12) plus four 16-vertex minimal bicyclic obstructions via audited strict-RUP SAT/LRAT refutations, lowers the global upper bound from floor(4(n-1)/3) to floor(5(n-1)/4) for all n >= 5 via zero-curvature discharging (combinatorial discharging and forest reduction formalized in Lean 4), proves 5/4 is the exact sharpness wall of the NSB(16) embedding framework via girth-8 periodic witnesses and a 255-vertex dual showing Theta(1,7,9) necessity, and excludes all distinct cycles of length <= 7 sharing a vertex with any standard odd or Woodall distinct musquash. Conway's full conjecture remains open for general n >= 16.",
+      "summary": "Settles Conway's thrackle conjecture (m <= n) for all graphs on n <= 15 vertices (improving n <= 12) plus four 16-vertex minimal bicyclic obstructions via audited strict-RUP SAT/LRAT refutations, lowers the Oct 2026 global upper bound from floor(4(n-1)/3) to floor(5(n-1)/4) for all n >= 5 via zero-curvature discharging (combinatorial discharging and forest reduction formalized in Lean 4), proves 5/4 is the exact sharpness wall of the NSB(16) embedding framework via girth-8 periodic witnesses and a 255-vertex dual showing Theta(1,7,9) necessity, and excludes all distinct cycles of length <= 7 sharing a vertex with any standard odd or Woodall distinct musquash. Frontier note (2026-12-12): Ivan Filkovic (arXiv:2612.01414v1, Dec 1, 2026, Theorems 1.1–1.2) independently reported the same floor(5(n-1)/4) bound and small-order settlement through n <= 16 (vs our n <= 15), with a related framework sharpness argument (external preprint, not audited here; no priority claimed). Our musquash exclusions and girth-8 / 255-vertex dual witnesses remain distinct. Conway's full conjecture m <= n remains open.",
       "proof_file": "results/conway-thrackle/PROOF.md",
       "source_file": "results/conway-thrackle/SOURCE.tex",
       "verify_script": "results/conway-thrackle/verify.py",
@@ -284,7 +284,7 @@
     },
     {
       "slug": "thompson-cyclic-matrix-permutation-kourovka-16-95",
-      "title": "Thompson's cyclic matrix permutation conjecture (Kourovka 16.95): rank-one finite fields and unrestricted GL(5,2)–GL(7,2)",
+      "title": "Thompson's cyclic matrix permutation conjecture (Kourovka 16.95): rank-one perturbations over finite fields and unrestricted GL(5,2)–GL(7,2)",
       "verdict": "partially_proved",
       "status": "✅",
       "date": "2026-11-27",
@@ -408,7 +408,7 @@
     },
     {
       "slug": "tuza-conjecture",
-      "title": "Tuza's 1981 conjecture: universal bound 14*tau(G) <= 39*nu(G) and colored-family bound 21/8",
+      "title": "Hitting triangles: Lean 4 proof of 14*tau(G) <= 39*nu(G) and one-red-edge bound 8*tau_R + 5u <= 21*nu_R",
       "verdict": "partially_proved",
       "status": "✅",
       "date": "2026-11-28",
@@ -419,7 +419,7 @@
         "url": "https://arxiv.org/abs/2609.13831v1",
         "target": "Tuza's Conjecture (tau(G) <= 2*nu(G)) and Universal Constant Bound"
       },
-      "summary": "Proves the universal bound 14*tau(G) <= 39*nu(G) (tau(G) <= (39/14)*nu(G) approx 2.7857*nu(G)) for every finite simple graph G via simultaneous triangle-book rotation on distinct red opposites, safe opposite switching, and a 6-inequality rational cover certificate—improving both Sichen Wang's Sept 2026 record (165/59 approx 2.7966, arXiv:2609.13831v1) and Tyler B. Hughes's Nov 2026 unrefereed draft (81/29 approx 2.7931). Also proves the sharper red-blue colored-family bound 8*tau_R(G) + 5*|private| <= 21*nu_R(G) (21/8 = 2.625 < 8/3). Formalized end-to-end in Lean 4 on Mathlib's SimpleGraph (552 theorems, zero sorry, standard axioms only, MIT-licensed adaptation of Wang's tuza-lean base). Partially resolves Tuza's conjecture by lowering the universal constant; tau(G) <= 2*nu(G) remains open.",
+      "summary": "Proves 14*tau(G) <= 39*nu(G) (tau(G) <= (39/14)*nu(G) approx 2.7857*nu(G)) for every finite simple graph G via simultaneous triangle-book rotation on distinct red opposites, safe opposite switching, and a 6-inequality rational cover certificate (Nov 28, 2026; improving Sichen Wang's Sept 2026 arXiv:2609.13831v1 bound 165/59 and Tyler B. Hughes's Nov 23 draft 81/29). Frontier note (2026-12-12): Nguyen Minh Vuong (arXiv:2612.12882, Dec 8, 2026, Theorem 1) subsequently reported the stronger universal bound 3*tau(G) <= 8*nu(G) (external preprint, not audited here). Separately, for the family of triangles with exactly one red edge (which changes both optima and is not implied by Vuong Thm 1), proves 8*tau_R(H) + 5*u <= 21*nu_R(H). Both theorems are formalized end-to-end in Lean 4 on Mathlib's SimpleGraph (552 theorems, zero sorry, standard axioms only). Tuza's factor-2 conjecture tau(G) <= 2*nu(G) is not proved here.",
       "proof_file": "results/tuza-conjecture/PROOF.md",
       "source_file": "results/tuza-conjecture/SOURCE.tex",
       "verify_script": "results/tuza-conjecture/verify.py",
@@ -515,7 +515,7 @@
     },
     {
       "slug": "erdos-86",
-      "title": "Erdős Problem #86 ($100): hypercube C4-free edge density pi_e(C4) <= 0.59145, breaking Baber's 2012 bound 0.60318, with sharp finite bounds ex(Q8,C4) <= 684 and ex(Q9,C4) <= 1536",
+      "title": "Square-free subgraphs of high-dimensional cubes: limiting edge density pi_e(C4) <= 0.59145 (improving Baber's 2012 bound), finite Q_n bounds, and structural obstructions",
       "verdict": "partially_proved",
       "status": "🟢",
       "date": "2026-11-28",
@@ -525,7 +525,7 @@
         "url": "https://www.erdosproblems.com/86",
         "target": "Is every C4-free subgraph of Q_n of size at most (1/2 + o(1)) n 2^(n-1)? Equivalently pi_e(C4) = 1/2."
       },
-      "summary": "Proves the new asymptotic bound pi_e(C4) <= 253730158483485323/429000000000000000 = 0.591445... < 0.59145, improving Baber's 2012 flag-algebra record 0.603173 that stood for 14 years, via a coupled full-Q4 + rooted-B5 + finite-lattice-cut + edge-book inventory dual certificate replayed in exact rationals. The same framework gives six new finite bounds ex(Q8,C4) <= 684 (lower bound 682), ex(Q9,C4) <= 1536 (lower bound 1532), ex(Q10,C4) <= 3369, ex(Q11,C4) <= 7379, ex(Q12,C4) <= 16072, ex(Q16,C4) <= 337372, all strictly below iterated facet averaging from ex(Q7,C4) = 304. Exact primal SDP floors show pure full-Q4 flag algebra cannot go below 692 on Q8, so the higher couplings are necessary; three structural obstructions (odd-dimension 3-edge-defect, 3x3-block Hamilton-fibre obstruction on Q9, exact period <= 16 translation-invariant extrema 296/672/1472/3200 on Q7..Q10) restrict non-odd-square escapes. Flag-algebra soundness and the obstruction theorems are formalized in two Lean 4 modules (80 kernel-checked theorems); exact zero-float verify.py replays all certificates with corrupted-certificate mutation rejection. The conjecture pi_e(C4) = 1/2 remains open.",
+      "summary": "Proves the asymptotic upper bound pi_e(C4) <= 253730158483485323/429000000000000000 = 0.591445... < 0.59145, improving Baber's 2012 flag-algebra bound 0.603173 (without asserting a unique record history; note Eriksson, Dec 3, 2026 independently reported <0.5956), via a coupled full-Q4 + rooted-B5 + finite-lattice-cut + edge-book inventory dual certificate replayed in exact rationals. The same framework gives six finite upper bounds ex(Q8,C4) <= 684 (lower bound 682), ex(Q9,C4) <= 1536 (lower bound 1532), ex(Q10,C4) <= 3369, ex(Q11,C4) <= 7379, ex(Q12,C4) <= 16072, ex(Q16,C4) <= 337372, strictly below iterated facet averaging from ex(Q7,C4) = 304 (not claimed sharp). Exact primal SDP floors show pure full-Q4 flag algebra cannot go below 692 on Q8; three structural obstructions restrict non-odd-square escapes. Lean 4 formalizes flag-algebra soundness and the obstruction theorems (80 theorems), not the numeric rational certificates; exact zero-float verify.py replays all certificates with mutation rejection. Erdős Problem #86 (pi_e(C4) = 1/2) is not solved here.",
       "proof_file": "results/erdos-86/PROOF.md",
       "source_file": "results/erdos-86/SOURCE.tex",
       "verify_script": "results/erdos-86/verify.py",
@@ -625,7 +625,7 @@
     },
     {
       "slug": "manickam-miklos-singhi",
-      "title": "Manickam–Miklós–Singhi conjecture proved for all n >= 7k (Lean 4), Milojević–Sudakov Conjectures 1 and 3 resolved on [0, 1/3], and exact k = 8 certificates including g(33,8) = C(32,7)",
+      "title": "Positive weighted coin flips reach their mean with probability >= p for p <= 1/3; Lean 4 proof of MMS for n >= 7k and k = 8 certificates",
       "verdict": "partially_proved",
       "status": "🟢",
       "date": "2026-11-28",
@@ -636,7 +636,7 @@
         "url": "https://arxiv.org/abs/1403.1844v4",
         "target": "MMS Conjecture (conj:MMS, n >= 4k); Milojević–Sudakov Conjecture 1 (conj:prob) and Conjecture 3 (q:MMS_variant)"
       },
-      "summary": "Pillar I (Lean 4, end-to-end): for every n >= 7k and every real n-vector with nonnegative sum, at least C(n-1,k-1) of its k-subsets have nonnegative sum (ManickamMiklosSinghi.mms_seven_k), improving the best linear bound n > 10^46 k (Pokrovskiy 2015) and the quadratic bound n >= 8k^2 (Chowdhury–Sarkis–Shahriari); the full conjectured range n >= 4k remains open. Pillar II: resolves Milojević–Sudakov (June 2026) Conjecture 1 — P(sum w_i v_i >= p) >= p for positive weights summing to one, i.i.d. Bernoulli(p), all p in [0, 1/3] (sharp at 1/3 by their Proposition) — and Conjecture 3 (bounded-support restricted MMS for n >= (3+eps)k), with [0, 1/7] and unit fractions (after Alon–Emek–Feldman–Tennenholtz 2013) formalized in Lean 4 and [1/7, 1/3) certified by exact zero-float integer/int128 replay plus compactness transfer; compared against Barritz's bounded-support surplus preprint (Zenodo, Oct 2026). Pillar III: exact k = 8 frontier — f(8) >= 26 via an explicit witness (Lean), Farkas certificates for g(18,8), g(28,8), g(30,8), g(32,8), and a new spectral certificate for g(33,8) = C(32,7) = 3,365,856; residue classes n = 2, 3, 5, 7 mod 8 below 56 remain open. 32-module Lean 4 suite kernel-replayed in CI; verify.py replays all certificates with mutation rejection.",
+      "summary": "Pillar II resolves Milojević–Sudakov (June 2026, arXiv:2606.30287v1) Conjecture 1 — for positive normalized weights w_i >= 0, sum w_i = 1 and i.i.d. Bernoulli(p), P(sum w_i v_i >= p) >= p for all p in [0, 1/3] (sharp at 1/3) — and Conjecture 3 (bounded-support restricted MMS for n >= (3+eps)k); Lean 4 formalizes [0, 1/7] and all unit fractions including endpoint p = 1/3, while [1/7, 1/3) is certified by exact zero-float integer/int128 replay plus prose compactness. Pillar I (end-to-end Lean 4, ManickamMiklosSinghi.mms_seven_k): for every n >= 7k and every real n-vector with nonnegative sum, at least C(n-1,k-1) of its k-subsets have nonnegative sum (improving the Nov 2026 published baselines n > 10^46 k of Pokrovskiy 2015 and n >= 8k^2 of Chowdhury–Sarkis–Shahriari). Frontier note (2026-12-12): subsequent external preprints by Fan–Chen (arXiv:2611.41040, Nov 30, Thms 1.1–1.2), Iarovikova–Kupavskii–Tian (arXiv:2612.08455, Dec 5), and Wen–Lv (arXiv:2612.12625, Dec 6, Thms 1.1–1.2) report proofs covering the full n >= 4k range (not audited here; covering n >= 32 at k = 8 including (33,8), while leaving the exact eventual threshold f(8) and the weighted Bernoulli conjecture distinct). Pillar III provides self-contained k = 8 certificates: f(8) >= 26 (Lean), Farkas certificates for n in {18, 28, 30, 32}, and a spectral certificate for g(33,8) = C(32,7) = 3,365,856. 32-module Lean 4 suite kernel-replayed in CI; verify.py replays all certificates with mutation rejection.",
       "proof_file": "results/manickam-miklos-singhi/PROOF.md",
       "source_file": "results/manickam-miklos-singhi/SOURCE.tex",
       "verify_script": "results/manickam-miklos-singhi/verify.py",
@@ -663,7 +663,7 @@
         "url": "https://arxiv.org/abs/1401.0300v50",
         "target": "Problem 21.91"
       },
-      "summary": "Proves Willems's conjecture at the prime 3: for every finite group G, the sum of the squares of the degrees of the irreducible 3-modular Brauer characters is at least the 3'-part of |G| (previously known only at p = 2, by Malle 2021). Via Tong-Viet's reduction to quasisimple groups with a prescribed faithful central character, the proof (i) completes the defining-characteristic Lie-type cases at every prime by tensoring the Steinberg module with a small fundamental module and bounding a simple quotient's degree; (ii) settles the ordinary and spin sectors of alternating groups at p = 3 using two staircase partitions of 3-defect zero with an effective infinite tail, a degree-sum transfer inequality between ranks, and cyclic-defect block bounds for the remaining finite ranks; and (iii) checks A7, 2.A8, 2.A9 from the GAP character table library. As a by-product the projective inequality holds for all covers of finite simple groups of Lie type at all primes. verify.py replays all finite interval and degree certificates in exact integer arithmetic with negative controls; Lean 4 formalizes only the tensor-quotient degree lemma. The conjecture for p >= 5 remains open.",
+      "summary": "Proves Willems's conjecture at the prime 3: for every finite group G, the sum of the squares of the degrees of the irreducible 3-modular Brauer characters is at least the 3'-part of |G| (previously known only at p = 2, by Malle 2021). Via Tong-Viet's reduction to quasisimple groups with a prescribed faithful central character, the proof (i) completes the defining-characteristic Lie-type cases at every prime by tensoring the Steinberg module with a small fundamental module and bounding a simple quotient's degree; (ii) settles the ordinary and spin sectors of alternating groups at p = 3 using two staircase partitions of 3-defect zero with an effective infinite tail, a degree-sum transfer inequality between ranks, and cyclic-defect block bounds for the remaining finite ranks; and (iii) checks A7, 2.A8, 2.A9 from the GAP character table library. As a by-product the projective inequality holds for all covers of finite simple groups of Lie type at all primes. verify.py replays all finite interval and degree certificates in exact integer arithmetic with negative controls; Lean 4 formalizes only the tensor-quotient degree lemma. The conjecture for p >= 5 remains open. Overlapping release note (2026-12-12): Correia (aiXiv:2612.03360 / doi:10.5281/zenodo.24997443, indexed Dec 9, 2026 — aiXiv, not arXiv) independently reports the same global prime-3 inequality and defining-characteristic sector results (external release, not audited here).",
       "proof_file": "results/willems-brauer-character-squares-kourovka-21-91/PROOF.md",
       "source_file": "results/willems-brauer-character-squares-kourovka-21-91/SOURCE.tex",
       "verify_script": "results/willems-brauer-character-squares-kourovka-21-91/verify.py",
@@ -726,7 +726,7 @@
     },
     {
       "slug": "schrijver-eulerian-orientation-degree-bound",
-      "title": "Schrijver’s sharp Eulerian-orientation bound for mixed even degrees through eight and for 10-regular simple graphs",
+      "title": "Which graphs maximize Eulerian orientations? Schrijver's bound through degree 8 and for 10-regular simple graphs",
       "verdict": "partially_proved",
       "status": "🟢",
       "date": "2026-11-28",
@@ -737,7 +737,7 @@
         "url": "https://ir.cwi.nl/pub/10053/10053D.pdf",
         "target": "Schrijver, Eq. (22); Srimani–Verstraëte–Yang, Conjecture B and the degree-six question in §7"
       },
-      "summary": "Schrijver’s product bound holds for simple graphs of mixed even degrees at most eight, with equality precisely for disjoint unions of K₁, K₃, K₅, K₇ and K₉. Among 10-regular simple graphs the maximizers are exactly the disjoint unions of K₁₁. For even degrees at most ten the bound is strict in triangle-free graphs with any edges; it also holds when the cut between degree-ten vertices and the others is a matching, with equality only for unions of odd cliques. The unrestricted mixed degree-ten case remains open.",
+      "summary": "Schrijver’s product bound holds for simple graphs of mixed even degrees at most eight, with equality precisely for disjoint unions of K₁, K₃, K₅, K₇ and K₉. Among 10-regular simple graphs the maximizers are exactly the disjoint unions of K₁₁. For even degrees at most ten the bound is strict in triangle-free graphs with any edges; it also holds when the cut between degree-ten vertices and the others is a matching, with equality only for unions of odd cliques. verify.py checks the exact integer/rational phase-polynomial and deletion-order bounds; unrestricted mixed degree-ten remains open.",
       "proof_file": "results/schrijver-eulerian-orientation-degree-bound/degree-eight/PROOF.md",
       "source_file": "results/schrijver-eulerian-orientation-degree-bound/degree-eight/SOURCE.tex",
       "verify_script": "results/schrijver-eulerian-orientation-degree-bound/verify.py"
@@ -949,7 +949,7 @@
     },
     {
       "slug": "yoshizaki-nondegenerate-picf",
-      "title": "Yoshizaki's closing question (§4): non-degenerate (1, l)-type periodic integer continued fractions of sqrt(m) for every l >= 1",
+      "title": "Yoshizaki's closing question (§4): removing zero digits without changing an admissible period length for sqrt(m)",
       "verdict": "proved",
       "status": "✅",
       "date": "2026-12-12",
@@ -1076,7 +1076,7 @@
     },
     {
       "slug": "symmetric-hadamard-order-6484",
-      "title": "Symmetric Hadamard matrix of open order 6484 = 4·1621 (settling q = 1621 of Đoković et al. Problem 3)",
+      "title": "Symmetric Hadamard matrix constructed at order 6484 = 4·1621 (settling q = 1621 of Đoković et al. Problem 3)",
       "verdict": "partially_proved",
       "status": "✅",
       "date": "2026-12-12",
@@ -1096,7 +1096,7 @@
     },
     {
       "slug": "dyson-regular-induced-six",
-      "title": "Dyson's regular induced order-6 Ramsey number: upper bound improved from N_6 <= 52 to N_6 <= 47",
+      "title": "Every 47-vertex graph has six vertices inducing equal degrees (improving Dyson's N_6 upper bound from 52 to 47)",
       "verdict": "partially_proved",
       "status": "🟢",
       "date": "2026-12-12",
@@ -1179,7 +1179,7 @@
     },
     {
       "slug": "bapat-sunder-eigenvalue-ratio-remainder",
-      "title": "Sharp O(1) remainder for the Bapat–Sunder eigenvalue ratio: b_R(n) = (1/2) log n + O(1) and b_C(n) = log n + O(1)",
+      "title": "Bounded error for the Bapat–Sunder eigenvalue ratio: (1/2) log n + O(1) (real) and log n + O(1) (complex)",
       "verdict": "proved",
       "status": "⬜",
       "date": "2026-12-12",
@@ -1191,7 +1191,7 @@
         "url": "https://doi.org/10.5281/zenodo.24509057",
         "target": "Open Problems, Problem 1 (second-order term)"
       },
-      "summary": "Proves sharp bounded O(1) remainders for the maximum Bapat–Sunder eigenvalue ratio over real and complex correlation matrices of order n: b_R(n) = (1/2) log n + O(1) (attained already at rank 3) and b_C(n) = log n + O(1) (attained already at rank 2), closing the O(log log n) lower-bound gap and settling Open Problem 1 of Evidence Press 0.1.0-candidate (DOI 10.5281/zenodo.24509057). Does not settle Open Problem 2 (the least order of a real counterexample, Chalmers §2).",
+      "summary": "Proves bounded O(1) error for the maximum Bapat–Sunder eigenvalue ratio over real and complex correlation matrices of order n: b_R(n) = (1/2) log n + O(1) (attained already at rank 3) and b_C(n) = log n + O(1) (attained already at rank 2), improving the O(log log n) lower-bound gap beyond Evidence Press's leading constants and settling Open Problem 1 of Evidence Press 0.1.0-candidate (DOI 10.5281/zenodo.24509057). Does not settle Open Problem 2 (the least order of a real counterexample, Chalmers §2), the exact additive constant, or a lower Omega(1) error.",
       "proof_file": "results/bapat-sunder-eigenvalue-ratio-remainder/PROOF.md",
       "source_file": "results/bapat-sunder-eigenvalue-ratio-remainder/SOURCE.tex"
     },

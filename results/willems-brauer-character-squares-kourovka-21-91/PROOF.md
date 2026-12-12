@@ -8,6 +8,8 @@ $$
 
 This settles the prime 3 in [Kourovka Notebook 21.91](https://arxiv.org/pdf/1401.0300v50#page=192). We also verify the projective version for **all covers of finite simple groups of Lie type at all primes**, completing the defining-characteristic part. We do not claim the global inequality for $p\ge5$, or a characterization of equality.
 
+**Overlapping release note (2026-12-12).** An overlapping release by Correia ([aiXiv:2612.03360](https://aixiv.online/abs/2612.03360) / [Zenodo DOI:10.5281/zenodo.24997443](https://doi.org/10.5281/zenodo.24997443), indexed December 9, 2026 — note **aiXiv**, not arXiv) independently reports the same global prime-3 inequality and defining-characteristic sector results (external release, not audited here).
+
 ## The reduction and the two remaining cases
 
 Work over an algebraically closed field $k$ of characteristic $p$. Identify irreducible Brauer characters with simple modules and their degrees with dimensions. For a central $p'$-subgroup $Z$ of $X$ and a linear character $\theta$ of $Z$, write $s(X,\theta)$ for the sum of squared degrees of the simples on which $Z$ acts by $\theta$. For $Z=1$ write $s(X)$.

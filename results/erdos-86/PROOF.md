@@ -1,4 +1,4 @@
-# Erdős Problem #86: Breaking Baber's 14-Year Hypercube $C_4$-Free Density Barrier, Sharp Finite $Q_n$ Bounds, and Structural Obstructions
+# Erdős Problem #86: Improving Baber's 2012 Hypercube $C_4$-Free Density Bound, Finite $Q_n$ Bounds, and Structural Obstructions
 
 ## 1. Problem Statement, Scope, and Prior-Art Attribution
 
@@ -11,9 +11,9 @@ Let $Q_n$ be the $n$-dimensional hypercube graph with vertex set $\{0,1\}^n$ and
 
 Erdős Problem #86 (Erdős 1984, 1990, 1991; see `SOURCE.tex`) asks whether $\pi_e(C_4) = \tfrac{1}{2}$, i.e., whether every $C_4$-free subgraph of $Q_n$ has at most $(\tfrac{1}{2} + o(1)) n 2^{n-1}$ edges.
 
-**Scope of this result.** The full conjecture $\pi_e(C_4) = \tfrac{1}{2}$ remains open. This entry establishes a sharp quantitative and structural advance across four independently verified components:
+**Scope of this result.** The full conjecture $\pi_e(C_4) = \tfrac{1}{2}$ (Erdős Problem #86) is **not** solved here. This entry establishes a quantitative and structural advance across four independently verified components (note that Lean 4 formalizes the flag-algebra soundness and obstruction theorems, while the numeric rational certificates are verified by exact zero-float replay in `verify.py`):
 
-1. **New asymptotic upper bound shattering Baber's 14-year record (`0.60318` to `0.59145`):**
+1. **Asymptotic upper bound improving Baber's 2012 bound (`0.60318` to `0.59145`):**
 
 ```math
 \pi_e(C_4) \le \frac{253{,}730{,}158{,}483{,}485{,}323}{429{,}000{,}000{,}000{,}000{,}000} = 0.5914455908705951585\ldots < 0.59145.
@@ -25,7 +25,7 @@ Erdős Problem #86 (Erdős 1984, 1990, 1991; see `SOURCE.tex`) asks whether $\pi
 
 **Honest prior-art record (through November 2026).**
 
-- *Asymptotic upper bounds:* Chung (1992) proved $\pi_e(C_4) \le 0.6228$; Thomason–Wagner (2009) improved this to $0.6226$; Balogh–Hu–Lidický–Liu (2012/2014) proved $0.6068$; Baber (2012, arXiv:1201.3587) proved $\pi_e(C_4) \le 0.603173074 < 0.60318$, which stood for 14 years.
+- *Asymptotic upper bounds:* Chung (1992) proved $\pi_e(C_4) \le 0.6228$; Thomason–Wagner (2009) improved this to $0.6226$; Balogh–Hu–Lidický–Liu (2012/2014) proved $0.6068$; Baber (2012, arXiv:1201.3587) proved $\pi_e(C_4) \le 0.603173074 < 0.60318$. (Note, 2026-12-12: independently, [Eriksson, December 3, 2026](https://airr.science/papers/ARR-2026-6RGBWG8PKH8F1T7W/) reported an external bound $\pi_e(C_4) < 0.5956$ citing a November 30 result; we frame our result simply as improving Baber's 2012 bound without asserting a unique record history.)
 - *Exact small values & odd-square lower bounds:* $\operatorname{ex}(Q_4, C_4) = 24$, $\operatorname{ex}(Q_5, C_4) = 56$ (Emamy-K.–Guan–Rivera-Vega 1992), $\operatorname{ex}(Q_6, C_4) = 132$ (Harborth–Nienborg 1994), and $\operatorname{ex}(Q_7, C_4) = 304$ (Zhou–Ma–Yang–Ren–Yang–Li, arXiv:2611.27284v1, Nov 20, 2026). Within the odd-square subclass $g(n)$ (equivalent to fully frustrated Ising hypercubes of Derrida–Pomeau–Toulouse–Vannimenus 1979 and Marinari–Parisi–Ritort 1995; see also Brass–Harborth–Nienborg 1995, Laplante–Naserasr–Sunny–Wang 2026, and Minamoto arXiv:2603.29127v5), Lujia Wang (arXiv:2611.14906v1, Nov 11, 2026) proved $g(9) = 1532$, $g(10) \ge 3328$, and the general asymptotic odd-square bound. We benchmark all finite $n$ upper bounds below against the sharpest prior baseline, namely iterated facet averaging $u_{k+1} = \lfloor \frac{2(k+1)}{k} u_k \rfloor$ starting from Zhou et al.'s $u_7 = \operatorname{ex}(Q_7, C_4) = 304$ (which is strictly sharper than one-step $Q_7$-averaging).
 
 ---
