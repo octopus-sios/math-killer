@@ -811,6 +811,24 @@
       "proof_file": "results/q-fano-packing/PROOF.md",
       "source_file": "results/q-fano-packing/SOURCE.tex",
       "verify_script": "results/q-fano-packing/verify.py"
+    },
+    {
+      "slug": "sheehan-four-regular-second-hamiltonian-cycle",
+      "title": "Sheehan's 1975 Conjecture at treewidth four: at least 12 Hamilton cycles",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "John Sheehan",
+        "paper": "The multiplicity of Hamiltonian circuits in a graph (1975), pp. 477–480; restated in Liu, Liu & Ning",
+        "arxiv_id": "2611.06985v1",
+        "url": "https://arxiv.org/abs/2611.06985v1",
+        "target": "Sheehan's Conjecture (1975): every Hamiltonian 4-regular graph has a second Hamilton cycle (proved for treewidth <= 4)"
+      },
+      "summary": "Every finite simple 4-regular Hamiltonian graph of treewidth at most 4 (the first non-vacuous width, covering graphs of unbounded order) has at least 12 Hamilton cycles; more strongly, for every edge e, the numbers of Hamilton cycles using e and avoiding e are each either 0 or at least 6. Both constants are sharp on K_5. Proved by exact integer capped boundary-table closure across 2,030 orbit representatives; unrestricted treewidth >= 5 remains open.",
+      "proof_file": "results/sheehan-four-regular-second-hamiltonian-cycle/PROOF.md",
+      "source_file": "results/sheehan-four-regular-second-hamiltonian-cycle/SOURCE.tex",
+      "verify_script": "results/sheehan-four-regular-second-hamiltonian-cycle/verify.py"
     }
   ]
 }

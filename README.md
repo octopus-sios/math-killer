@@ -10,9 +10,9 @@ Every entry below links directly to its verbatim primary source (`SOURCE.tex`), 
 
 | Metric | Count |
 |---|---:|
-| **Total Published Results** | **36** |
+| **Total Published Results** | **37** |
 | `✅` Lean 4 Verified (zero `sorry`, kernel-replayed) | 10 |
-| `🟢` Exact Computational Proof + Independent Audit | 19 |
+| `🟢` Exact Computational Proof + Independent Audit | 20 |
 | `🟡` Lean 4 Formalization In Progress | 0 |
 | `⬜` Written Proof Independently Audited (queued for Lean) | 7 |
 
@@ -56,6 +56,7 @@ Every entry below links directly to its verbatim primary source (`SOURCE.tex`), 
 | 34 | **A common Legendre interlacer for wide Schubert matroids**, with terminal-row, skew and bounded-thin extensions. The unrestricted nested-matroid conjecture remains open. | `🟢` Exact Compute + Audited | [Proof](results/alexandersson-nested-matroid-z-polynomial/PROOF.md) · [Source](results/alexandersson-nested-matroid-z-polynomial/SOURCE.tex) · [Verify](results/alexandersson-nested-matroid-z-polynomial/verify.py) · [Alexandersson’s conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjNestedMatroidZ) |
 | 35 | **[A 394-vertex planar graph disproves the five-colour unique-maximum conjecture.](results/unique-maximum-colouring-open-neighbourhood-planar/PROOF.md)** Making the highest colour in each open neighbourhood appear exactly once requires six colours on this graph, even when adjacent vertices may share a colour. Seven suffice for every isolate-free planar graph. | `🟢` Exact certificate + audited proof | [Proof](results/unique-maximum-colouring-open-neighbourhood-planar/PROOF.md) · [Source](results/unique-maximum-colouring-open-neighbourhood-planar/SOURCE.tex) · [Verify](results/unique-maximum-colouring-open-neighbourhood-planar/verify.py) · [Fabrici et al., Conj. 9.1(c)](https://arxiv.org/abs/2202.02570v2) · [Sedlar–Škrekovski, Conj. 1(ii)](https://arxiv.org/abs/2611.23478) |
 | 36 | **[The binary q-analog of the Fano plane: a hyperplane section has at most 19 β-flats, down from Kurz's 22.](results/q-fano-packing/PROOF.md)** Equivalently $\lvert X_H\rvert \ge 44$ (Kurz: 41), with no spanning hypothesis. So if the design exists, it has at least 92 non-α-points and at most 35 α-points (Kurz: 85 and 42). Kurz exhibits a section with 15 β-flats, so the maximum now lies between 15 and 19. | `🟢` Exact Compute + Audited | [Proof](results/q-fano-packing/PROOF.md) · [Source](results/q-fano-packing/SOURCE.tex) · [Verify](results/q-fano-packing/verify.py) · [Kurz, Thm 6.10 & Problems 8.1–8.2](https://arxiv.org/abs/2611.30333v1) |
+| 37 | **[Sheehan's 1975 Conjecture at treewidth four: every Hamiltonian 4-regular graph of treewidth ≤ 4 has at least 12 Hamilton cycles.](results/sheehan-four-regular-second-hamiltonian-cycle/PROOF.md)** More strongly, for every edge $e$, the number of Hamilton cycles using $e$ and the number avoiding $e$ are each either $0$ or at least $6$ — both sharp on $K_5$, at unbounded order (treewidth $4$ is the first non-vacuous width for $4$-regular graphs). Proved by exact integer capped boundary-table closure across 2,030 orbit representatives; unrestricted treewidth $\ge 5$ remains open. | `🟢` Exact Compute + Audited | [Proof](results/sheehan-four-regular-second-hamiltonian-cycle/PROOF.md) · [Source](results/sheehan-four-regular-second-hamiltonian-cycle/SOURCE.tex) · [Verify](results/sheehan-four-regular-second-hamiltonian-cycle/verify.py) · [Liu–Liu–Ning (restatement)](https://arxiv.org/abs/2611.06985v1) |
 
 ## Verification Standard
 
