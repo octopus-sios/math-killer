@@ -185,9 +185,10 @@ lemma by_parts {x : ι → K} (hs : ∀ i ∈ s, x i = 0) (ht : ∀ i ∈ sᶜ, 
 
 /-- Long cycle detects the column; short cycle detects the row at nonidentity
 roots. At the identity either cycle may detect the row. -/
-theorem two (u v : ι → K) (a : Layout s) (b : Layout sᶜ)
+theorem twoFlex (u v : ι → K) (a : Layout s) (b : Layout sᶜ)
     (hs : 0 < #s) (hb : 0 < #sᶜ)
-    (hB : ∀ z : K, z^#sᶜ = 1 → b.fourier u z ≠ 0)
+    (hB : ∀ z : K, z^#sᶜ = 1 → b.fourier u z ≠ 0 ∨
+      (z = 1 ∧ ∑ i ∈ s, u i ≠ 0))
     (hA : ∀ z : K, z^#s = 1 → z ≠ 1 → a.fourier v z ≠ 0)
     (hv : (∑ i ∈ s, v i) ≠ 0 ∨ (∑ i ∈ sᶜ, v i) ≠ 0) :
     Good u v := by
@@ -210,8 +211,11 @@ theorem two (u v : ι → K) (a : Layout s) (b : Layout sᶜ)
   · have nz : z ≠ 0 := by
       rintro rfl
       simp [zero_pow hb.ne'] at hz
-    have force {x : ι → K} (hx : Recurs σ u x z (charge v σ x)) : charge v σ x = 0 :=
-      b.force he hx hz (hB _ (by rw [inv_pow, hz, inv_one]))
+    have force {x : ι → K} (hx : Recurs σ u x z (charge v σ x)) : charge v σ x = 0  := by
+      rcases hB z⁻¹ (by rw [inv_pow, hz, inv_one]) with hh | ⟨hh,h0⟩
+      · exact b.force he hx hz hh
+      · have : z = 1 := inv_eq_one.mp hh
+        exact a.force ha hx (by simp [this]) (by simpa [this] using h0)
     by_cases h : z^#s = 1 ∧ a.fourier v z = 0
     · have h1 : z = 1 := Classical.byContradiction (fun hn => hA z h.1 hn h.2)
       have hr : b.fourier v z ≠ 0 := by
@@ -241,5 +245,13 @@ theorem two (u v : ι → K) (a : Layout s) (b : Layout sᶜ)
       rw [ht _ (b.mem 0 hb), mul_zero, add_zero] at hr
       exact .inl ((mul_eq_zero.mp hr).resolve_left (mul_ne_zero (hA _ hh h1) nz))
     · exact .inr hh
+
+theorem two (u v : ι → K) (a : Layout s) (b : Layout sᶜ)
+    (hs : 0 < #s) (hb : 0 < #sᶜ)
+    (hB : ∀ z : K, z^#sᶜ = 1 → b.fourier u z ≠ 0)
+    (hA : ∀ z : K, z^#s = 1 → z ≠ 1 → a.fourier v z ≠ 0)
+    (hv : (∑ i ∈ s, v i) ≠ 0 ∨ (∑ i ∈ sᶜ, v i) ≠ 0) :
+    Good u v := by
+  exact twoFlex u v a b hs hb (fun z hz => .inl (hB z hz)) hA hv
 
 end ThompsonCyclicMatrix

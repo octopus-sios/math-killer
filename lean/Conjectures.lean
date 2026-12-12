@@ -95,6 +95,9 @@ import Conjectures.ReinerStantonQBinomialUnimodality
 import Conjectures.StanleyJackNearPieri
 import Conjectures.ThompsonCyclicMatrix
 import Conjectures.ThompsonPartition
+import Conjectures.ThompsonTernary
+import Conjectures.ThompsonFive
+import Conjectures.ThompsonDefects
 import Conjectures.ThompsonBlocks
 import Conjectures.ThompsonSupport
 import Conjectures.ThompsonLoops
