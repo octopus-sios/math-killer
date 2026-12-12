@@ -1,4 +1,4 @@
-import Conjectures.YiboGaoWeylConvexBalance.Census
+import Conjectures.YiboGaoWeylConvexBalance.Branch
 
 /-! # The complete test for E₇ -/
 
@@ -10,7 +10,12 @@ variable {n : ℕ} {W : Type} [Group W] {M : CoxeterMatrix (Fin n)} (cs : Coxete
 
 set_option maxHeartbeats 9600000 in
 set_option maxRecDepth 16384 in
-theorem check_e7 : census CoxeterMatrix.E₇ e7 28 = true := by decide +kernel
+theorem check_e7 : census CoxeterMatrix.E₇ e7 28 = true := by
+  apply at_root
+  apply descend
+  · decide +kernel
+  intro i
+  fin_cases i <;> decide +kernel
 
 theorem e7_classification (sys : CoxeterSystem CoxeterMatrix.E₇ W)
     {a : List (Fin 7)} (ra : sys.IsReduced a) (fc : FullyCommutative sys (sys.wordProd a)) :

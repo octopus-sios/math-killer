@@ -149,6 +149,7 @@ import Conjectures.WillemsBrauerCharacterSquares
 import Conjectures.YiboGaoCoxeterGeodesicHull
 import Conjectures.YiboGaoWeylConvexBalance
 import Conjectures.YiboGaoWeylConvexBalance.Blockers
+import Conjectures.YiboGaoWeylConvexBalance.Branch
 import Conjectures.YiboGaoWeylConvexBalance.Canonical
 import Conjectures.YiboGaoWeylConvexBalance.Census
 import Conjectures.YiboGaoWeylConvexBalance.Columns
