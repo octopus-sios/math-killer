@@ -5,8 +5,6 @@ import Mathlib.Data.Fintype.Fin
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.Push
 
 /-! The sharpness example for the *strong* dense-case bound (not a
@@ -3264,4 +3262,293 @@ theorem sharp_family (s n : ℕ) (hs : 1 ≤ s) :
     ⟨fun h => h,fun h => h.elim,fun h => h.elim⟩
   exact ⟨G,p.join,p.deg,p.maxD,h hs,by rw [p.mass]; omega,
     by rw [Fintype.card_fin,p.mass]; omega,⟨C,g⟩,f⟩
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+/-! Derive the bipartition form of the packing hypothesis from the
+literal exclusion of two edge-disjoint odd cycles. -/
+def Reaches (G : Graph α) (x y : α) := ∀ T, Closed G T → y ∈ T → x ∈ T
+
+theorem reach_step (p : Reaches G x y) (e : x ≠ y) :
+    ∃ z ∈ G.N x, Reaches (G.hide {x}) z y := by
+  classical
+  let K := G.hide {x}
+  let T := univ.filter (fun z => Reaches K z y)
+  have f (z) : z ∈ T ↔ Reaches K z y := by simp [T]
+  have c : Closed K T := by
+    intro z h a b
+    exact (f a).mpr fun U s i => s ((f z).mp h U s i) b
+  have n : x ∉ T := by
+    intro h
+    have d : Closed K (univ.erase x) := by
+      intro u _ v i
+      exact mem_erase.mpr ⟨by simpa using (hideN.mp i).2.2,mem_univ _⟩
+    exact notMem_erase _ _ ((f x).mp h _ d (by simp [e.symm]))
+  by_contra! h
+  apply n
+  apply p T _ ((f y).mpr fun _ _ i => i)
+  intro z hz a b
+  have k : z ≠ x := by rintro rfl; contradiction
+  have l : a ≠ x := by
+    rintro rfl
+    exact h z (G.sym b) ((f z).mp hz)
+  exact c hz (hideN.mpr ⟨b,by simp [k],by simp [l]⟩)
+
+/-- The path has degree two on its vertex set except for one
+missing incidence at each end (both missing on a trivial path). -/
+structure Route (G : Graph α) (S : Finset α) (x y : α) : Prop where
+  left : x ∈ S
+  right : y ∈ S
+  connected : Joined G S
+  degrees : ∀ a, G.d a + (if a = x then 1 else 0) + (if a = y then 1 else 0) =
+    if a ∈ S then 2 else 0
+
+theorem route (G : Graph α) (x y : α) (p : Reaches G x y)
+    (b : α → Bool) (c : ∀ u v, v ∈ G.N u → b u ≠ b v) :
+    ∃ H S, Sub H G ∧ Route H S x y ∧
+      S.card % 2 = if b x = b y then 1 else 0 := by
+  by_cases e : x = y
+  · subst y
+    refine ⟨blank α,{x},fun _ => empty_subset _,⟨by simp,by simp,(seed x).join,?_⟩,by simp⟩
+    intro a; by_cases h : a = x <;> simp [h,Graph.d,blank]
+  obtain ⟨z,h,t⟩ := reach_step p e
+  have xz := Graph.ne h
+  have i := isolate {x} (mem_singleton_self x) G
+  have lt : (G.hide {x}).mass < G.mass :=
+    lighter (subHide G _) (x := x) (by have := delL h; omega)
+  obtain ⟨H,S,s,r,k⟩ := route (G.hide {x}) z y t b
+    (fun u v a => c u v (hideN.mp a).1)
+  have d : H.d x = 0 := Nat.eq_zero_of_le_zero ((s.le x).trans i.le)
+  have n : x ∉ S := by
+    have q := r.degrees x
+    simp [d,xz,e] at q
+    exact q
+  have nx := absent d z
+  have zx : z ∈ (H.add x z).N x := by simp [Edge,xz]
+  refine ⟨H.add x z,insert x S,?_,⟨by simp,by simp [r.right],?_,?_⟩,?_⟩
+  · intro a u f
+    rcases addN.mp f with l|⟨_,⟨rfl,rfl⟩|⟨rfl,rfl⟩⟩
+    · exact (hideN.mp (s a l)).1
+    · exact h
+    exact G.sym h
+  · intro T j a ha ia
+    have q : Closed H T := fun _ h => Subset.trans (subAdd _ x z _) (j h)
+    have m : z ∈ T := by
+      rcases mem_insert.mp ha with rfl|a'
+      · exact j ia zx
+      exact r.connected T q a a' ia r.left
+    exact insert_subset (j m (Graph.sym _ zx)) (r.connected T q z r.left m)
+  · intro a
+    have l := r.degrees a
+    by_cases q : a = x
+    · subst a; simp [addL xz nx,d,e]
+    by_cases m : a = z
+    · subst a; simpa [addR xz nx,xz.symm] using l
+    simpa [addO q m,q,m] using l
+  rw [card_insert_of_notMem n]
+  have := c x z h
+  have u : b x = b y ↔ b z ≠ b y := ⟨fun a => by grind,fun a => twoBool this a⟩
+  by_cases m : b z = b y <;> simp [u,m] at k ⊢ <;> omega
+termination_by G.mass
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+/-- A connected 2-regular subgraph on an odd number of vertices.
+The rest of the ambient vertices are isolated. -/
+def OddCycle (G : Graph α) :=
+  ∃ S : Finset α, S.card % 2 = 1 ∧ Joined G S ∧
+    ∀ x, G.d x = if x ∈ S then 2 else 0
+def NoTwo (G : Graph α) :=
+  ∀ A B, Sub A G → Sub B G → Apart A B → OddCycle A → OddCycle B → False
+
+theorem bad_edge (p : ¬Bip G) (_e : y ∈ G.N x)
+    (b : α → Bool) (c : ∀ u v, v ∈ (G.del x y).N u → b u ≠ b v) :
+    b x = b y ∧ Reaches (G.del x y) x y := by
+  have a : b x = b y := by
+    by_contra n
+    apply p; refine ⟨b,?_⟩
+    intro u v h
+    by_cases q : Edge x y u v
+    · unfold Edge at q; grind
+    exact c u v (delN.mpr ⟨h,q⟩)
+  refine ⟨a,?_⟩
+  intro T t hy
+  by_contra hx
+  let f := fun u => if u ∈ T then !(b u) else b u
+  have d : f x ≠ f y := by simp [f,hx,hy,a]
+  apply p; refine ⟨f,?_⟩
+  intro u v h
+  by_cases q : Edge x y u v
+  · unfold Edge at q; grind
+  have l : v ∈ (G.del x y).N u := delN.mpr ⟨h,q⟩
+  have m : u ∈ T ↔ v ∈ T := ⟨fun i => t i l,fun i => t i (Graph.sym _ l)⟩
+  by_cases i : v ∈ T <;> simp [f,m,i,c u v l]
+
+theorem odd_inside (G : Graph α) (p : ¬Bip G) : ∃ H, Sub H G ∧ OddCycle H := by
+  have edge : ∃ x y, y ∈ G.N x := by
+    by_contra! h
+    exact p ⟨fun _ => true,fun x y e => (h x y e).elim⟩
+  obtain ⟨x,y,e⟩ := edge
+  have xy := Graph.ne e
+  by_cases h : Bip (G.del x y)
+  · obtain ⟨b,c⟩ := h
+    obtain ⟨a,q⟩ := bad_edge p e b c
+    obtain ⟨H,S,s,r,k⟩ := route _ x y q b c
+    have n : y ∉ H.N x := fun z => (delN.mp (s x z)).2 (.inl ⟨rfl,rfl⟩)
+    refine ⟨H.add x y,?_,S,by simpa [a] using k,?_,?_⟩
+    · intro u v i
+      rcases addN.mp i with l|⟨_,⟨rfl,rfl⟩|⟨rfl,rfl⟩⟩
+      · exact (delN.mp (s u l)).1
+      · exact e
+      exact G.sym e
+    · intro T t
+      exact r.connected T (fun _ m => Subset.trans (subAdd H x y _) (t m))
+    intro z
+    have l := r.degrees z
+    by_cases d : z = x
+    · subst z; simpa [addL xy n,xy] using l
+    by_cases j : z = y
+    · subst z; simpa [addR xy n,xy.symm] using l
+    simpa [addO d j,d,j] using l
+  have lt : (G.del x y).mass < G.mass :=
+    lighter (subDel G x y) (x := x) (by have := delL e; omega)
+  obtain ⟨H,s,r⟩ := odd_inside (G.del x y) h
+  exact ⟨H,fun u => Subset.trans (s u) (subDel G x y u),r⟩
+termination_by G.mass
+
+theorem NoTwo.pack (p : NoTwo G) : Packing G := by
+  intro A B a b d
+  by_contra! t
+  obtain ⟨H,s,h⟩ := odd_inside A t.1
+  obtain ⟨K,r,k⟩ := odd_inside B t.2
+  exact p H K (fun x => Subset.trans (s x) (a x)) (fun x => Subset.trans (r x) (b x))
+    (fun x y i j => d x y (s x i) (r x j)) h k
+
+theorem odd_cycles (G : Graph α) (M : Max G 4) (T : Deg G 2) (P : NoTwo G) :
+    ∃ C, Good G C ∧ One G C := odd_packing G M T P.pack
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+/-- Stripping a pair of low vertices suffices when every new edge
+touches the pair. The two vertices need not be distinct. -/
+theorem Deg.extend (d : Deg G 2) (l : H.d u ≤ 2) (r : H.d w ≤ 2)
+    (back : ∀ a b, a ≠ u → a ≠ w → b ≠ u → b ≠ w → b ∈ H.N a → b ∈ G.N a) :
+    Deg H 2 := by
+  intro T t
+  by_cases a : u ∈ T
+  · exact ⟨u,a,(card_le_card inter_subset_left).trans l⟩
+  by_cases b : w ∈ T
+  · exact ⟨w,b,(card_le_card inter_subset_left).trans r⟩
+  have n {z} (h : z ∈ T) : z ≠ u ∧ z ≠ w :=
+    ⟨by rintro rfl; contradiction,by rintro rfl; contradiction⟩
+  obtain ⟨x,hx,p⟩ := d T t
+  refine ⟨x,hx,(card_le_card ?_).trans p⟩
+  intro y h
+  obtain ⟨e,k⟩ := mem_inter.mp h
+  exact mem_inter.mpr ⟨back x y (n hx).1 (n hx).2 (n k).1 (n k).2 e,k⟩
+
+theorem twoSlots (h : H.N u ⊆ {x,y}) : H.d u ≤ 2 :=
+  (card_le_card h).trans (by have := card_insert_le x ({y} : Finset α); simpa using this)
+
+theorem Deg.path (d : Deg G 2) (t : Ear G x y H) : Deg H 2 := by
+  induction t with
+  | @three G x y u w xu xw yu yw _ uw du dw =>
+    apply d.extend (u := u) (w := w)
+    · apply twoSlots (x := x) (y := w)
+      intro z e
+      simp only [Ear3,addN,Edge] at e
+      have := absent du z; simp; grind
+    · apply twoSlots (x := y) (y := u)
+      intro z e
+      simp only [Ear3,addN,Edge] at e
+      have := absent dw z; simp; grind
+    intro a b i j l r e; simp only [Ear3,addN,Edge] at e; grind
+  | @more G H x y u xu _ _ du _ ih =>
+    apply ih
+    have low : (G.add x u).d u ≤ 2 := by
+      rw [addR xu (fun i => absent du _ (G.sym i)),du]
+      decide
+    apply d.extend low low
+    intro a b i _ j _ e; simp only [addN,Edge] at e; grind
+
+/-- Starting at G, any finite sequence of the four attachments. -/
+inductive Iterates (G : Graph α) : Graph α → Prop
+  | start : Iterates G G
+  | petal {H : Graph α} {v u w : α} : Iterates G H →
+      v ≠ u → v ≠ w → u ≠ w → H.d u = 0 → H.d w = 0 → H.d v = 2 →
+      Iterates G (Arms (H.add u w) v u w)
+  | cap {H : Graph α} {v x u w : α} : Iterates G H →
+      v ≠ u → v ≠ w → u ≠ w → x ≠ u → x ≠ w → v ≠ x →
+      H.d u = 0 → H.d w = 0 → H.d v = 2 → H.d x = 2 →
+      Iterates G (Twins H v x u w)
+  | ear {H K : Graph α} {x y : α} : Iterates G H →
+      Ear H x y K → H.d x ≤ 3 → H.d y ≤ 3 → Iterates G K
+  | subdivide {H : Graph α} {x y u w : α} : Iterates G H →
+      y ∈ H.N x → u ≠ w → H.d u = 0 → H.d w = 0 →
+      Iterates G (Ear3 (H.del x y) x y u w)
+
+theorem Iterates.preserve (t : Iterates G H) (d : Deg G 2) (f : Flexible G) :
+    Deg H 2 ∧ Flexible H := by
+  induction t with
+  | start => exact ⟨d,f⟩
+  | @petal H v u w _ vu vw uw a b dv ih =>
+    refine ⟨?_,pendant ih.2 vu vw uw a b dv.le⟩
+    apply ih.1.extend (u := u) (w := w)
+    · apply twoSlots (x := v) (y := w)
+      intro z e; simp only [Arms,addN,Edge] at e
+      have := absent a z; simp; grind
+    · apply twoSlots (x := v) (y := u)
+      intro z e; simp only [Arms,addN,Edge] at e
+      have := absent b z; simp; grind
+    intro x y i j l r e; simp only [Arms,addN,Edge] at e; grind
+  | @cap H v x u w _ vu vw uw xu xw vx a b dv dx ih =>
+    refine ⟨?_,twin_cap ih.2 vu vw uw xu xw vx a b dv.le dx.le⟩
+    apply ih.1.extend (u := u) (w := w)
+    · apply twoSlots (x := v) (y := x)
+      intro z e; simp only [Twins,Arms,addN,Edge] at e
+      have := absent a z; simp; grind
+    · apply twoSlots (x := v) (y := x)
+      intro z e; simp only [Twins,Arms,addN,Edge] at e
+      have := absent b z; simp; grind
+    intro y z i j l r e; exact arms_back i j l r (arms_back i j l r e)
+  | ear _ e a b ih => exact ⟨ih.1.path e,long_ear ih.2 e a b⟩
+  | @subdivide H x y u w _ e uw a b ih =>
+    refine ⟨?_,double_subdivision ih.2 e uw a b⟩
+    have l := (subDel H x y).le
+    apply ((subDel H x y).deg ih.1).path
+    exact .three (by rintro rfl; exact absent a _ e) (by rintro rfl; exact absent b _ e)
+      (by rintro rfl; exact absent a _ (H.sym e)) (by rintro rfl; exact absent b _ (H.sym e))
+      (Graph.ne e) uw (Nat.eq_zero_of_le_zero ((l u).trans a.le))
+      (Nat.eq_zero_of_le_zero ((l w).trans b.le))
+
+theorem mixed (m : Max G 4) (d : Deg G 2) (s : NoTwo G ∨ Paired G)
+    (t : Iterates G H) : Max H 4 ∧ Deg H 2 ∧ Flexible H := by
+  have f : Flexible G := s.elim (fun h => odd_flex m d h.pack) (paired_neighborhoods G m d)
+  have p := t.preserve d f
+  refine ⟨?_,p⟩
+  obtain ⟨C,g,_⟩ := p.2 (fun _ _ => False) ⟨fun h => h,fun h => h.elim,fun h => h.elim⟩
+  intro x
+  rw [g.cov.sum x true]
+  exact Nat.add_le_add (g.cap true x) (g.cap (!true) x)
 end PattanayakTwoDegenerateLinearArboricity.General
