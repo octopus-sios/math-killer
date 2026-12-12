@@ -102,6 +102,7 @@ import Conjectures.TuzaFive.Count
 import Conjectures.TuzaFive.Critical
 import Conjectures.TuzaFive.Cycle
 import Conjectures.TuzaFive.Double
+import Conjectures.TuzaFive.Extension
 import Conjectures.TuzaFive.Fan
 import Conjectures.TuzaFive.Fano
 import Conjectures.TuzaFive.Galvin
@@ -110,7 +111,9 @@ import Conjectures.TuzaFive.Isolate
 import Conjectures.TuzaFive.LastIso
 import Conjectures.TuzaFive.Leaf
 import Conjectures.TuzaFive.Near
+import Conjectures.TuzaFive.Padding
 import Conjectures.TuzaFive.Paint3
+import Conjectures.TuzaFive.Peel
 import Conjectures.TuzaFive.Rotate
 import Conjectures.TuzaFive.Shape
 import Conjectures.TuzaFive.Six
