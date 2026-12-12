@@ -13,9 +13,11 @@ Use vector dimensions; a point denotes its unique nonzero binary vector. A line 
 Suppose $|A'|\ge20$. By Kurz, Theorem 6.10, $A'$ cannot span $H$; it spans a hyperplane $F$, since a solid contains only 15 points. By Kurz, Lemma 6.1, $F$ has an alternating form $f$ with one-dimensional radical $\langle r\rangle$, and for $q\in A'$ we have $q^\perp=G(q)\cap F$ (possibly all of $F$). We write $V=F/\langle r\rangle$, carrying the induced nondegenerate alternating form. In $F$ there are five inner blocks; the other 40 blocks each have a different **trace**, a line in $F$ not contained in an inner block. Each point $p\in F$ is on $5-j(p)$ traces, where $j(p)$ counts its inner blocks.
 
 For an affine point $a\in H\setminus F$, the shadow $T(a)$ consists of the five traces of blocks through $a$, which are disjoint as point sets in $F$. For $p\in F$, let $O(p)$ consist of the affine points on blocks through $p$; thus $p\in T(a)$ iff $a\in O(p)$, where we identify the shadow with its union. The affine part of any outer block has four points. If $p$ is focal and $G(p)\ne F$, then $O(p)=G(p)\setminus F$. For the 15 nonzero fibers $\{p,p+r\}$ of $F\longrightarrow V$, set
+
 $$
 e_a=\#\{\{p,p+r\}\subseteq T(a)\}.
 $$
+
 Double counting gives $\sum_a e_a=\sum_{\{p,p+r\}} |O(p)\cap O(p+r)|$. We will bound each side even when traces are not rigid.
 
 **Lower bound for a clean shadow.** Fix an isotropic spread $S$ of $V$. If none of the five traces through $a$ passes through $r$, their five projected lines are distinct (two different lifts of the same line meet in the plane over it). Each projected point occurs at most twice. The number of missing points of $V\setminus0$ equals the number $e_a$ of doubled points. The sum in $V$ of all projected points with multiplicities is zero, since each line sums to zero. The sum of all 15 distinct points is also zero, so $e_a=1$ is impossible: the unique missed point would equal the unique doubled one. If all five image lines are isotropic and outside $S$, $e_a$ cannot be zero either: no two isotropic spreads of $W(2)$ are disjoint (Kurz, Lemma 4.5; verified directly in `flags()`). Thus $e_a\ge2$ for such a shadow.

@@ -167,7 +167,7 @@ Differentiating $QM=I$ gives $\mathcal D T=TP$, where
 $P=(I-Z)M-I$ for lattice points and $P=(I-Z)M+I$ for subsets.
 Cyclicity and reflection symmetry give the twisted trace of $PT^t$.
 At $t=0$ the corresponding coefficient is also twice the count:
-in $[z^n](I-Z)M$ only the two end states contribute to the twisted
+in $[z^n]\,(I-Z)M$ only the two end states contribute to the twisted
 trace. Set $G=\sum_{t\ge0} MT^t x^t$. Then $(Q-xW)G=I$,
 so the subset version of $[z^n]G$ equals $(1-x)^{n+1}$ times
 the lattice version, by the tridiagonal recursion. Applying the same

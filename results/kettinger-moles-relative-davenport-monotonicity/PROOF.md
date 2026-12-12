@@ -1,6 +1,6 @@
 # Relative Davenport monotonicity at exponent $pq$
 
-**Source.** Jared Kettinger and Grant Moles, [*Elasticity of Orders from the $S$-relative Davenport Constant*](https://arxiv.org/abs/2605.17595v2), Definition 2.4 and Conjectures 2.16–2.17. See [the source excerpts](SOURCE.tex).
+**Source.** Jared Kettinger and Grant Moles, [*Elasticity of Orders from the S-relative Davenport Constant*](https://arxiv.org/abs/2605.17595v2), Definition 2.4 and Conjectures 2.16–2.17. See [the source excerpts](SOURCE.tex).
 
 **Theorem.** Let $p,q$ be distinct primes and $G$ a finite abelian group killed by $pq$. There is no restriction on the ranks of its two primary components.
 

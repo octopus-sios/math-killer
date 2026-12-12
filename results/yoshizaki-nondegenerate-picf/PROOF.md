@@ -1,6 +1,6 @@
 # Removing zero digits without changing the period length
 
-**Yes**, for every positive period length. This answers the closing question (§4) of Hyuga Yoshizaki, [*Pre-period independence of periodic integer continued fraction expansions of* $\sqrt m$](https://arxiv.org/abs/2612.09467v1). See [SOURCE.tex](SOURCE.tex) and the [Lean proof](../../lean/Conjectures/YoshizakiNondegeneratePicf.lean) (theorem `Yoshizaki.nondegenerate`).
+**Yes**, for every positive period length. This answers the closing question (§4) of Hyuga Yoshizaki, [*Pre-period independence of periodic integer continued fraction expansions of √m*](https://arxiv.org/abs/2612.09467v1). See [SOURCE.tex](SOURCE.tex) and the [Lean proof](../../lean/Conjectures/YoshizakiNondegeneratePicf.lean) (theorem `Yoshizaki.nondegenerate`).
 
 **Theorem.** Let $m$ be a positive nonsquare integer. If $\sqrt m$ has a periodic integer continued fraction with pre-period length $N$ and period length $\ell$, then
 

@@ -5,7 +5,13 @@ This settles the $q=1621$ case of Problem 3 of
 [Đoković, Kotsireas, Kumar, Ó Catháin and Seberry, *Skew and symmetric Hadamard matrices*](https://arxiv.org/abs/2612.12658v1)
 (see the row for $v=1621$ in the appendix). It does not settle all prime powers $q\equiv5\pmod8$, or the smallest open case there, $q=269$.
 
-The new input is a Hadamard matrix $K$ of order $1620$ with an involution acting freely on both row and column indices. This is precisely what the survey's Theorem 18 needs: ordering each set by representatives followed by their mates gives the block form $\left(\begin{smallmatrix}P&Q\\ Q&P\end{smallmatrix}\right)$. We obtain it from two sign functions with a **twisted** autocorrelation constraint, not by assuming a periodic Golay pair. We include the full lift, following [Kumar's construction](https://github.com/vatskishan03/Hadamard/blob/d885022144ba6bf4efa8315e14871a3736947527/symmetric/PERIODIC_GOLAY.md).
+The new input is a Hadamard matrix $K$ of order $1620$ with an involution acting freely on both row and column indices. This is precisely what the survey's Theorem 18 needs: ordering each set by representatives followed by their mates gives the block form
+
+$$
+\begin{pmatrix} P & Q \\ Q & P \end{pmatrix}.
+$$
+
+We obtain it from two sign functions with a **twisted** autocorrelation constraint, not by assuming a periodic Golay pair. We include the full lift, following [Kumar's construction](https://github.com/vatskishan03/Hadamard/blob/d885022144ba6bf4efa8315e14871a3736947527/symmetric/PERIODIC_GOLAY.md).
 
 ## The small certificate
 
@@ -54,7 +60,13 @@ $$
 \sigma(j,y)=(j\oplus2,-r_j\mu y).
 $$
 
-Both are fixed-point-free involutions by $\mu^2=-I$. Under this pair of permutations each original argument $z$ in a block of $M$ becomes $-\mu z$ for letters $A,B$, and $\mu z$ for $C,D$. The letters interchange $A\leftrightarrow D$, $B\leftrightarrow C$, so the function values are unchanged. The block signs change by the factor $(-1,1,-1,1)_j=u_j u_{j\oplus2}$. Thus multiplying column $(j,y)$ by $u_j$ gives the required $K$, with $K_{\rho p,\sigma t}=K_{p,t}$.
+Both are fixed-point-free involutions by $\mu^2=-I$. Under this pair of permutations each original argument $z$ in a block of $M$ becomes $-\mu z$ for letters $A,B$, and $\mu z$ for $C,D$. The letters interchange $A\leftrightarrow D$, $B\leftrightarrow C$, so the function values are unchanged. The block signs change by the factor
+
+$$
+(-1,1,-1,1)_j = u_j u_{j\oplus 2}.
+$$
+
+Thus multiplying column $(j,y)$ by $u_j$ gives the required $K$, with $K_{\rho p,\sigma t}=K_{p,t}$.
 
 ## The lift to order 6484
 
