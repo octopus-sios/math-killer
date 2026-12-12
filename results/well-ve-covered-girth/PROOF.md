@@ -4,6 +4,8 @@
 
 This proves Conjecture 5.5 of [Büyükçolak and Kuenzel, *Girth Bounds for Well-ve-Covered Graphs*](https://arxiv.org/abs/2612.08962). Together with their theorems this leaves only the nine-cycle above girth seven under the same connectivity and minimum degree assumptions. The separate girth-seven question with minimum degree at least three is not addressed here.
 
+**Prior-art & independent-discovery note (2026-12-12).** Following Büyükçolak and Kuenzel's preprint ([arXiv:2612.08962v1](https://arxiv.org/abs/2612.08962v1), December 5, 2026), an earlier autonomous-research repository ([`FlareZ123/sniper`](https://github.com/FlareZ123/sniper), `problems/well-ve-covered-girth`) recorded an analytic proof of Conjecture 5.5 on December 9, 2026 (commit `c12fb55100`) and a partial Lean 4 formalization of the graph-exchange step relative to three unformalized source lemmas (Proposition 3.4, Lemma 3.5, and Lemma 3.8) on December 10, 2026 (commit `1bfdf32262`, not audited here). The December 12, 2026 proof below was derived independently and provides an end-to-end Mathlib `SimpleGraph` Lean 4 formalization (`WellVeGirth.no_girth_eight`) proving Proposition 3.4 and Lemma 3.5 from scratch with no assumed source lemmas.
+
 The main step is to force a nine-cycle through three prescribed stars by an exchange that **saves** a vertex. There is then no need for the matching of fourth-layer edges used for girth nine in the paper. We handle an extra possible obstruction at girth eight by showing it would itself give a triangle of three small stars.
 
 ## Setup and efficient domination

@@ -713,7 +713,7 @@ namespace ManickamMiklosSinghi
 noncomputable section
 open Finset _root_.ManickamMiklosSinghi.Bernoulli
 
-private theorem mass_eq {m} (v : Cube m) (p : ℝ) :
+theorem bernoulli_mass_eq {m} (v : Cube m) (p : ℝ) :
     mass p v = p^(support v).card*(1-p)^(m-(support v).card) := by
   classical
   have h : univ.filter (fun i => ¬ v i = true) = (support v)ᶜ := by ext; simp [support]
@@ -728,7 +728,7 @@ private theorem strict_eq_win {m} (w : Fin m → ℝ) (hw : ∑ i, w i = 1) (p :
   apply sum_congr rfl
   intro v _
   dsimp only
-  rw [mass_eq,centered_score w hw]
+  rw [bernoulli_mass_eq,centered_score w hw]
   simp [ind,sub_pos,mul_ite]
 private theorem le_inclusive {m} (w : Fin m → ℝ) {p : ℝ} (hp : 0 ≤ p) (hq : p ≤ 1) :
     strictExceedance w p ≤ exceedance w p := by
@@ -760,11 +760,11 @@ theorem bernoulli_exceedance_one_seventh {m : ℕ} (w : Fin m → ℝ) {p : ℝ}
     exact (win_head u hu h hp').1
 
 /-- Strict surplus, for strict exceedance, if no coordinate exceeds the bias. -/
-theorem bernoulli_strict_exceedance_one_seventh {m : ℕ} (w : Fin m → ℝ) {p : ℝ}
-    (hp : 0 < p) (hp' : p ≤ 1/7) (hw : ∀ i, 0 < w i) (hs : ∑ i, w i = 1)
+theorem bernoulli_strict_one_seventh_nonneg {m : ℕ} (w : Fin m → ℝ) {p : ℝ}
+    (hp : 0 < p) (hp' : p ≤ 1/7) (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i = 1)
     (hcap : ∀ i, w i ≤ p) : p < strictExceedance w p := by
   obtain ⟨_,u,a,ha,⟨i,hi⟩,hu,he,hSum⟩ :=
-    reduce_peak w p (fun i => (hw i).le) (positive_site w hs)
+    reduce_peak w p hw (positive_site w hs)
   rw [strict_eq_win w hs,he]
   apply (win_head u hu hp hp').2
   have hr : p/(1-p) ≤ 1/6 := (div_le_iff₀ (by linarith : 0 < 1-p)).mpr (by linarith)
@@ -772,6 +772,11 @@ theorem bernoulli_strict_exceedance_one_seventh {m : ℕ} (w : Fin m → ℝ) {p
   have hU := mul_le_mul_of_nonneg_left (add_le_add_left (hh.trans hr) 1) ha.le
   rw [hs] at hSum
   linarith only [hSum,hU,hi,hcap i,hp']
+
+theorem bernoulli_strict_exceedance_one_seventh {m : ℕ} (w : Fin m → ℝ) {p : ℝ}
+    (hp : 0 < p) (hp' : p ≤ 1/7) (hw : ∀ i, 0 < w i) (hs : ∑ i, w i = 1)
+    (hcap : ∀ i, w i ≤ p) : p < strictExceedance w p :=
+  bernoulli_strict_one_seventh_nonneg w hp hp' (fun i => (hw i).le) hs hcap
 
 end
 end ManickamMiklosSinghi

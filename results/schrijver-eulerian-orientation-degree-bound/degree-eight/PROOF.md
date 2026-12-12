@@ -216,3 +216,94 @@ $$
 $$
 
 Each sum of squares is the orientation count on two copies of that side joined at corresponding crossing-edge endpoints: reverse all orientations in the second completion. This is a bijection, since the joining edges record $z$. The matching hypothesis makes both doubled graphs simple, with original degrees unchanged. Use Theorem 2 on the degree-ten double and Theorem 1 on the other. If there is a joining edge on the degree-ten double, it belongs to no triangle, so its component is not $K_{11}$ and the bound is strict. If there are no crossing edges, use the two componentwise equality classifications.
+
+## Lean verification scope
+
+[Regular.lean](../../../lean/Conjectures/Schrijver/Regular.lean) proves Theorem 2
+as `SchrijverEulerianOrientations.regular`, including both directions of equality,
+with the definitions of graphs and counts in the [companion](../PROOF.md).
+`Five.filter_bound` uses fifth roots with trace $-\phi$, which reindexes the
+projective phases. `Five.rows8` and `Five.rows10` check all local comparisons
+using guard bits to compare many integers at once; `Five.compare_sound`
+justifies the packing and `Five.limits8` and `Five.limits10` certify the operand
+bounds. The integer potential tables are indexed by dihedral pin records.
+`Graph.independence` proves the needed independent-set estimate directly,
+and `System.saving` accounts for the repeats. As in the companion,
+`Hex.tournament` gives the exact constants by a separate six-phase calculation.
+
+[Triangle.lean](../../../lean/Conjectures/Schrijver/Triangle.lean) proves
+Theorem 3 (`triangle_free`, `triangle_free_strict`).
+`Graph.Free` says each open neighborhood is independent. The four-phase
+filter counts even the imbalances $\pm 8$; `Four.alias_count` uses their
+nonnegativity. The finite reverse Sidorenko inequality is proved in
+`Bi.reverse_sidorenko` rather than assumed. The local two-edge comparison
+`Bi.path` uses a dual weight with exponent equal to the difference of the
+endpoint degrees and two integer-power Hölder bounds.
+`Bi.comparisons` checks the fifteen strict comparisons by pinning recursively
+on one side of the biclique.
+
+[Matching.lean](../../../lean/Conjectures/Schrijver/Matching.lean) contains
+`Cut.cauchy` and `Cut.reduction`. Instead of exposing directions, the Lean
+proof splits the signed six-phase interaction into two real features on
+each crossing edge; the same sums of squares count the two doubles.
+`Cut.Bridge` specifies the cut by two injective endpoint maps whose pairs
+are exactly the crossing edges. The sharp theorem on
+the lower-degree double is supplied by Theorem 1. The conclusion with
+equality is `SchrijverEulerianOrientations.matching_cut`.
+
+For Theorem 1, [MixedMoment.lean](../../../lean/Conjectures/Schrijver/MixedMoment.lean)
+proves the graph-level spin majorant with both grids. The implementation
+puts the factor $D$ on each high half-edge instead of on each edge;
+the three matrix blocks are therefore $N$, the displayed cross matrix,
+and $D$ times the displayed high matrix. The normalizer changes accordingly.
+[MixedReduction.lean](../../../lean/Conjectures/Schrijver/MixedReduction.lean)
+reduces the graph argument to a local certificate.
+[Mixed.lean](../../../lean/Conjectures/Schrijver/Mixed.lean) completes it:
+`SchrijverEulerianOrientations.degree_eight` proves Theorem 1, including
+the characterization of equality.
+
+The local checks are organized as follows.
+
+* `Mix.Rec` keeps the actual pin multiplicities. At low vertices the
+  four-color pins are folded into the companion list. We use its exact
+  potential until the first five-color pin. The other prices are dyadic.
+  `Mix.enclose` brackets the exact roots by powering back; when both lists
+  are exact the proof uses the companion lemma directly.
+* [MixData.lean](../../../lean/Conjectures/Schrijver/MixData.lean) is a
+  binary-search table, not a graph enumeration. `Mix.idx` takes the smaller
+  fingerprint under reflection: divide each coordinate by the maximum,
+  round down on the $10^{-28}$ grid, take the dot product of the integer
+  numerators with $(11,197,3119,47303,902321)$, and reduce modulo
+  $1000000007$. The four-color vector is padded by a final zero. No
+  collision-freedom or completeness of the table is assumed: prices
+  obtained this way must satisfy every required inequality.
+  The scale is $2^{96}$, so a free entry of the JSON table is multiplied
+  by $2^{38}$. For a low list coinciding with a companion field after a
+  five-color pin we instead round the normalized root up after multiplying
+  it by $2^{96}+100000b$ at residual degree $b$.
+* `Mix.sum_bound` bounds ratios on a $2^{90}$ grid, with their rounding
+  directions and operand bounds checked in Lean. On the high grid a
+  four-color pin at angle zero is proportional to a five-color pin at
+  angle zero; [Short.lean](../../../lean/Conjectures/Schrijver/Short.lean)
+  proves the cancellation of this scalar. For each new pin,
+  `Mix.childVec_eq` and `Mix.nextUp_eq` prove that multiplying the current
+  field by one interaction row gives exactly the same vector and upper
+  price as recomputing from the updated record.
+* [Reflection.lean](../../../lean/Conjectures/Schrijver/Reflection.lean)
+  proves that reflecting the two palettes simultaneously preserves
+  the operand bounds and local comparisons. We keep targets for which
+  `Mix.score` is no larger than the score of the reflected record, and
+  keep **all** sources in each relevant degree layer. A tie costs extra
+  tests but loses no cases. Among the 8,529 records in the shortened
+  positive-degree lists this leaves 4,444 targets, counting pin records
+  rather than distinct fields. Pairs of exact low lists still use the
+  companion lemma.
+* `Mix.close` assembles 20 batches of at most 600 targets. Each comparison
+  uses guard bits to test up to 600 sources at once. The largest source
+  layer is split into three groups of blocks for separate kernel
+  reductions. The integer checks import only the records and price table
+  through [Mix.lean](../../../lean/Conjectures/Schrijver/Mix.lean);
+  [Blocks.lean](../../../lean/Conjectures/Schrijver/Blocks.lean) connects
+  them to the analytic proof. The repeated-pin discount is checked for
+  **all** targets below degree eight. `Mix.cert` turns these tests into
+  the local inequalities consumed by the graph proof.

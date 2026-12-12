@@ -10,7 +10,7 @@ theorem bootstrap_band {ι α : Type*} (s : Finset ι) (U : Finset α) (j : α) 
     (μ Y : ι → ℝ) (x : α → ℝ) (b : Band)
     (hrw : b = row1 ∨ b = row2 ∨ b = row3 ∨ b = row4)
     (p v w g R h A bad t m vp vn : ℝ)
-    (hp : 0 < p) (hp' : p ≤ b.P) (hv : 1-b.P ≤ v) (hR : R < b.r)
+    (hp : 0 < p) (hp' : p ≤ b.P) (hv : 1-b.P < v) (hR : R ≤ b.r)
     (hw : 0 ≤ w) (hw' : w ≤ b.W) (hw'' : w ≤ 1/6)
     (hg : b.gLo ≤ g) (hg' : g ≤ b.gHi) (hh : 0 ≤ h)
     (hA : A^2 ≤ 1) (hmin : x j = -h)
@@ -33,8 +33,8 @@ theorem bootstrap_band {ι α : Type*} (s : Finset ι) (U : Finset α) (j : α) 
     hbad hbad' hb.beta_pos hb.beta_lt hb.r_le rfl hb.y_nonneg rfl hgap hb.mono_mix
     hb.strict_mix hb.y_lt mix
   have hpos := positive_cap A b.D p b.P v bad b.beta hb.D_nonneg hb.beta_pos
-    hforce.le hbad' hp.le hp' hP hv hA hvar hb.D_cap
-  have hneg := negative_cap h b.H p b.P v b.r m vp vn hh hb.H_pos.le hp hP hv
+    hforce.le hbad' hp.le hp' hP hv.le hA hvar hb.D_cap
+  have hneg := negative_cap h b.H p b.P v b.r m vp vn hh hb.H_pos.le hp hP hv.le
     hb.r_pos hm hcs hn htot hb.H_cap
   obtain ⟨c,hc,hl,hr⟩ := hCells h hh hneg
   let S₃ := ∑ i ∈ U, (x i)^3
@@ -50,11 +50,11 @@ theorem bootstrap_band {ι α : Type*} (s : Finset ι) (U : Finset α) (j : α) 
   have hcoef : 0 < (1-b.P)*c.coef := mul_pos (sub_pos.mpr hP) hc0
   have H : b.r/((1-b.P)*c.coef) ≤ c.I-(B+c.lam*g*S₃) := by linarith only [hscore]
   have HI := (div_le_iff₀ hcoef).mp H
-  have HI' : 0 ≤ c.I-(B+c.lam*g*S₃) :=
-    (div_nonneg hb.r_pos.le hcoef.le).trans H
+  have HI' : 0 < c.I-(B+c.lam*g*S₃) :=
+    (div_pos hb.r_pos hcoef).trans_le H
   have hminor := moment_minorant s μ Y c hc.z_pos hc.u_pos.le p v g B S₃ R hμ hp
     m₁ m₂ m₃ m₄ density
-  have hmon := mul_le_mul_of_nonneg_right hv (mul_nonneg hc0.le HI')
+  have hmon := mul_lt_mul_of_pos_right hv (mul_pos hc0 HI')
   nlinarith only [HI,hminor,hmon,hR]
 
 end ManickamMiklosSinghi.SevenK

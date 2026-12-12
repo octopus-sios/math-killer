@@ -106,3 +106,31 @@ python3 -I verify.py
 * **Clique sums.** Sum the monochromatic terms, then the two-color terms over the four unordered cyclically adjacent pairs. If $i$ is used $t$ times, its within-color contribution is $u(i)^t M_{ii}^{\binom{t}{2}}$; all cross factors for adjacent colors are one. The multiplicity of a two-color term on $s$ vertices is $\binom{s}{t}$ for $1\le t<s$.
 * **Comparison.** Each potential is a positive integer root of a nonnegative integer, meaning it has the form $A^{1/j}$ with integer $j\ge1$. Take a common multiple $m'$ of the root indices in (1). Divide by the positive right-hand side: the left side becomes a sum of four roots $(N_x/B)^{1/m'}$ with integer numerators and denominator. The checker brackets each root between consecutive multiples of $2^{-24}$ by integer powering and binary search. If the resulting sum interval contains one, it extracts and checks exact rational roots of the reduced fractions; an unresolved comparison is an error, never a pass. As a mutation test it replaces $\beta_3=1/3$ by $1/4$; this **reverses** (1) for $a=4$, $u=L_4$, $b=3$, $v=(1,0,1,0)$.
 * **Clique benchmarks.** Independently of the spin model, the verifier counts labeled tournaments: choose the outneighbors of the first vertex and recurse on the remaining required outdegrees. It obtains $\varepsilon(K_1),\varepsilon(K_3),\varepsilon(K_5),\varepsilon(K_7)=1,2,24,2640$, respectively, and checks $h_s(L_{s-1})=4^s\varepsilon(K_s)$ in each case.
+
+## Lean verification scope
+
+The theorem `SchrijverEulerianOrientations.degree_six` in
+[Six.lean](../../lean/Conjectures/Schrijver/Six.lean) proves the full theorem
+above, including equality. Its input is a symmetric, irreflexive adjacency
+relation on a finite linearly ordered type and a finite vertex set. The order
+only selects one representative of each unordered edge. `Graph.count` counts
+bit assignments to those edges with equal outgoing and incoming counts.
+`Graph.Sharp` states the per-vertex product bound and equality iff adjacency
+is transitive on distinct endpoints (equivalently, every component is complete).
+
+* `Hex.tournament` proves that the integers in `tour` count balanced
+  tournaments through order eleven. This independent clique calculation
+  uses **six** phases, so even signed imbalance ten cannot alias to zero.
+  `Graph.Separate.count` proves multiplicativity; `Graph.sharp_induction`
+  peels clique components before any potentially lossy estimate.
+* `Graph.spin_moments` expands the phase sum over orientations, and
+  `Four.formula` specializes to the exact four-phase filter for degrees
+  through six. `Four.majorize` takes absolute values.
+* `local_inequality` covers all unnormalized four-color lists including zero.
+  Integer powers with exponent 420 certify rational shares for the 9,738
+  local comparisons. `Four.strictRows` checks both strict cases on a
+  denominator-100 grid. `System.bound` proves the deletion induction and
+  `Four.strict_graph` rules out equality outside clique components.
+
+These graph-level four-phase conclusions do not rely on the higher-degree
+certificates in the [extension](degree-eight/PROOF.md).

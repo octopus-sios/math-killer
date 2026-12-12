@@ -8,11 +8,11 @@ This package establishes three independent breakthroughs across the universal li
 
 | Pillar | Result Established | Prior Published Baseline (as of Nov 2026) | Verification Tier |
 | :--- | :--- | :--- | :--- |
-| **I. Universal Linear MMS** | $g(n, k) = \binom{n-1}{k-1}$ for **all** $n \ge 7k$, $k \ge 1$ (no finite $k$ cutoff, no divisibility or support restriction), plus equality characterization (top star) and a 10-line elementary backup for $n \ge 3k^2$. | Linear: $n > 10^{46} k$ ([Pokrovskiy, JCTA 2015 / arXiv:1308.2176](https://arxiv.org/abs/1308.2176)). Quadratic: $n \ge 8k^2$ ([Chowdhury–Sarkis–Shahriari, arXiv:1403.1844v4](https://arxiv.org/abs/1403.1844)). | **Unconditional Lean 4 `v4.35.0` kernel-verified** (`ManickamMiklosSinghi.mms_seven_k`, 29 `SevenK*` modules, zero `sorry`, standard axioms only) + independent exact rational replay (`verify_universal.py`, `<0.3s`, zero floats); equality characterization and $n \ge 3k^2$ backup proved analytically in Sections 1.5–1.6. |
-| **II. Milojević–Sudakov Conjectures 1 & 3 (June 2026)** | **Complete resolution** of Conjecture 1 (`conj:prob`): for all $w_i \ge 0$, $\sum w_i = 1$, independent $v_i \sim \mathrm{Ber}(p)$, $\Pr\!\left(\sum w_i v_i \ge p\right) \ge p$ for **all** $p \in [0, 1/3]$; Milojević–Sudakov give counterexamples immediately above this interval. The bound has strict surplus $\Pr(X > p) > p$ whenever $p \in (0, 1/3)$ and $\max_i w_i \le p$. **Complete resolution** of Conjecture 3 (`q:MMS_variant`): bounded-support restricted MMS holds for all $\varepsilon > 0$, $C > 0$, and $n \ge \max((3+\varepsilon)k, n_0(C,\varepsilon))$. | $p \le 10^{-46}$ and $c = 10^{46}$ ([Milojević–Sudakov, June 2026, arXiv:2606.30287v1](https://arxiv.org/abs/2606.30287), via Pokrovskiy 2015). | $[0, 1/7]$ and all unit fractions $p = 1/q$ (including endpoint $p = 1/3$) **100% Lean 4 kernel-verified** (`BernoulliOneSeventh.lean`); $[1/7, 1/3)$ certified by zero-float integer / `int128` replay (`bernoulli_constants.py`, `bernoulli_extension.py` + `prefix.cpp`, `~41s`). |
-| **III. Exact $k = 8$ Frontier** | Sharp lower bound $f(8) \ge 26$ via $(3^{22}, (-22)^3)$ ($319{,}770 < \binom{24}{7} = 346{,}104$); exact rational Farkas certificates for $g(18,8)=12{,}870$, $g(28,8)=888{,}030$, $g(30,8)=1{,}560{,}780$, $g(32,8)=2{,}629{,}575$; new sign-stratified spectral (`SPEC1`) certificate for **$g(33,8) = \binom{32}{7} = 3{,}365{,}856$** (propagating to all $n \equiv 1 \pmod 8$, $n \ge 33$). | $k \le 7$ settled by [Hartke–Stolee (EJC 2014 / arXiv:1302.3636)](https://arxiv.org/abs/1302.3636); even $n \ge 28$ at $k=8$ proved in [Džavoronok (arXiv:2605.22708v2)](https://arxiv.org/abs/2605.22708), Prop. 4.4. First odd base $n=33$ for $k=8$ newly certified here. | `f(8) >= 26`, Chowdhury step, and Farkas tree soundness **Lean 4 kernel-verified** (`Foundation.lean`); all 5 exact $k=8$ certificates replayed in `<0.7s` (zero floats) by `verify_cert.py` and `cover_exact.py`. |
+| **I. Universal Linear MMS** | $g(n, k) = \binom{n-1}{k-1}$ for **all** $n \ge 7k$, $k \ge 1$ (no finite $k$ cutoff, no divisibility or support restriction), plus equality characterization (top star) and a 10-line elementary backup for $n \ge 3k^2$. | Linear: $n > 10^{46} k$ ([Pokrovskiy, JCTA 2015 / arXiv:1308.2176](https://arxiv.org/abs/1308.2176)). Quadratic: $n \ge 8k^2$ ([Chowdhury–Sarkis–Shahriari, arXiv:1403.1844v4](https://arxiv.org/abs/1403.1844)). | **Unconditional Lean 4 `v4.35.0` kernel-verified** (`ManickamMiklosSinghi.mms_seven_k`, 29 `SevenK*` modules, zero `sorry`, standard axioms only) + independent exact rational replay (`verify_universal.py`, `<0.3s`, zero floats); attainment, equality characterization and the independent quadratic backup in Sections 1.6–1.7 are also proved in Lean. |
+| **II. Milojević–Sudakov Conjectures 1 & 3 (June 2026)** | **Complete resolution** of Conjecture 1 (`conj:prob`): for all $w_i \ge 0$, $\sum w_i = 1$, independent $v_i \sim \mathrm{Ber}(p)$, $\Pr\!\left(\sum w_i v_i \ge p\right) \ge p$ for **all** $p \in [0, 1/3]$; Milojević–Sudakov give counterexamples immediately above this interval. The bound has strict surplus $\Pr(X > p) > p$ whenever $p \in (0, 1/3)$ and $\max_i w_i \le p$. **Complete resolution** of Conjecture 3 (`q:MMS_variant`): bounded-support restricted MMS holds for all $\varepsilon > 0$, $C > 0$, and $n \ge \max((3+\varepsilon)k, n_0(C,\varepsilon))$. | $p \le 10^{-46}$ and $c = 10^{46}$ ([Milojević–Sudakov, June 2026, arXiv:2606.30287v1](https://arxiv.org/abs/2606.30287), via Pokrovskiy 2015). | **Unconditional Lean 4 kernel proofs** of both conjectures, including strict capped surplus and the transfer to restricted MMS (`MilojevicSudakov.lean`, Sections 2.5–2.8). Separate zero-float integer / `int128` replay for $[1/7,1/3)$ (`bernoulli_constants.py`, `bernoulli_extension.py` + `prefix.cpp`, `~41s`). |
+| **III. Exact $k = 8$ Frontier** | Sharp lower bound $f(8) \ge 26$ via $(3^{22}, (-22)^3)$ ($319{,}770 < \binom{24}{7} = 346{,}104$); exact rational Farkas certificates for $g(18,8)=12{,}870$, $g(28,8)=888{,}030$, $g(30,8)=1{,}560{,}780$, $g(32,8)=2{,}629{,}575$; new sign-stratified spectral (`SPEC1`) certificate for **$g(33,8) = \binom{32}{7} = 3{,}365{,}856$** (propagating to all $n \equiv 1 \pmod 8$, $n \ge 33$). | $k \le 7$ settled by [Hartke–Stolee (EJC 2014 / arXiv:1302.3636)](https://arxiv.org/abs/1302.3636); even $n \ge 28$ at $k=8$ proved in [Džavoronok (arXiv:2605.22708v2)](https://arxiv.org/abs/2605.22708), Prop. 4.4. First odd base $n=33$ for $k=8$ newly certified here. | `f(8) >= 26`, Chowdhury step, and Farkas tree soundness **Lean 4 kernel-verified** (`Foundation.lean`); all five exact minima also proved in Lean; all 5 exact $k=8$ certificates replayed in `<0.7s` (zero floats) by `verify_cert.py` and `cover_exact.py`. |
 
-**Scope honesty & frontier note (2026-12-12).** Pillar I proves $n \ge 7k$ unconditionally in Lean 4 (it does **not** claim $n \ge 4k$ inside this proof). Following this November 28, 2026 package, three external preprints reported proofs covering the full $n \ge 4k$ range of the Manickam–Miklós–Singhi conjecture: Fan–Chen ([arXiv:2611.41040](https://arxiv.org/pdf/2611.41040), November 30, 2026, Theorems 1.1–1.2), Iarovikova–Kupavskii–Tian ([arXiv:2612.08455](https://arxiv.org/abs/2612.08455), December 5, 2026), and Wen–Lv ([arXiv:2612.12625](https://arxiv.org/pdf/2612.12625), December 6, 2026, Theorems 1.1–1.2). These are external preprint reports (not audited or formalized here); their $n \ge 4k$ statement covers $n \ge 32$ at $k = 8$ (including $n = 33, k = 8$), while leaving the exact eventual threshold $f(8)$ and the weighted Bernoulli exceedance conjecture distinct. Within our self-contained certificates for Pillar III, our bases $n \in \{28, 30, 32, 33\}$ close $n \equiv 0, 1, 4, 6 \pmod 8$ for $n \ge 28$ (with $n \in \{34, 42, 50\}$ also covered by [Džavoronok, arXiv:2605.22708v2](https://arxiv.org/abs/2605.22708), Prop. 4.4). Pillar II resolves both Conjecture 1 (for positive normalized weights $w_i \ge 0, \sum w_i = 1$, via Lean 4 on $[0, 1/7]$ plus unit fractions including $p = 1/3$, and exact zero-float computation plus prose compactness for $1/7 \le p < 1/3$) and Conjecture 3 of Milojević–Sudakov over their full domains.
+**Scope honesty & frontier note (2026-12-12).** Pillar I proves $n \ge 7k$ unconditionally in Lean 4 (including equality characterization and an independent $n \ge 3k^2$ backup; it does **not** claim $n \ge 4k$ inside this proof). Following this November 28, 2026 package, three external preprints reported proofs covering the full $n \ge 4k$ range of the Manickam–Miklós–Singhi conjecture: Fan–Chen ([arXiv:2611.41040](https://arxiv.org/pdf/2611.41040), November 30, 2026, Theorems 1.1–1.2), Iarovikova–Kupavskii–Tian ([arXiv:2612.08455](https://arxiv.org/abs/2612.08455), December 5, 2026), and Wen–Lv ([arXiv:2612.12625](https://arxiv.org/pdf/2612.12625), December 6, 2026, Theorems 1.1–1.2). These are external preprint reports (not audited or formalized here); their $n \ge 4k$ statement covers $n \ge 32$ at $k = 8$ (including $n = 33, k = 8$), while leaving the exact eventual threshold $f(8)$ and the weighted Bernoulli exceedance conjecture distinct. Within our self-contained Lean 4 proofs for Pillar III, our star bases $n \in \{28, 30, 32, 33\}$ close $n \equiv 0, 1, 4, 6 \pmod 8$ for $n \ge 28$ (with $n \in \{34, 42, 50\}$ also covered by [Džavoronok, arXiv:2605.22708v2](https://arxiv.org/abs/2605.22708), Prop. 4.4). Pillar II **completely resolves** both Conjecture 1 (for positive normalized weights $w_i \ge 0, \sum w_i = 1$ over all of $[0, 1/3]$, including strict capped surplus) and Conjecture 3 of Milojević–Sudakov unconditionally in Lean 4 (`MilojevicSudakov.lean`, 446 kernel-checked boxes); the independent Python/C++ replay scripts (`verify.py`) remain separate supplementary checks outside Lean.
 
 ---
 
@@ -278,7 +278,7 @@ $$
 
 **Comparison with prior work.** The unit-fraction case is due to [Alon–Emek–Feldman–Tennenholtz (2013)](https://doi.org/10.1137/110858021), in the remark after Lemma 4.3 of *Adversarial Leakage in Games*. Milojević–Sudakov cite their coloring coupling. Lemma II.3 formalizes this argument in Lean 4; the formal statement also allows signed real weights summing to one.
 
-[Barritz (29 October 2026), Theorem 1](https://doi.org/10.5281/zenodo.23779015) states a candidate computer-assisted bound $\Pr(X \ge p) \ge p + 3/256$ for at most seven positive weights summing to one, all strictly below $p$, and $0 < p \le 1/3$. The preprint states that $3/256$ is the sharp uniform infimum of the surplus for each fixed support size from four through seven. This is a quantitative bound for the non-strict event in a bounded-support regime; our result has no support cap and gives $\Pr(X > p) > p$ for $0 < p < 1/3$ when $\max_i w_i \le p$, without asserting a fixed positive surplus. Our arbitrary-support bound for $\Pr(X \ge p)$ on $[0,1/7]$ is formalized in Lean, as is strict surplus under the weight cap on $(0,1/7]$; the extension for $1/7 \le p < 1/3$ uses exact computation, and the endpoint $p = 1/3$ is covered by Lemma II.3.
+[Barritz (29 October 2026), Theorem 1](https://doi.org/10.5281/zenodo.23779015) states a candidate computer-assisted bound $\Pr(X \ge p) \ge p + 3/256$ for at most seven positive weights summing to one, all strictly below $p$, and $0 < p \le 1/3$. The preprint states that $3/256$ is the sharp uniform infimum of the surplus for each fixed support size from four through seven. This is a quantitative bound for the non-strict event in a bounded-support regime; our result has no support cap and gives $\Pr(X > p) > p$ for $0 < p < 1/3$ when $\max_i w_i \le p$, without asserting a fixed positive surplus. The formal proof covers the full range: Lemma II.3 handles the right endpoint, and Sections 2.6–2.8 give a proof of the strict bound independent of the exact computation of Section 2.4.
 
 ### 2.1 Exact Unit-Fraction Coloring Proof (Including Endpoint $p = 1/3$)
 
@@ -380,6 +380,163 @@ Summing over strictly winning patterns $E$ gives $\Pr(Y^{(t)} \ge 0) > p_t = k_t
 
 ---
 
+### 2.6 Additional Lean results: bias descent, ties, and seven coordinates
+
+The full analytic and computational argument above is separate from the following kernel-checked results. Call a bias *capped* in dimension $m$ if all nonnegative $m$-tuples of total one with each weight at most that bias satisfy the strict surplus in Theorem II.1(2).
+
+**Bias descent.** If $r=p/(1-p)\le 1$ is capped, so is $p>0$. Use the disjoint coupling of Section 2.2 on the **whole** vector. When $A$ does not win strictly, the remaining mass $M$ satisfies $M\ge1-p$; dividing the remaining weights by $M$ leaves a vector capped at $r$. Its strict wins imply strict wins for $B$, since $rM\ge p$. Hence the common strict win probability $z$ satisfies $z>r(1-z)$ (the empty configuration has positive probability), giving $z>p$. Thus the only bias band needed in addition to the earlier bounds is $[1/4,1/3)$.
+
+**Strictness at $1/4$.** Retain coordinates by a fair coin, then take a fair sample of the retained set. Each site is selected independently with probability $1/4$. Pair each retained set with its complement. If one side has total greater than $1/2$, the conditional probability of collecting more than $1/4$ on that side is at least $1/2$ by complementing the second sample. When the side is the full set this inequality is strict: the first partial sum exceeding $1/4$ is at most $1/2$ by the cap, so both that subset and its complement win. If both sides have total $1/2$, each has conditional win probability at least $1/4$: toggling a positive coordinate shows that the probability of equality is at most $1/2$, and the two strict tails are equal. Averaging proves strict surplus. Descent gives all unit fractions $1/q$ with $q\ge4$.
+
+**Seven-coordinate test.** Let $1/4\le p<1/3$. Among arbitrarily many nonnegative weights capped at $p$, take seven with total $H>3p$. Suppose also $H\ge 9/10$ or $p\ge9/35$. Then even these seven coordinates alone give strict surplus. In particular this covers $m\le7$ by padding with zeros, and descent extends that case to all $0<p<1/3$.
+
+Here are the details of the small certificate. Order the seven weights decreasingly, number them $0,\ldots,6$, and write a string of indices for their sum. Call a string winning if its sum exceeds $p$. If the strict win probability is at most $p$, the following pairs of strings cannot both be winning:
+
+$$
+(23,23),\ (13,04),\ (13,156),\ (06,145),\ (06,235),\ (05,245),\ (12,246),\ (03,246),\ (01,356).
+$$
+
+Indeed each winning string forces every pattern whose first indices are coordinatewise at most the corresponding indices of the string. Count the union of the two forced families on each slice $j$, using the initial-ideal recursion of Section 3.5 with free trailing coordinates. If $c_j$ is that count and $r=p/(1-p)$, it suffices to check $\sum c_j r^j>r(1+r)^6$. Module `SmallRows` gives all counts and the polynomial tests: divide the difference by $r$; the resulting polynomial is positive at $1/3$, has nonnegative derivative there and nonnegative coefficients from degree two up. The same test for $(456,456)$ holds for $r\ge9/26$.
+
+Consequently $23$ loses. If $13$ wins then $04,23,156$ all lose, contradicting $H>3p$. Similarly a win for $06$ forces losses for $0,145,235$ (repeating $5$ in place of $6$ only increases the sum). A win for $05$ forces losses for $06,245,13$. A win for either $12$ or $03$ forces losses for $05,13,246$. Finally a win for $01$ forces losses for $03,12,356$, repeating $3$ in place of $4$. Thus $01$ loses, giving $H\le7p/2$, so $p\ge9/35$ and $r\ge9/26$. But $456$ must win because $01,23$ lose. This contradicts the last polynomial test.
+
+The seven-site test alone need not apply to a diffuse vector. The next estimates address that case and two other regimes.
+
+### 2.7 Dimension-independent Lean bounds for the remaining bias band
+
+Write $q=1-p$, $Z=\sum_i w_i(v_i-p)$ and $\sigma^2=pq\sum_i w_i^2$. The following proofs are independent of the analytic comparison and computation in Section 2.4.
+
+**Finite differences.** For $0<p\le 1/3$, if every $w_i\le 7\sigma/10$ and $\sigma>0$, then $\Pr(Z>0)>p$. In fact, for $1/4\le p\le 1/3$ we have
+
+$$
+\Pr(Z>t\sigma)>p-17t/50,\qquad -3/4\le t\le 1/3.
+$$
+
+To see this, standardize to $\sigma=1$. Suppose $F,G$ satisfy
+
+$$
+F(x+h)-F(x)>h(qG(x)+pG(x+h)),\qquad 0<h\le 7/10.
+$$
+
+Condition on all coordinates but one with weight $h$. If the two values of $Z$ are $x,x+h$, the conditional expectation of $h(v_i-p)F(Z)$ equals $pqh(F(x+h)-F(x))$. Summing gives $\mathbb E[ZF(Z)]>\mathbb E[G(Z)]$. Take $C=p-17t/50$ and $G(x)=C-\mathbf 1_{x>t}+xF(x)$, with
+
+$$
+F(x)=
+\begin{cases}
+C(16/5-x)/(x^2-14x/5+5/2),& x\le t,\\
+(1-C)(x+9/5)/(x^2+9x/5+3/2),& x>t .
+\end{cases}
+$$
+
+The rational test is verified by clearing positive denominators. For a crossing $x\le t<x+h$, replace each occurrence of $x$ on the left branch by $t$ and of $x+h$ on the right branch by $t+7/10$ in the bound on the difference. More precisely, writing $A(x)$ and $B(x)$ for the respective rational factors, bound $(1+qhx)A(x)$ from above by $(1+qht)A(t)$ and $(1-ph(x+h))B(x+h)$ from below by $(1-ph(t+7/10))B(t+7/10)$. The resulting lower bound is weakest at $p=1/3$ and affine in $h$, leaving just two univariate polynomial inequalities. The unshifted $t=0$ test works also for $0<p<1/4$.
+
+Consequently, if one weight $a$ is at most the standard deviation $s$ of all other summands and every other weight is at most $7s/10$, condition on that bit. The two thresholds $pa/s,-qa/s$ are in the stated interval and average to zero, so strict surplus follows.
+
+**A large distinguished weight.** Suppose $1/4\le p\le 1/3$, the weights are nonnegative of sum one, and $0<a\le p$ is a weight with $a\ge 11s/2$. Measure all weights in units of $a$ and write $Y$ for the centered sum on the other coordinates, with variance $V=(s/a)^2$. Put $L=\Pr(Y\le -q)$, $H=\Pr(Y>p)$ and $r=p/q$. Failure of strict surplus requires $H\le rL$; if $L=0$, selecting all the remaining sites shows $H>0$.
+
+For $L>0$, take the indicators $f,g$ of those two events. Let $Tg$ be the conditional probability of the second event on sampling the unselected coordinates at bias $r$. On the first event the centered threshold for that sample is nonpositive, with some weight left. By the quartic moment bound of Section 2.3 and the nonpositive fourth cumulant for $1/3\le r\le 1/2$, we have $Tg>23/150$ there. Also $\mathbb E[(Tg)^4]\le (\mathbb E[g^2])^2$ by tensorizing the scalar inequality
+
+$$
+q((1-r)b+rc)^4+pb^4\le(qb^2+pc^2)^2.
+$$
+
+Two applications of Cauchy–Schwarz give $(23L/150)^4\le(\mathbb E[fTg])^4\le L^3H^2$, hence $(23/150)^4\le r^2L$. But $\mathbb E[(Y_-)^{2k}]\le (2k-1)!!\,V^k$ for every $k\ge1$: use the non-strict finite-difference comparison with $F(x)=(x_-)^{2k-1}$, $G(x)=-(2k-1)(x_-)^{2k-2}$, where $x_-=\max(-x,0)$. The trapezoid inequality and $q\ge p$ give the test, so the moments obey the Gaussian upper recurrence. Taking $k=6$ yields $L\le10395(9/121)^6<1/500$, a contradiction.
+
+**An arbitrary single exception.** One can remove the condition $a\le s$ in the shifted result if $a\le p$ in the original units. The small and large cases are done, so work now in units of $s$ with exceptional weight $3b\in[1,11/2]$. It suffices to show positivity of the expectation of
+
+$$
+D(x)=q\mathbf 1_{x>3pb}-p\mathbf 1_{x\le -3qb}
+$$
+
+on the centered residual sum. Use the same comparison with $G(x)=xF(x)-D(x)$ and
+
+$$
+F(x)=
+\begin{cases}
+p A(x),&x\le-3qb,\\
+c J(x),&-3qb<x\le3pb,\\
+q B(x),&x>3pb,
+\end{cases}
+\qquad
+J(x)=
+\begin{cases}
+(1+x^2/4)^2,&x\le 0,\\
+(1-x^2/6)^{-3},&x>0.
+\end{cases}
+$$
+
+Here $A,B$ are the rational factors above, and $c=(2/3)B(b+7/10)(1-b^2/6)^3/(1+7b/15)$. Within the middle interval, setting $y=x+h$ and $d=(y^2-x^2)/4$ gives $(1+d)J(x)\le(1-d)J(y)$ by clearing denominators. This suffices since
+
+$$
+(1-phy)(1+d)-(1+qhx)(1-d)
+=\frac{h^2}{8}\left((1-2p)(4+(x+y)^2)-h(x+y)\right)>0.
+$$
+
+No allowed step can cross both thresholds. At the upper crossing the choice of $c$ ensures $c(1+qhx)J(x)\le (2/3)B(b+7/10)$, strictly below $q(B(y)+ph(1-yB(y)))$. At the lower crossing the needed comparison follows from
+
+$$
+\frac13 A(-2b)+\frac7{45}(1-2b A(-2b)) <
+\frac{99}{100} c\left(1+(2b-7/10)^2/4\right)^2.
+$$
+
+The cleared polynomial has degree 13. After setting $t=(b-1/3)\cdot 2/3$ it is a positive constant plus a nonnegative linear combination of $t^j(1-t)^{13-j}$ for $0\le j\le 13$, as checked by an exact ring identity in `SteinMargin.lean`.
+
+**Reduction to several peaks.** In addition to the restrictions after Section 2.6, a remaining instance must have largest weight $a>7\sigma/10$ with $a<11s/2$, and a second weight exceeding $7s/10$. We now handle this regime without using Section 2.4.
+
+### 2.8 Closing the last band by three exposures and quadratic ramps
+
+Here is a second proof of the remaining Bernoulli bound. It needs neither a normal approximation nor a table of probability estimates.
+
+**Reduction.** Fix $1/4<p<1/3$. In a least-dimensional failure of capped strict surplus, expose the three largest weights $a\ge b\ge c$. There are at least four positive weights because each is at most $p$. Put $q=1-p$. Measure all weights in units of the standard deviation of the centered sum $Y$ on the unexposed coordinates. Write
+
+$$
+F(x)=\Pr(Y>x),\quad L(x)=1-F(-x),\quad r=p/q,\quad t=p(a+b+c),\quad d=a-t.
+$$
+
+Thus $t=r(d+b+c)$, $3d\ge b-c$, and $t-b\le rd$. Minimality gives
+
+$$
+F(0)\ge p,\qquad q F(pz)+p F(pz-z)\ge p\quad(z\ge0).
+$$
+
+Indeed, append one coordinate of weight $z$ to the residual vector. Both with and without this coordinate the dimension is smaller; normalize the weights to sum one. If a weight exceeds $p$, its hit alone suffices. In particular $F(t-b)\ge rL(d)$, by taking $z=d/q$ and using monotonicity.
+
+We can assume $d<33/8$. Otherwise even if both $b,c$ miss, a loss given that $a$ hits requires $Y\le-33/8$. The negative moment estimate in Section 2.7 gives probability below $1/500$; apply the same mask argument there to the **entire** residual after deleting just $a$. Also $b>7/10$ by the single-exception result (the standard deviation after deleting $a$ is at least one).
+
+Here are details justifying the further cutoff $b<8$. Suppose $b\ge8$. Put $S=F(-d)+F(t-b)+F(t-c)$. We have $F(-d)\ge p$, $qS\ge p+(1-2p)F(-d)$, and $F(-d)+F(t-b)\ge2p$. By Cantelli, $F(-u)\ge u^2/(1+u^2)$ for $u\ge0$. It suffices to find $z$ with
+
+$$
+qS>1-2p+pz,\qquad L(b+c-t)+L(d+c)+L(d+b)+L(d+b+c)/2\le z.
+$$
+
+This follows by summing the probabilities of single, double and triple hits and using $r\le1/2$.
+- If $d\le3/2$, take $z=1/10$. The four margins are at least $5,5,8,8$ respectively, using $2t\le d+b+c$ and $b-c\le3d$. For $t\le c$ use $S\ge3p$; for $p\ge31/100$ use $S\ge2p$. Otherwise $qd\ge(1-3p)b$ since $t>c$ and $a\ge b$. Thus $d\ge8/7$ for $p\le3/10$, and $d\ge4/5$ for $3/10<p<31/100$. Substitution in the bound on $qS$ proves the claim.
+- If $d>3/2$, take $z=3/8$. The four margins are at least $31/16,8/3,8,8$ respectively (use $d<33/8$ for the first). Apply Cantelli and $F(-d)\ge9/13$.
+
+**A single box.** Divide the strict surplus by $pq^2$. The exact expression is
+
+$$
+F(t)/r+F(t-b)+F(t-c)+rF(t-b-c)
+-L(d)-rL(d+b)-rL(d+c)-r^2L(d+b+c).
+$$
+
+Take a box for $(d,b,c,r)$, with odds interval $[x,y]\subseteq[1/3,1/2]$. Replace $1/r$ by $4-4y$ (use $(1-2r)^2\ge0$), the positive coefficient $r$ by $x$, and the negative coefficients $-r,-r^2$ by $-y,-y^2$. Subtract $s(F(t-b)-xL(d))$ for some $0\le s\le1$. This gives a lower bound still having **nonnegative** coefficients on all eight $F$ terms. Move every threshold up to its box upper bound, using $t=r(d+b+c)$ before taking endpoints. For $t-b$ also use $rd$ and for $t-c$ also use $2d$ (the three single-hit thresholds sum to a negative number). Finally subtract $u(F(-l)-2x/3)$ with $u\ge0$, $l$ the box lower endpoint of $d$: this is allowed by $l\ge0$ and $p\ge2x/3$.
+
+**Ramps.** Write $R_k(v)=\min(k,\max(0,v))$, $J_k(v)=k\max(0,v-k)$. Each of the following functions has nonpositive expectation at $z=Y$:
+
+$$
+z J_k(z-T)-R_k(z-T)\quad(k\ge qc),\qquad
+-z J_k(T-z)-R_k(T-z)\quad(k\ge pc).
+$$
+
+For the first cost, if $0\le h\le c$ then $J_k(v+h)-J_k(v)\le h(qR_k(v)+pR_k(v+h))$. Only a crossing of $k$ needs checking: use $R_k(v)\ge v$ for $v\le k$ and $(k-qh)(k-v)\ge0$. Apply the finite-difference identity in Section 2.7 with reversed inequality and variance one. For the second, reflect and exchange $p,q$.
+
+**Integer sweep.** Replace each $F$ in the box lower bound by its strict threshold indicator at $z$. Add multiples of $z,z^2-1$ and nonnegative multiples of the ramp costs. If this function is strictly positive everywhere, so is the surplus. For each of 446 closed boxes, the multipliers are given in `TripleRows.lean`. The binary tree subdivides the initial box $[0,33/8]\times[134/192,8]\times[0,8]\times[1/3,1/2]$; after each cut the bounds are tightened using $c\le b$ and $b-c\le3d$. Split locations are in units $1/192$. A leaf $(m,V,S,A,\text{list})$ uses drift coefficients $m/368640,V/368640$, $s=S/1920$, $u=A/640$. A list entry $(i,j)$ uses knot $i/36864$, multiplier $\lvert j\rvert/10000$, and the right cost of width $3f/4$ if $j\ge0$, otherwise the left cost of width $f/3$, where $f$ is the upper endpoint of $c$.
+
+The search used linear optimization at candidate knots and trial points, adding interior quadratic minima as needed, then rounding the coefficients and pruning the tree. None of the search algorithm or its arithmetic is needed for the proof. In Lean, `TriplePoly` sorts changes of the quadratic coefficients, testing positivity between consecutive changes and on both unbounded tails. It uses endpoint signs, derivative signs and the negative discriminant test, checking both sides of each discontinuity. The sweep works on integers after rescaling the argument by $36864$ and clearing denominators. `TripleCover` verifies coverage and `TripleRows.lean` supplies the split decisions and multipliers, checked by kernel reduction. This excludes the minimal failure. Bias descent and Section 2.5 now give Theorems II.1 and II.2.
+
+---
+
 ## Part III: Exact $k = 8$ Frontier — $f(8) \ge 26$, Farkas Closures, and Sharp $g(33, 8) = \binom{32}{7}$
 
 Recall $f(k) = \min\{N : g(n, k) = \binom{n-1}{k-1} \text{ for all } n \ge N\}$, known for $k \le 7$ since [Hartke–Stolee (2014)](https://arxiv.org/abs/1302.3636) ($f(7) = 23$).
@@ -393,9 +550,9 @@ g(x; 8) = \binom{22}{8} = 319{,}770 < 346{,}104 = \binom{24}{7}.
 $$
 
   This witness is verified both in Lean 4 (`Foundation.lean`: `not_mms_25_8`, `threshold_eight_ge`) and in `verify.py`.
-- **Chowdhury's step ($g(n+k, k) \ge g(n, k) + \binom{n-1}{k-1}$ when $g(n,k) = \binom{n-1}{k-1}$):** Adding $k$ elements preserves MMS (`Foundation.lean`: `mms_add_k`), so certifying a single base $n_0$ with $g(n_0, 8) = \binom{n_0-1}{7}$ resolves the entire congruence class $n = n_0 + 8s$ ($s \ge 0$).
+- **Chowdhury's step:** Adding $k$ elements preserves MMS (`Foundation.lean`: `mms_add_k`), so certifying a single base $n_0$ with $g(n_0, 8) = \binom{n_0-1}{7}$ resolves the entire congruence class $n = n_0 + 8s$ ($s \ge 0$).
 - **Exact Farkas / block-lift certificates (`verify_cert.py`):** Replaying exact rational LP duals and Gale-dominance branch-and-bound trees (`Foundation.lean` formalizes tree soundness in `mms_of_tree`) certifies:
-  - $g(18, 8) = 12{,}870$ (exact non-star minimum, $< \binom{17}{7} = 19{,}448$), and sharp star bases $g(28, 8) = \binom{27}{7} = 888{,}030$, $g(30, 8) = \binom{29}{7} = 1{,}560{,}780$, $g(32, 8) = \binom{31}{7} = 2{,}629{,}575$ (propagating via Chowdhury's step to all $n \equiv 0, 4, 6 \pmod 8$ with $n \ge 28$; cf. [Džavoronok, arXiv:2605.22708v2](https://arxiv.org/abs/2605.22708), Prop. 4.4 for all even $n \ge 28$).
+  - $g(18, 8) = 12{,}870$ (the zero-sum vector with sixteen entries $1$ and two entries $-8$ attains this: only the $\binom{16}{8}$ sets avoiding both negatives work; exact non-star minimum, $< \binom{17}{7} = 19{,}448$), and sharp star bases $g(28, 8) = \binom{27}{7} = 888{,}030$, $g(30, 8) = \binom{29}{7} = 1{,}560{,}780$, $g(32, 8) = \binom{31}{7} = 2{,}629{,}575$ (propagating via Chowdhury's step to all $n \equiv 0, 4, 6 \pmod 8$ with $n \ge 28$; cf. [Džavoronok, arXiv:2605.22708v2](https://arxiv.org/abs/2605.22708), Prop. 4.4 for all even $n \ge 28$).
 
 ### 3.2 Sign-Stratified Spectral Certificates (`SPEC1`) and Sharp $g(33, 8) = \binom{32}{7}$
 
@@ -426,6 +583,48 @@ $$
 
 ---
 
+### 3.3 Shorter linear certificate in Lean for $n=33$
+
+The Lean proof does not read the spectral data file. For each sign count $r$, take disjoint sets of prescribed profiles covering every nonnegative index exactly once, leaving at least one unused negative index. Uniform sampling without replacement in the two classes gives the same marginal probabilities $p_j$ as before. Hence the sum of those probabilities is at least one.
+
+For a strengthened row use just **one pair of equal profiles** $j,j$ with $33j \ge 8r$, so the larger mixing coefficient is $\rho=j/(r-j)$. Conditional on both sets failing, the remaining sets must give at least one success. Thus the sum of the remaining marginal probabilities is at least
+
+$$
+(1-p_j)^2-\rho p_j(1-p_j) \ge 1-2p_j+\rho(p_j-j/r).
+$$
+
+The second inequality discards $(1+\rho)(p_j-j/r)^2$. For the first, `ProfileMix` proves the product variance contraction by splitting total variance into the mean within-row variance and the variance of row means, and applying the one-slice bound to each part. Adding $2p_j$ gives a **linear** strengthening. The files `ProfileRows1`, `ProfileRows11`, and `ProfileRows20` list the rows per sign count; exact linear arithmetic gives the required bound on the weighted sum of the probabilities, counting the all-nonnegative stratum separately. For $r \ge 29$ that stratum suffices by itself. This avoids iterative cuts, rounding, and forests.
+
+---
+
+### 3.4 Direct proof of the non-star minimum at $(18,8)$
+
+This proof, formalized in `Eighteen*`, needs no search. Remove the two smallest entries, $-b \le -a$, leaving a set $U$ of sixteen indices. We may suppose $a>0$, else all $\binom{16}{8}=12870$ sets inside $U$ work. Write $A$ for the entries of $U$ larger than $a$ (keeping only eight if there are more), $B=U\setminus A$, $m=|A|$. The total on $U$ is at least $a+b$.
+
+A set has profile $j$ if it contains $j$ indices from $A$. Let $P_j,Q_j$ be the fractions of profile $j$ seven-sets in $U$ that give a nonnegative sum upon adjoining $-a,-b$, respectively. Since every entry of $U$ is at least $-a$, $P_j=1$ for $j\ge4$ whenever the profile is feasible. If $m=8$, just count the sets of profile at least four inside $U$ and the seven-sets of such profiles extended by $-a$: this gives $8885+5720>12870$.
+
+Suppose $m<8$. Among profile $j$ eight-sets $S$ in $U$ let $D_j$ be the fraction for which the **complement in $U$** is negative. Then $D_j\le P_j,Q_j$: for each such $S$, the sum on $S$ exceeds $a+b$. Delete a uniformly chosen member of $S\cap B$, worth at most $a$, and adjoin either removed entry. Starting from a uniform profile $j$ eight-set, the deletion produces a uniform profile $j$ seven-set. Hence, putting
+
+$$
+c_j=\binom mj\binom{16-m}{8-j},\qquad e_j=\binom mj\binom{16-m}{7-j},
+$$
+
+we need only $\sum_j c_jD_j\le\sum_j e_j(P_j+Q_j)$. For $m\le3$ this follows termwise from $c_j\le 2e_j$. For $m=6,7$ the surplus at $j=4$ is at least $2e_4-c_4$ (respectively $450,1470$), more than the total possible losses $\sum_{j>4}(c_j-2e_j)_+$ (respectively $205,385$).
+
+For $m=4,5$ the only possible loss is at $j=m$ and is at most $55$. In either case $P_3\ge1/8$: writing $L$ for the sum on $A$, a uniform three from $A$, four from $B$ sample, with $-a$ adjoined, has sum at most $C=L+(6-m)a>0$ and expectation at least
+
+$$
+\frac{3L}{m}+\frac{4(2a-L)}{16-m}-a \ge C/8
+$$
+
+by $L\ge ma$. Thus the gain at $j=3$ is at least $\min(e_3,2e_3-c_3)/8$, respectively $99$ and $247.5$. This proves the lower bound. Sixteen entries $1$ and two entries $-8$ give equality.
+
+### 3.5 Short certificate for $(15,4)$ and block lift to $(30,8)$
+
+For a decreasing zero-sum list, a nonnegative four-set forces the entire coordinatewise initial ideal below it to be nonnegative. Assume there are fewer than $364$ nonnegative sets. `Fifteen.lean` proves just seven intermediate rows negative. At each step suppose the new row is nonnegative. Then any other row for which the two ideals have union of size at least $364$ must be negative. `BoxCount.lean` counts these ideals recursively by exposing the largest index; the intersection is bounded using coordinatewise minima. For each step the listed forced negatives, possibly together with previously proved negatives, have a positive integer combination with sum at least zero, by the zero total and the order inequalities. The last combination gives a contradiction without a new supposition. The proof uses no lower-dimensional quotas. `mms_block_lift` then averages over pairings of thirty indices: each four-set of blocks gives a uniformly distributed eight-set under random relabeling.
+
+---
+
 ## Verification Boundary & Reproducibility Ledger
 
 We keep a strict, transparent boundary between machine-checked Lean 4 kernel proofs and zero-float computational replays:
@@ -436,7 +635,18 @@ All Lean 4 modules compile under `leanprover/lean4:v4.35.0` with **zero `sorry`*
 
 - `Conjectures.ManickamMiklosSinghi.Foundation`: core definitions (`good`, `nonnegKSubsets`, `MMSHolds`, `support`, `exceedance`, `milojevicSudakovConjectureOne`, `milojevicSudakovConjectureThree`), reduction to sorted zero-sum vectors (`mms_iff_sorted_zero`), Gale monotonicity, Chowdhury step (`mms_add_k`), divisible case (`mms_of_dvd`), exact obstruction at $(25,8)$ (`not_mms_25_8`, `threshold_eight_ge`), and rational Farkas tree soundness (`mms_of_tree`).
 - `Conjectures.ManickamMiklosSinghi.BernoulliOneSeventh`: unconditional unit-fraction $q$-coloring theorem (`bernoulli_exceedance_unit_fraction`, closing $p = 1/3$), full analytic Conjecture 1 on $[0, 1/7]$ (`bernoulli_exceedance_one_seventh`), and strict surplus on $(0, 1/7]$ when $\max w_i \le p$ (`bernoulli_strict_exceedance_one_seventh`).
-- `Conjectures.ManickamMiklosSinghi.SevenK*` (`29` modular files culminating in `SevenKFinal.lean`) + umbrella `Conjectures.ManickamMiklosSinghi`: **100% kernel-verified** unconditional formalization of Theorem I.1's main bound (`ManickamMiklosSinghi.mms_seven_k : ∀ n k : ℕ, 0 < k → 7 * k ≤ n → MMSHolds n k`), including centered unit reduction (`SevenKReduction`), exact 4-moment slice identities (`SevenKFullMoments`, `SevenKMomentWeights`, `SevenKBase`), unconditional $n \ge 5k$ starting density (`centered_five_k`), Johnson-scheme disjoint-pair variance decay and mixing (`SevenKLoss`, `SevenKChain`, `SevenKMix`, `SevenKGap`), coordinate caps (`SevenKStar`, `SevenKCaps`), lower quartics (`SevenKQuartic`, `SevenKBound`), all 4 rows / 7 rational certificate cells (`SevenKCells`, `SevenKBootstrap`, `SevenKBand`), and the $6k$ / $7k$ upgrades (`centered_six_k`, `centered_seven_k`, `mms_seven_k`). Across all **32 modules** (`ManickamMiklosSinghi.lean` + 31 submodules), the unified Lean 4 `v4.35.0` axiom audit passes **532 theorems and 99 definitions** with **0 violations** and **standard axioms only** (`propext`, `Classical.choice`, `Quot.sound`). (Note: the equality-case star uniqueness and the $n \ge 3k^2$ backup in Sections 1.5–1.6 are proved analytically and checked by `verify_universal.py`, not yet formalized in Lean.)
+- `Conjectures.ManickamMiklosSinghi.SevenK*` (`29` modular files culminating in `SevenKFinal.lean`) + umbrella `Conjectures.ManickamMiklosSinghi`: **100% kernel-verified** unconditional formalization of Theorem I.1's main bound (`ManickamMiklosSinghi.mms_seven_k : ∀ n k : ℕ, 0 < k → 7 * k ≤ n → MMSHolds n k`), including centered unit reduction (`SevenKReduction`), exact 4-moment slice identities (`SevenKFullMoments`, `SevenKMomentWeights`, `SevenKBase`), unconditional $n \ge 5k$ starting density (`centered_five_k`), Johnson-scheme disjoint-pair variance decay and mixing (`SevenKLoss`, `SevenKChain`, `SevenKMix`, `SevenKGap`), coordinate caps (`SevenKStar`, `SevenKCaps`), lower quartics (`SevenKQuartic`, `SevenKBound`), all 4 rows / 7 rational certificate cells (`SevenKCells`, `SevenKBootstrap`, `SevenKBand`), and the $6k$ / $7k$ upgrades (`centered_six_k`, `centered_seven_k`, `mms_seven_k`).
+- `SevenKEquality` adds `exact_seven_k` (universal lower bound **and** an attaining vector) and `mms_seven_k_equality` (in the equality case the family is the star at any maximum coordinate). The proof uses the strict inequality $v>1-P$ to keep strictness even with non-strict cell inequalities. `mms_three_k_squared` in `Quadratic.lean` proves the Section 1.7 backup by counting all one-point extensions of the bad star petals.
+- `BernoulliBoundary`: `bernoulli_third_sharp` verifies the three-equal-weights counterexample for every $1/3 < p < 1/2$. `strict_of_heavy` proves the strict-event lower bound when one coordinate exceeds the bias. `strict_bernoulli_of_surplus`, `inclusive_bernoulli_of_surplus`, and `milojevicSudakovOne_of_surplus` reduce the full statements to the capped surplus, supplied by Section 2.8 and bias descent. The earlier strict surplus through $1/7$ now also allows zero coordinates.
+- `Sampling`, `SurplusGap`, `TransferFixed`, `Transfer`: the compactness transfer of Section 2.5, using the capped strict Bernoulli surplus for $1/7 \le p \le q<1/3$. For fixed support size $m$, fix the set of winning patterns, impose closed constraints that all patterns outside it are nonwinning, and minimize the continuous surplus for this fixed family on a compact set. There are finitely many families. Exposure of the $m$ exceptional sites one by one compares any indicator to its independent expectation with loss at most $m^2/(n-m)$ when $m \le \min(k,n-k)$. This gives `restricted_mms_of_surplus` for nonnegative total with a cutoff on $n$ alone, then `milojevicSudakovThree_of_surplus` for the precise source quantifiers.
+- `BlockLift`: `mms_block_lift` by averaging over permutations, `g_28_8` via the $(7,2)$ base, and `g_32_8` by divisibility. `Profile*` and `ThirtyThree`: `mms_33_8`, `g_33_8`, `mms_33_add_eights` prove Theorem III.1 including attainment and the entire progression. `BoxCount`, `Fifteen` prove `mms_15_4`, `mms_30_8`, `g_30_8`; `Eighteen*` proves `g_18_8`. All five exact minima now have proofs independent of the external certificates.
+
+- `BiasDescent`, `Fair`: `Sampling.descend`, `quarter` and `capped_unit_fractions` prove the strict unit-fraction result of Section 2.6. `milojevicSudakov_of_last_band` reduces both conjectures to `LastBand`.
+- `Odds`, `Projection`, `SmallRows`, `SmallSeven`: `capped_heavy_seven` proves the seven-coordinate test, `bernoulli_seven` and `capped_seven` give the inclusive and strict capped statements in dimension at most seven, and `restricted_mms_seven` proves the restricted MMS result **unconditionally for at most seven nonnegative sites**. `last_band_of_tail` identifies a sufficient subproblem: at least eight coordinates, $1/4<p<1/3$, and no seven coordinates meeting the test of Section 2.6.
+- `SteinScalar`, `SteinShift`, `SteinComparison`, `SteinTail`: `Stein.compare`, `Stein.shifted`, `bernoulli_diffuse`, `bernoulli_one_peak` prove the finite-difference and probability inequalities of Section 2.7. `NegativeMoments`, `MaskFourth`, `PeakBounds`: `Stein.lowerMoment_le`, `Bernoulli.mask_fourth`, `Bernoulli.mask_deficit` and `bernoulli_large_peak` prove the large-weight regime. `last_band_of_peaks` combines these reductions.
+- `SteinBridge`, `SteinMargin`, `SteinCross`, `OneException`: `bernoulli_one_exception` fills the intermediate range with any one exceptional coordinate under the original cap. `last_band_of_two_peaks` gives the reduction at the end of Section 2.7.
+- `TripleCredit`, `TripleBound`, `TripleMargin`, `TripleShell` reduce the last band by minimal dimension. `TripleHinge` proves both ramp inequalities. `TriplePoly`, `TripleCurve`, `TripleBox`, `TripleScore`, `TripleOdds`, `TripleLocation`, `TripleCover` and `TripleEstimate` prove soundness of the integer tests; `TripleRows` proves coverage by the 446 checked boxes.
+- `MilojevicSudakov`: `last_band` closes the reduction. `strict_bernoulli`, `inclusive_bernoulli` and `restricted_mms` give Theorems II.1 and II.2 including zero weights and nonnegative total respectively. `milojevicSudakovOne` and `milojevicSudakovThree` prove the source conjectures as defined in `Foundation`.
 
 ### 2. Zero-Float Exact Replay (`results/manickam-miklos-singhi/verify.py`)
 

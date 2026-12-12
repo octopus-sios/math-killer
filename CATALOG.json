@@ -627,9 +627,9 @@
     },
     {
       "slug": "manickam-miklos-singhi",
-      "title": "Positive weighted coin flips reach their mean with probability >= p for p <= 1/3; Lean 4 proof of MMS for n >= 7k and k = 8 certificates",
+      "title": "Positive weighted coin flips reach their mean with probability >= p for p <= 1/3; MMS for n >= 7k and exact k = 8 minima (end-to-end Lean 4)",
       "verdict": "partially_proved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-11-28",
       "source": {
         "authors": "N. Manickam, D. Miklós, N. M. Singhi (1988); A. Chowdhury, G. Sarkis, S. Shahriari; A. Milojević, B. Sudakov",
@@ -638,18 +638,29 @@
         "url": "https://arxiv.org/abs/1403.1844v4",
         "target": "MMS Conjecture (conj:MMS, n >= 4k); Milojević–Sudakov Conjecture 1 (conj:prob) and Conjecture 3 (q:MMS_variant)"
       },
-      "summary": "Pillar II resolves Milojević–Sudakov (June 2026, arXiv:2606.30287v1) Conjecture 1 — for positive normalized weights w_i >= 0, sum w_i = 1 and i.i.d. Bernoulli(p), P(sum w_i v_i >= p) >= p for all p in [0, 1/3] (sharp at 1/3) — and Conjecture 3 (bounded-support restricted MMS for n >= (3+eps)k); Lean 4 formalizes [0, 1/7] and all unit fractions including endpoint p = 1/3, while [1/7, 1/3) is certified by exact zero-float integer/int128 replay plus prose compactness. Pillar I (end-to-end Lean 4, ManickamMiklosSinghi.mms_seven_k): for every n >= 7k and every real n-vector with nonnegative sum, at least C(n-1,k-1) of its k-subsets have nonnegative sum (improving the Nov 2026 published baselines n > 10^46 k of Pokrovskiy 2015 and n >= 8k^2 of Chowdhury–Sarkis–Shahriari). Frontier note (2026-12-12): subsequent external preprints by Fan–Chen (arXiv:2611.41040, Nov 30, Thms 1.1–1.2), Iarovikova–Kupavskii–Tian (arXiv:2612.08455, Dec 5), and Wen–Lv (arXiv:2612.12625, Dec 6, Thms 1.1–1.2) report proofs covering the full n >= 4k range (not audited here; covering n >= 32 at k = 8 including (33,8), while leaving the exact eventual threshold f(8) and the weighted Bernoulli conjecture distinct). Pillar III provides self-contained k = 8 certificates: f(8) >= 26 (Lean), Farkas certificates for n in {18, 28, 30, 32}, and a spectral certificate for g(33,8) = C(32,7) = 3,365,856. 32-module Lean 4 suite kernel-replayed in CI; verify.py replays all certificates with mutation rejection.",
+      "summary": "Pillar II resolves Milojević–Sudakov (June 2026, arXiv:2606.30287v1) Conjecture 1 — for positive normalized weights w_i >= 0, sum w_i = 1 and i.i.d. Bernoulli(p), P(sum w_i v_i >= p) >= p for all p in [0, 1/3] (sharp at 1/3, with strict capped surplus) — and Conjecture 3 (bounded-support restricted MMS for n >= (3+eps)k), now 100% kernel-verified end-to-end in Lean 4 (MilojevicSudakov.lean: milojevicSudakovOne, milojevicSudakovThree, strict_bernoulli, inclusive_bernoulli, restricted_mms via 446 kernel-checked boxes). Pillar I (end-to-end Lean 4, ManickamMiklosSinghi.mms_seven_k): for every n >= 7k and every real n-vector with nonnegative sum, at least C(n-1,k-1) of its k-subsets have nonnegative sum, together with attainment and equality characterization (exact_seven_k, mms_seven_k_equality) and an independent n >= 3k^2 backup (mms_three_k_squared); general n >= 4k is not claimed here. Frontier note (2026-12-12): subsequent external preprints by Fan–Chen (arXiv:2611.41040, Nov 30, Thms 1.1–1.2), Iarovikova–Kupavskii–Tian (arXiv:2612.08455, Dec 5), and Wen–Lv (arXiv:2612.12625, Dec 6, Thms 1.1–1.2) report proofs covering the full n >= 4k range (not audited here; covering n >= 32 at k = 8 including (33,8), while leaving the exact eventual threshold f(8) and the weighted Bernoulli conjecture distinct). Pillar III proves f(8) >= 26 and all five exact k = 8 minima (g_18_8, g_28_8, g_30_8, g_32_8, g_33_8 = C(32,7) = 3,365,856, plus progression mms_33_add_eights) unconditionally in Lean 4 across an 86-module suite kernel-replayed in CI; independent zero-float Python/C++ replay scripts (verify.py) remain separate supplementary checks outside Lean.",
       "proof_file": "results/manickam-miklos-singhi/PROOF.md",
       "source_file": "results/manickam-miklos-singhi/SOURCE.tex",
       "verify_script": "results/manickam-miklos-singhi/verify.py",
       "lean_file": "lean/Conjectures/ManickamMiklosSinghi.lean",
       "lean_theorem": "ManickamMiklosSinghi.mms_seven_k",
       "lean_supporting_theorems": [
-        "ManickamMiklosSinghi.bernoulli_exceedance_one_seventh",
-        "ManickamMiklosSinghi.bernoulli_strict_exceedance_one_seventh",
+        "ManickamMiklosSinghi.milojevicSudakovOne",
+        "ManickamMiklosSinghi.milojevicSudakovThree",
+        "ManickamMiklosSinghi.strict_bernoulli",
+        "ManickamMiklosSinghi.inclusive_bernoulli",
+        "ManickamMiklosSinghi.restricted_mms",
+        "ManickamMiklosSinghi.exact_seven_k",
+        "ManickamMiklosSinghi.mms_seven_k_equality",
+        "ManickamMiklosSinghi.mms_three_k_squared",
         "ManickamMiklosSinghi.not_mms_25_8",
         "ManickamMiklosSinghi.threshold_eight_ge",
-        "ManickamMiklosSinghi.mms_add_k"
+        "ManickamMiklosSinghi.g_18_8",
+        "ManickamMiklosSinghi.g_28_8",
+        "ManickamMiklosSinghi.g_30_8",
+        "ManickamMiklosSinghi.g_32_8",
+        "ManickamMiklosSinghi.g_33_8",
+        "ManickamMiklosSinghi.mms_33_add_eights"
       ]
     },
     {
@@ -730,7 +741,7 @@
       "slug": "schrijver-eulerian-orientation-degree-bound",
       "title": "Which graphs maximize Eulerian orientations? Schrijver's bound through degree 8 and for 10-regular simple graphs",
       "verdict": "partially_proved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-11-28",
       "source": {
         "authors": "Alexander Schrijver; Srinjoy Srimani, Jacques Verstraëte, Jason Yang",
@@ -739,10 +750,19 @@
         "url": "https://ir.cwi.nl/pub/10053/10053D.pdf",
         "target": "Schrijver, Eq. (22); Srimani–Verstraëte–Yang, Conjecture B and the degree-six question in §7"
       },
-      "summary": "Schrijver’s product bound holds for simple graphs of mixed even degrees at most eight, with equality precisely for disjoint unions of K₁, K₃, K₅, K₇ and K₉. Among 10-regular simple graphs the maximizers are exactly the disjoint unions of K₁₁. For even degrees at most ten the bound is strict in triangle-free graphs with any edges; it also holds when the cut between degree-ten vertices and the others is a matching, with equality only for unions of odd cliques. verify.py checks the exact integer/rational phase-polynomial and deletion-order bounds; unrestricted mixed degree-ten remains open.",
+      "summary": "End-to-end Lean 4 formalization across 53 modules (Conjectures.SchrijverBound, zero sorry): Schrijver’s product bound holds for simple graphs of mixed even degrees at most eight (SchrijverEulerianOrientations.degree_eight, plus degree_six), with equality precisely for disjoint unions of K₁, K₃, K₅, K₇ and K₉. Among 8- and 10-regular simple graphs the maximizers are exactly the disjoint unions of K₉ and K₁₁ (regular). For even degrees at most ten the bound is strict in triangle-free graphs with any edges (triangle_free_strict); it also holds when the cut between degree-ten vertices and smaller even-degree vertices is a matching, with equality only for unions of odd cliques (matching_cut), and clique_benchmark verifies the clique constants through degree ten. Companion zero-float Python scripts (degree-eight/verify.py and verify.py) remain supplementary checks; unrestricted mixed degree ten remains open.",
       "proof_file": "results/schrijver-eulerian-orientation-degree-bound/degree-eight/PROOF.md",
       "source_file": "results/schrijver-eulerian-orientation-degree-bound/degree-eight/SOURCE.tex",
-      "verify_script": "results/schrijver-eulerian-orientation-degree-bound/verify.py"
+      "verify_script": "results/schrijver-eulerian-orientation-degree-bound/verify.py",
+      "lean_file": "lean/Conjectures/SchrijverBound.lean",
+      "lean_theorem": "SchrijverEulerianOrientations.degree_eight",
+      "lean_supporting_theorems": [
+        "SchrijverEulerianOrientations.degree_six",
+        "SchrijverEulerianOrientations.regular",
+        "SchrijverEulerianOrientations.triangle_free_strict",
+        "SchrijverEulerianOrientations.matching_cut",
+        "SchrijverEulerianOrientations.clique_benchmark"
+      ]
     },
     {
       "slug": "schroeder-robinson-pi-centralizer-character",
@@ -943,7 +963,7 @@
         "url": "https://arxiv.org/abs/2612.08962v1",
         "target": "Conjecture 5.5: there is no connected well-ve-covered graph with minimum degree at least 2 and girth 8"
       },
-      "summary": "Proves Conjecture 5.5 of Büyükçolak and Kuenzel end-to-end in Lean 4: no finite connected simple graph of minimum degree at least 2 and girth 8 is well-ve-covered. Combined with their theorems, this leaves C_9 as the unique connected well-ve-covered graph of girth > 7 and minimum degree >= 2. The proof forces a 9-cycle through three prescribed stars via a vertex-saving exchange (WellVeGirth.no_girth_eight, zero sorry). The separate girth-7 question under minimum degree >= 3 is not addressed.",
+      "summary": "Proves Conjecture 5.5 of Büyükçolak and Kuenzel end-to-end in Lean 4: no finite connected simple graph of minimum degree at least 2 and girth 8 is well-ve-covered. Combined with their theorems, this leaves C_9 as the unique connected well-ve-covered graph of girth > 7 and minimum degree >= 2. The proof forces a 9-cycle through three prescribed stars via a vertex-saving exchange (WellVeGirth.no_girth_eight, zero sorry). The separate girth-7 question under minimum degree >= 3 is not addressed. Prior-art note (2026-12-12): FlareZ123/sniper (problems/well-ve-covered-girth) recorded an earlier analytic proof on 2026-12-09 (commit c12fb55100) and a partial Lean 4 graph-exchange formalization relative to three unformalized source lemmas (Prop. 3.4, Lemma 3.5, Lemma 3.8) on 2026-12-10 (commit 1bfdf32262, not audited here); this 2026-12-12 entry is an independent end-to-end Mathlib SimpleGraph formalization proving Proposition 3.4 and Lemma 3.5 from scratch.",
       "proof_file": "results/well-ve-covered-girth/PROOF.md",
       "source_file": "results/well-ve-covered-girth/SOURCE.tex",
       "lean_file": "lean/Conjectures/WellVeCoveredGirth.lean",

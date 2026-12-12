@@ -92,8 +92,7 @@ $$
 The product of the first two bounds exceeds the square of the third, so $P$ is convex. Its tangent plane at $u=(558335920,953111123)/10^9$ gives
 
 $$
-P(\gamma,\delta)\ge P(u)-|P_\gamma(u)|-|P_\delta(u)|
->3072^3\frac{30138877991}{10^{12}}.
+P(\gamma,\delta)\ge P(u)-|P_\gamma(u)|-|P_\delta(u)| > 3072^3\frac{30138877991}{10^{12}}.
 $$
 
 The last comparison uses exact fractions. Run `python3 verify.py` to reproduce the enumeration, Hessian bounds and comparison. A negative control transfers one numerator unit between two entries of a row and checks that the exact density test rejects the change.
