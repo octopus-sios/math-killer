@@ -1,0 +1,19 @@
+% Rong-Xia Hao, Yilun Luo, Edita Máčajová, "2-quasi-bisections of subcubic graphs".
+% arXiv:2612.10042v1, https://arxiv.org/abs/2612.10042v1
+% Verbatim excerpts: preamble, Section 2 (inline definitions), Section 4 (Conjecture 4.1).
+% Our conventions: finite simple undirected graphs; true = black.
+% The counterexamples address the interval assertion, not the conditional about n/2.
+
+\newcommand\ed[1]{\textcolor{blue}{#1}}
+\newcommand{\yl}[1]{\textcolor{red}{#1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+A graph is called \emph{subcubic} if its maximum degree is at most three. Let $G$ be a subcubic graph. A vertex colouring $V(G)\rightarrow\{bl,wh\}$ is called \emph{valid} if every monochromatic component has at most two vertices; the colours are called \emph{black} and \emph{white}.
+
+Let $b(\alpha)$ denote the number of black vertices of a $2$-colouring $\alpha$. Let $$\mathcal{S}_B(G)=\{b(\psi)| \psi\mathrm{\ is\ a\ valid\ colouring\ of\ }G\}.$$
+The set $\mathcal{S}_B(G)$ is called the \emph{black spectrum} of $G$.
+
+\begin{conjecture}
+Let $G$ be a connected cubic graph on $n$ vertices. Then the black spectrum of $G$ is an interval of integers possibly with $n/2$ deleted. Moreover, if $n/2$ is deleted, then $G$ has no perfect matching or is the Petersen graph.
+\end{conjecture}
