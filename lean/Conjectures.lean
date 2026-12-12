@@ -24,6 +24,7 @@ import Conjectures.FouliSylvesterMatroids.Syzygy
 import Conjectures.GuanTransversalAchievement
 import Conjectures.HerzogSchonheimNonSolvable
 import Conjectures.KashimaOzekiKtreeOddColoring
+import Conjectures.KashimaOzekiKtreeOddColoringGraph
 import Conjectures.Kourovka1846SquareOvergroup
 import Conjectures.Kourovka1846SquareOvergroup.Chart
 import Conjectures.Kourovka1846SquareOvergroup.Cosets
