@@ -1,0 +1,25 @@
+% Daniel Kalmanovich and Gabriel Nivasch,
+% Line-all-even sets in all dimensions, arXiv:2612.11566.
+% Verbatim excerpts: preamble, section 1 definition, section 5 first problem.
+% Our convention: represent each direction by a nonzero vector u;
+% its occupied lines are the distinct sets p + R u, p in S.
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb{P}}
+
+Let $S\subset\R^d$ be finite and nonempty, where $d\ge 2$. For a direction $\ell\in\PP(\R^d)$, choose a nonzero vector $u\in\ell$ and write
+\[
+ m_S(\ell)=\bigl|\{\langle p,u\rangle:p\in S\}\bigr|,
+ \qquad n_S(\ell)=|\pi_\ell(S)|,
+\]
+where $\pi_\ell:\R^d\to\R^d/\ell$ is the quotient map. Thus $m_S(\ell)$ counts the hyperplanes perpendicular to $\ell$ that meet $S$, and $n_S(\ell)$ counts the lines parallel to $\ell$ that meet $S$. We call $S$ \emph{all-even} if every $m_S(\ell)$ is even, and \emph{line-all-even} if every $n_S(\ell)$ is even. In the plane, $m_S(\ell)=n_S(\ell^\perp)$, so the two notions coincide. A \emph{secant direction} is one determined by two points of $S$. In every non-secant direction we have $n_S(\ell)=|S|$, so every line-all-even set must have even cardinality.
+
+We have constructed a non-planar line-all-even set in $\R^3$ of size $40$. On the other hand, every line-all-even set that spans $\R^3$ must have at least $10$ points \cite[remark after Theorem 8.1]{KN26}.
+
+\begin{problem}
+What is the smallest cardinality of a non-planar line-all-even set in $\R^3$?
+\end{problem}
+
+% Comparison for dimension four: general upper bound, section 1.
+\begin{theorem}\label{thm_LAE}
+For every $d\ge 3$ there exist line-all-even sets that affinely span $\R^d$, of size as small as $8\cdot5^{d-2}$.
+\end{theorem}

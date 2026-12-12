@@ -67,6 +67,7 @@ import Conjectures.Kourovka1846SquareOvergroup.Cosets
 import Conjectures.Kourovka1846SquareOvergroup.Reduction
 import Conjectures.Kourovka1846SquareOvergroup.Table
 import Conjectures.Kourovka1846SquareOvergroup.Upper
+import Conjectures.LineAllEvenNonplanarMin
 import Conjectures.ManickamMiklosSinghi
 import Conjectures.ManickamMiklosSinghi.BernoulliOneSeventh
 import Conjectures.ManickamMiklosSinghi.Foundation

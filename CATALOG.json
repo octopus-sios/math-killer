@@ -993,6 +993,26 @@
       "lean_supporting_theorems": [
         "KettingerMolesRelativeDavenportMonotonicity.deletion"
       ]
+    },
+    {
+      "slug": "line-all-even-nonplanar-min",
+      "title": "Kalmanovich–Nivasch §5: 36-point non-planar line-all-even set in R^3 (lowering the upper bound from 40 to 36)",
+      "verdict": "partially_proved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Daniel Kalmanovich and Gabriel Nivasch",
+        "paper": "Line-all-even sets in all dimensions",
+        "arxiv_id": "2612.11566",
+        "url": "https://arxiv.org/abs/2612.11566",
+        "target": "Section 5, first problem: minimum size of a non-planar line-all-even set in R^3 (upper bound improved 40 -> 36)"
+      },
+      "summary": "Constructs an explicit 36-point affinely spanning line-all-even set in R^3, lowering the upper bound of Kalmanovich and Nivasch (§5) from 40 to 36, formalized end-to-end in Lean 4 (LineAllEven.exists_nonplanar, zero sorry). The same oriented-diagonal construction yields a 68-point spanning line-all-even set in R^4 (improving their general bound of 200), verified in exact integer arithmetic by verify.py with a mutation check. Exact minimality in R^3 (between 10 and 36) remains open.",
+      "proof_file": "results/line-all-even-nonplanar-min/PROOF.md",
+      "source_file": "results/line-all-even-nonplanar-min/SOURCE.tex",
+      "verify_script": "results/line-all-even-nonplanar-min/verify.py",
+      "lean_file": "lean/Conjectures/LineAllEvenNonplanarMin.lean",
+      "lean_theorem": "LineAllEven.exists_nonplanar"
     }
   ]
 }
