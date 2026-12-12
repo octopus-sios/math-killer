@@ -74,7 +74,7 @@ lemma Regime.reserve (q : Regime d N L i f t a b) (hi : N ≤ 4*d)
   have nd : (N:ℝ) ≤ 4*d := by exact_mod_cast hi
   have R : errAt d L 2/(4*10^32) ≤ ((N:ℝ)-2*d)^2/N := by
     calc
-      _ = (errAt d L 1/10^16)^2/(4*d) := by unfold errAt; field_simp <;> ring
+      _ = (errAt d L 1/10^16)^2/(4*d) := by unfold errAt; field_simp
       _ ≤ _ := by have := q.far.ep 1; gcongr
   have eq : d * (1/(L:ℝ)^44) = errAt d L 44 := by simp [errAt,div_eq_mul_inv]
   linarith [q.far.sep (by decide : 2 < 10),q.far.sep (by decide : 2 < 43),

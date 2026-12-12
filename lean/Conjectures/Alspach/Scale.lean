@@ -93,7 +93,7 @@ lemma log_bounds {r d : ℕ} (hr : 10^40 ≤ r)
       _ ≤ L * L^8 * L := by
         have pl := Real.log_pos (show 1 < L by linarith)
         have := Real.log_le_sub_one_of_pos lp
-        gcongr <;> linarith
+        gcongr; linarith
       _ = _ := by ring
   have hi : Real.log (Real.log d) ≤ 20 * Real.log r := by
     have l := Real.log_le_log (show 0 < Real.log d by linarith) loghi

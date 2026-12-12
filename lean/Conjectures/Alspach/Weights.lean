@@ -56,7 +56,7 @@ lemma select (f : Ω → ℝ) : ∃ x ∈ P.dom, f x ≤ P.avg f := by
     simp [hn] at this
   have : P.avg (fun _ => P.avg f) < P.avg f :=
     sum_lt_sum_of_nonempty ne fun x hx => mul_lt_mul_of_pos_left (h x hx) (P.pos x hx)
-  simpa using this
+  simp at this
 
 end Law
 

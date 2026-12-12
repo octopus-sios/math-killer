@@ -35,7 +35,7 @@ lemma unblocked {x y : Z} {F : Finset C} {G : Finset Z} (hy : y ∈ nbr R W x)
 
 /-- At most N targets have large total load. -/
 lemma load_bound {A B : Type*} (P : Finset A) (Q : Finset B) (D : A → Finset B)
-    {m n h : ℕ} (hD : ∀ x ∈ P, #(D x) ≤ h) 
+    {m n h : ℕ} (hD : ∀ x ∈ P, #(D x) ≤ h)
     (budget : m * (#P * h) ≤ n * f) :
     #(Q.filter fun y => f < m * #(P.filter fun x => y ∈ D x)) ≤ n := by
   let T := Q.filter fun y => f < m * #(P.filter fun x => y ∈ D x)

@@ -53,7 +53,7 @@ lemma GoodStage.next (g : GoodStage A H s) (h : ∀ F ∈ H, #F = 3)
   obtain ⟨fa,uh,du,dd,c⟩ := g
   by_cases t : #E = 3
   · have eh : E ∈ H := by rcases cs with z|o|w <;> first | exact w.2 | omega
-    simp only [GoodStage,advance,if_pos t]
+    simp only [GoodStage,advance,ite_eq_left t]
     refine ⟨sdiff_subset.trans fa,insert_subset eh uh,?_,?_,?_⟩
     · intro D hd
       rcases mem_insert.mp hd with rfl|d
@@ -68,7 +68,7 @@ lemma GoodStage.next (g : GoodStage A H s) (h : ∀ F ∈ H, #F = 3)
     · rw [ce,t,card_insert_of_notMem n]
       norm_num [yes]
       linarith
-  · simp only [GoodStage,advance,if_neg t]
+  · simp only [GoodStage,advance,ite_eq_right t]
     refine ⟨sdiff_subset.trans fa,uh,fun D hd => (du _ hd).mono_right sdiff_subset,dd,?_⟩
     rw [ce]
     rcases cs with z|o|w

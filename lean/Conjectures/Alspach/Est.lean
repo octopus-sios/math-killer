@@ -62,7 +62,7 @@ lemma params (q : Far d l) (dR : d ≤ R) (Rd : R ≤ 2*d)
     calc
       _ ≤ d * errAt d l 77 / 256 := by nlinarith
       _ = (1/l^44/4)*(errAt d l 11 * (errAt d l 22 / 64)) := by
-        unfold errAt; field_simp <;> ring
+        unfold errAt; field_simp; ring
       _ ≤ _ := by have := q.ep 22; gcongr
 
 lemma errors (q : Far d l) (lo : errAt d l 11 ≤ 8*d-M)

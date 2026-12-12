@@ -78,7 +78,7 @@ lemma checks_fee (T : Finset J) (A : Finset X) (r b ρ C : ℝ) :
   unfold checks
   rw [sum_disjSum,sum_insert (by simp : none ∉ T.image some),sum_image (by intro x _ y _; simp)]
   simp [rate,card_insert_of_notMem,card_image_of_injective _ (Option.some_injective X)]
-  <;> ring
+  ring
 
 def blank (A : Finset X) : Stage X := ⟨A,∅,0⟩
 

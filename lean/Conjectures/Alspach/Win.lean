@@ -77,7 +77,7 @@ lemma loss (q : Lottery A H L M P) (s : S ⊆ H) :
     have := q.pm
     push_cast
     field_simp
-    <;> linarith
+    linarith
   change P.avg (fun D => ∑ E ∈ S, z E D) * M ≤ _
   rw [P.sums,sum_mul]
   simpa using sum_le_sum (g := fun _ => (3:ℝ)) bd

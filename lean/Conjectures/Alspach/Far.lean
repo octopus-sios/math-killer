@@ -38,7 +38,7 @@ lemma sep (q : Far d l) {i j : ℕ} (h : i < j) : 10^40 * errAt d l j ≤ errAt 
   have d0 : 0 ≤ d := by linarith [q.dp]
   unfold errAt
   field_simp
-  <;> nlinarith [mul_le_mul_of_nonneg_right hb d0]
+  nlinarith [mul_le_mul_of_nonneg_right hb d0]
 
 lemma big (q : Far d l) {i : ℕ} (hi : i < 300) : 10^40 ≤ errAt d l i := by
   have := q.sep hi
@@ -72,7 +72,7 @@ lemma vanish (q : Far d l) {i : ℕ} (hi : i ≤ 150) :
   have c := Real.add_one_le_exp (errAt d l i / 3)
   have e : Real.exp (errAt d l i) = Real.exp (errAt d l i / 3) ^ 3 := by
     rw [← Real.exp_nat_mul]
-    norm_num <;> ring
+    norm_num; ring
   rw [e]
   have low : 10^40 ≤ errAt d l i := q.big (by omega)
   have hi' : 10 ≤ Real.exp (errAt d l i / 3) := by linarith
