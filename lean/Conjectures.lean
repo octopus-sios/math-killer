@@ -1,3 +1,5 @@
+import Conjectures.Alspach.Reserve
+import Conjectures.Alspach.Weights
 import Conjectures.Alspach.Augment
 import Conjectures.Alspach.Completion
 import Conjectures.Alspach.Free
