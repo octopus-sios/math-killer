@@ -129,7 +129,7 @@
       "slug": "kashima-ozeki-ktree-odd-coloring",
       "title": "Kashima–Ozeki odd coloring conjecture (all 4-trees and 5-trees)",
       "verdict": "partially_proved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-11-27",
       "source": {
         "authors": "Masaki Kashima and Kenta Ozeki",
@@ -140,15 +140,16 @@
         "url": "https://arxiv.org/abs/2504.20573v1",
         "target": "Conjecture (conj:ktree)"
       },
-      "summary": "Proves that every finite 4-tree is odd 6-colorable and every finite 5-tree is odd 7-colorable (both sharp, with no bound on vertex order) via exact integer bitset rooted-forest closure certificates (72 terminal forests for k=4; 917 terminal forests for k=5), settling the Kashima–Ozeki conjecture through k=5. The conjecture remains open for k >= 6.",
+      "summary": "Proves that every finite 4-tree is odd 6-colorable and every finite 5-tree is odd 7-colorable (both sharp, with no bound on vertex order), settling the Kashima–Ozeki conjecture through k=5 (prior k <= 3 cited only; k >= 6 remains open). Formalized end-to-end in Lean 4 (KashimaOzekiKtreeOddColoring.odd_six, odd_seven, Sharp.sharp_four, Sharp.sharp_five) via kernel-checked virtual-label closure certificates.",
       "proof_file": "results/kashima-ozeki-ktree-odd-coloring/PROOF.md",
       "source_file": "results/kashima-ozeki-ktree-odd-coloring/SOURCE.tex",
       "verify_script": "results/kashima-ozeki-ktree-odd-coloring/verify.py",
-      "lean_partial_file": "lean/Conjectures/KashimaOzekiKtreeOddColoring.lean",
-      "lean_partial_theorems": [
-        "KashimaOzekiKtreeOddColoring.not_covered_iff",
-        "KashimaOzekiKtreeOddColoring.covered_iff_step",
-        "KashimaOzekiKtreeOddColoring.oddAt_iff_masks_differ"
+      "lean_file": "lean/Conjectures/KashimaOzekiKtreeOddColoring.lean",
+      "lean_theorem": "KashimaOzekiKtreeOddColoring.odd_seven",
+      "lean_supporting_theorems": [
+        "KashimaOzekiKtreeOddColoring.odd_six",
+        "KashimaOzekiKtreeOddColoring.Sharp.sharp_four",
+        "KashimaOzekiKtreeOddColoring.Sharp.sharp_five"
       ]
     },
     {
