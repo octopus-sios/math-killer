@@ -152,7 +152,7 @@ Finally $1/(2e^{7/6})>1/8$ since $e^{7/6}<4$. Types $A,B,C$ already have the bou
 
 ## Lean verification scope
 
-Lean works in the namespace `YiboGaoWeylConvexBalance`. The verification below is **partial**. It includes the classification in the bounded diagrams, but not the reduction of all high-rank types B and D to those diagrams.
+Lean works in the namespace `YiboGaoWeylConvexBalance`. The verification below is **partial**. It includes the unbounded heap reduction in types B and D and the classification in the bounded diagrams. The step identifying every reduced run with a template in arbitrary B and D rank is not formalized.
 
 **From Coxeter systems to ideals.** [Inversions](../../lean/Conjectures/YiboGaoWeylConvexBalance/Inversions.lean) proves that the right inversion sequence of a reduced word contains *all* its right inversions. It lifts signed conjugation through the Coxeter presentation: each defining relator tests twice against the same list of reflections. [HeapWords](../../lean/Conjectures/YiboGaoWeylConvexBalance/HeapWords.lean) uses the single-commutation-class definition of full commutativity. Tagging letters by their inversions makes commutations ordinary swaps of tagged letters. A downward closed choice of tags can be moved to the suffix by commuting past the omitted letters.
 
@@ -162,7 +162,38 @@ For **any** Mathlib Coxeter system, [Cuts.intervalIdeals and Cuts.interval_oneTh
 
 [DualExample](../../lean/Conjectures/YiboGaoWeylConvexBalance/DualExample.lean) verifies reducedness, full commutativity and one-third balance for the inverse Figure 2 word, and proves its heap is not a disjoint union of the undualized figures. The diagram is the explicit four-node star in Figure 2. In the pinned Mathlib version the formula named `CoxeterMatrix.D 4` also joins the two prongs, so it is not used for this example.
 
-**Classical strip model.** [classicalHeapClassification](../../lean/Conjectures/YiboGaoWeylConvexBalance/Shapes.lean) proves the equivalence for the weighted path model including arbitrarily long chain or doubled-center substitutions. Its left side computes cuts by the binary-step recursion and the terminal multiplicities; its right side compares the generated order to $P_2$, $P_4$ or the dual of $P_4$ via all ideals under a single permutation. The [strip proof](../../lean/Conjectures/YiboGaoWeylConvexBalance.lean) derives log-concavity from the terminal weights, checks reflection and bounds the columns and arms before a small exhaustion. The general derivation of the type B and D models, including identifying block multiplicities with actual ideals, is not formalized.
+**Classical strip model.** [classicalHeapClassification](../../lean/Conjectures/YiboGaoWeylConvexBalance/Shapes.lean) proves the equivalence for the weighted path model including arbitrarily long chain or doubled-center substitutions. Its left side computes cuts by the binary-step recursion and the terminal multiplicities; its right side compares the generated order to $P_2$, $P_4$ or the dual of $P_4$ via all ideals under a single permutation. The [strip proof](../../lean/Conjectures/YiboGaoWeylConvexBalance.lean) derives log-concavity from the terminal weights, checks reflection and bounds the columns and arms before a small exhaustion.
+
+**Unbounded B and D heap reduction.** [Peaks.typeB and Peaks.typeD](../../lean/Conjectures/YiboGaoWeylConvexBalance/Families.lean) number the columns of a reduced word
+from the ordinary end of the diagram, folding the two D prongs
+to one column without changing their dependence relation. They work
+with the dual heap so that earlier positions are below later ones.
+[Beam.laws](../../lean/Conjectures/YiboGaoWeylConvexBalance/BPeak.lean) derives the repeat and braid restrictions from full
+commutativity. `Laws.locate` and `Window.apart` separate maximal
+runs of occupied columns. On each run `Window.laws` and
+`Laws.decompose` give either a plain strip or a strip followed by a
+terminal block. The latter is forced by the first column containing a pair
+with no intervening letter in the preceding column. `Laws.whole`
+shows that all letters farther toward the special end belong to the
+nested block. In D its centre consists of two incomparable points;
+in B the centre is a single point (an extra occurrence would expose
+a four-braid).
+
+[Seam.fibre](../../lean/Conjectures/YiboGaoWeylConvexBalance/Join.lean) encodes actual ideals by walks and terminal ideals,
+proving injectivity and characterizing the image: below the free state
+only the empty terminal ideal is allowed, above it only the full one,
+and at it all are allowed. `Frame` and `Profile` count these choices
+and their membership marginals by peeling one point off each end.
+[Fibre.extensions and Fibre.extensionsWith](../../lean/Conjectures/YiboGaoWeylConvexBalance/Extensions.lean)
+give both multiplicities for each individual walk.
+`Fibre.gaps` transfers the balance inequalities to both the regular
+cuts and the terminal tests. `Laws.width` bounds a full run satisfying
+those inequalities by five columns, counting a folded D end twice. With
+[interval_width](../../lean/Conjectures/YiboGaoWeylConvexBalance/Reduction.lean),
+this bound holds on **each** run of an actual fully commutative
+interval with one-third balance. The bound is on the diagram support,
+not on the word length. It does not by itself transfer the bounded
+diagram census to arbitrary intervals.
 
 **Finite remainder.** [Canonical](../../lean/Conjectures/YiboGaoWeylConvexBalance/Canonical.lean) chooses a greatest available leading letter. The [two-mask automaton](../../lean/Conjectures/YiboGaoWeylConvexBalance/Machine.lean) reads in reverse order. One mask marks letters exposed to the front by commutations, the other marks letters blocked only by a single 3-bond neighbor. Prepending a marked letter would allow cancellation or a braid, respectively. A surviving exposed letter larger than the new head would violate the leading-letter choice. For a [longer braid](../../lean/Conjectures/YiboGaoWeylConvexBalance/LongBraid.lean), slide the new head through an initial commuting segment and try to expose either alternating word. Successful exposure is impossible: the braid changes the projection to those two letters, while commutations preserve it.
 
