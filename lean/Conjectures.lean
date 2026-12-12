@@ -94,6 +94,11 @@ import Conjectures.PetrTemperateIntersecting
 import Conjectures.ReinerStantonQBinomialUnimodality
 import Conjectures.StanleyJackNearPieri
 import Conjectures.ThompsonCyclicMatrix
+import Conjectures.ThompsonPartition
+import Conjectures.ThompsonBlocks
+import Conjectures.ThompsonSupport
+import Conjectures.ThompsonLoops
+import Conjectures.ThompsonSpectral
 import Conjectures.TuzaConjecture
 import Conjectures.WillemsBrauerCharacterSquares
 import Conjectures.YiboGaoCoxeterGeodesicHull
