@@ -1,0 +1,22 @@
+% Verbatim excerpts from Y. Caro, J. Lauri and C. Zarb,
+% The Saturation Number for the length of Degree Monotone Paths,
+% https://arxiv.org/abs/1409.5213v1 (18 September 2014).
+% Published: Discuss. Math. Graph Theory 35 (2015), 557--569,
+% https://doi.org/10.7151/dmgt.1817; Problem 7, p. 568.
+% Definitions are inline, not in definition environments.
+% The abstract includes the avoidance condition mp(G) < k.
+% The typo in the second chain of inequalities is in the source.
+% No custom notation is needed for these excerpts.
+
+% Abstract
+A degree monotone path in a graph $G$ is a path $P$ such that the sequence of degrees of the vertices in the order in which they appear on $P$ is monotonic.  The length of the longest degree monotone path in $G$ is denoted by $mp(G)$.  This parameter, inspired by the well-known Erdos-Szekeres theorem, has been studied by the authors in two earlier papers.  Here we consider a saturation problem for the parameter  $mp(G)$.  We call $G$ saturated if, for every edge $e$ added to $G$, $mp(G+e) >mp(G)$, and we define $h(n,k)$ to be the least possible number of edges in a saturated graph $G$ on $n$ vertices with $mp(G) < k$, while $mp(G+e) \geq k$ for every new edge $e$.
+
+% Section 1
+Given a graph $G$, a degree monotone path is a path $v_1v_2 \ldots v_k$ such that $deg(v_1) \leq deg(v_2) \leq \ldots \leq deg(v_k)$ or $deg(v_1) \geq deg(v_2 \geq \ldots \geq deg(v_k)$.  This notion, inspired by the well-known Erd{\H{o}}s-Szekeres Theorem \cite{eliavs2013,erdos1935combinatorial}, was introduced in \cite{updownhilldom} under the name of uphill and downhill path in relation to domination problems, also studied in \cite{deering2013uphill,downhill2,downhill}.  In \cite{updownhilldom}, the study of the parameter $mp(G)$, which denotes the length of the longest degree monotone path in $G$, was specifically suggested.  This parameter was  studied by the authors in \cite{dmpclz,dmp2}, and among many results obtained, the parameter $f(n,k) =\max\{ |E(G)|: |V(G)| = n, mp(G) < k\}$ was also defined.  It was shown that this is closely related to the Turan numbers $t(n,k)  = \max \{|E(G)|: |V(G)| = n, G \mbox{ contains no copy of } K_k\}$.
+
+In this spirit, we call a graph $G$ saturated if $mp(G+e)>mp(G)$, for all new edges $e$ joining non-adjacent vertices in $G$.  If it happens that $mp(G+e) \geq k$ for all new edges $e$ we sometimes refer to the saturated graph $G$ as $k$-saturated.  By convention we say that $K_m$ is $k$-saturated for $m \leq k-1$.  Then we define \[h(n,k)=\min\{|E(G)|:|V(G)|=n, \mbox{$G$ is $k$-saturated}\}.\]
+
+% Section 4, item 7
+\item{In Proposition \ref{mod6} we have shown that  $h(n,5)  \leq \frac{7n}{6} + c( n \pmod 6)$.
+
+\emph{Problem 7}: Determine $h(n,5)$  exactly . In particular, is it true that $h(n,5) = \frac{7n(1+o(1))}{6}$.}
