@@ -150,6 +150,7 @@ import Conjectures.YiboGaoCoxeterGeodesicHull
 import Conjectures.YiboGaoWeylConvexBalance
 import Conjectures.YiboGaoWeylConvexBalance.IdealBalance
 import Conjectures.YiboGaoWeylConvexBalance.Shapes
+import Conjectures.YiboGaoWeylConvexBalance.HeapWords
 import Conjectures.YiboGaoWeylConvexBalance.Inversions
 import Conjectures.YoshizakiNondegeneratePicf
 import Conjectures.YuanParriloPermanentSphere
