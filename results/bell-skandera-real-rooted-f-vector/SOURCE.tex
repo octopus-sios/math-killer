@@ -1,0 +1,59 @@
+% Mu and Welker, arXiv:2503.24076v2, excerpts from Sections 1 and 2.
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amsthm,amsfonts,amssymb,latexsym,mathrsfs,color,cite,tikz,cases,url,enumerate}
+\usepackage[pagebackref]{hyperref}
+\usepackage[capitalize]{cleveref}
+\usepackage{doi}
+  \makeatletter
+  \newcommand{\numberlike}[2]{%
+     \expandafter\def\csname c@#1\endcsname{%
+         \expandafter\csname c@#2\endcsname}%
+  }
+  \makeatother
+  \def\DefaultNumberTheoremWithin{section}
+
+  \theoremstyle{plain}
+  \newtheorem{lemma}{Lemma}
+     \numberwithin{lemma}{\DefaultNumberTheoremWithin}
+     \labelformat{lemma}{Lemma~#1}
+  \theoremstyle{definition}
+  \newtheorem{definition}{Definition}
+     \numberwithin{definition}{\DefaultNumberTheoremWithin}
+     \numberlike{definition}{lemma}
+     \labelformat{definition}{Definition~#1}
+  \newtheorem{question}{Question}
+     \numberwithin{question}{\DefaultNumberTheoremWithin}
+     \numberlike{question}{lemma}
+     \labelformat{question}{Question~#1}
+\begin{document}
+\section{Introduction}
+
+The results of this paper are motivated by a question of Bell and Skandera.
+
+\begin{question}[Bell and Skandera, Question 1.1 in \cite{BS07}] \label{qu:bs} Let $f(t) = 1 + f_0t + \cdots + f_{d-1}t^d$ be a polynomial with positive integer coefficients. If $f(t)$ is real-rooted, is $(1,f_0,\ldots, f_{d-1})$ the
+$f$-vector $(f_{-1}^ \Delta,\ldots, f_{d-1}^\Delta)$ of a simplicial complex $\Delta$?
+\end{question}
+
+Recall that for a simplicial complex $\Delta$ the entries $f_i^\Delta$ of the $f$-vector are the number of $i$-dimensional faces of $\Delta$.
+Thus in other words the conclusion of \ref{qu:bs} is that
+$f(t) = f^ \Delta(t)$ is the $f$-polynomial of a simplicial complex $\Delta$.
+\section{Notation, definitions and basic results}
+For a finite set $\Omega$, {\it a simplicial complex} over ground set $\Omega$ is
+a set of subsets of $\Omega$ such that $\sigma \subseteq \tau \in \Delta$
+implies $\sigma \in \Delta$.
+We call a $\sigma \in \Delta$ {\it a face} of $\Delta$
+and {\it the dimension of a face} $\sigma$ is $\dim(\sigma) = \# \sigma -1$.
+{\it The dimension of $\Delta$} is $\max_{\sigma \in \Delta} \dim(\sigma)$.
+If $\Delta$ is a $d$-dimensional simplicial complex then the
+vector $f^\Delta = (f_{-1}^ \Delta,\ldots, f_{d}^ \Delta)$ where
+$f_i^ \Delta = \# \big\{\, \sigma \in \Delta~\big|~\dim(\sigma) = i\,\big\}$
+is called the {\it $f$-vector} of $\Delta$
+and $f^ \Delta(t)= f_{-1}^ {\Delta}+ f_{0}^ {\Delta} t+\cdots+ f_{d}^ {\Delta} t^ {d+1}$ is called the {\it $f$-polynomial} of $\Delta$.
+\begin{thebibliography}{1}
+\bibitem{BS07}
+J. Bell, M. Skandera,
+Multicomplexes and polynomials with real zeros,
+Discrete Math. {\bf 307} (2007) 668--682. \doi{10.1016/j.disc.2006.07.020}.
+\end{thebibliography}
+\end{document}
