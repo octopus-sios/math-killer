@@ -124,4 +124,48 @@ The upper-tail estimate (1) counts **missing** $(k+1)$-sets as available budget.
 
 ## Formalized scope
 
-The Lean module `Conjectures.PetrTemperateIntersecting` proves the lightning lower bound for every $k\ge2$ and the unrestricted upper bound for $n=4$ (theorems `lightning_lower_bound` and `upper_four` in namespace `PetrTemperateIntersecting`). The upper-half theorem above is a written proof; the unrestricted $n=6,8$ upper bounds use the exact checker, not Lean.
+[Conjectures.PetrTemperateIntersecting](../../lean/Conjectures/PetrTemperateIntersecting.lean) uses finite sets and the source definitions of intersection and temperance. In the namespace `PetrTemperateIntersecting`:
+
+* `lightning_lower_bound` proves the lower bound for all $k\ge2$. `upper_half_attained` also records that every member of the witness has size at least $k$.
+* `upper_half` proves the sharp upper bound when at most one member has size below $k$. `upper_half_cap` gives the bound $L_k+\ell$ under temperance and the middle-layer cap alone; `deficit` gives (3) for $k\ge3$ under these same hypotheses.
+* `four_ranks` proves the explicit additive bound above for $k\ge6$.
+* `upper_four`, `upper_six` and `upper_eight` give the unrestricted upper bounds $7,26,98$. `small_exact` combines them with attainment for $2\le k\le4$.
+
+The formal proof averages recursively over immediate predecessors (`avg_bound`) and charges the linear term in $m$ directly to the middle layer. It uses unnormalized sums for (2). In this normalization `shadow_energy` gives
+
+$$
+4\sum_T m(T)^2\le k^2(k+1)(k-1)|F_k|.
+$$
+
+Since $\sum_T m(T)=\binom{k}{2}|F_k|$, this says $\sum_T m(T)^2\le h\sum_T m(T)$. It gives the same linear upper bound as taking the chord between the two endpoints of the quadratic above.
+
+### Small dimensions without search
+
+The Lean proof does not depend on the Python checker. Call a complementary pair **occupied** if either side belongs to $F$. For any occupied pair $\{A,A^c\}$, at most $1+|A|$ members lie inside $A$: use temperance if $A$ occurs, and intersection otherwise. In particular, if the pair of a singleton $\{x\}$ is occupied, at most $n$ members miss $x$.
+
+We may assume the full set is absent, by temperance. Its pair is then unoccupied, since the empty set is excluded by intersection. On four points this leaves just seven pairs.
+
+On six points, a family of size at least $27$ needs at least two occupied singleton pairs, since levels $2,3,4$ give at most $15+10$ members. At least $27-2\cdot6=15$ members contain both points. Among the $16$ sets containing both, only the full set can be absent, so all four co-singletons containing both must occur. This gives a third occupied singleton pair, and hence at most $2^3+3\cdot6=26$ members.
+
+On eight points, an occupied singleton pair gives at most $8+78=86$ members by the seven-point trace bound above: at most eight miss the point and at most $78$ contain it. Otherwise suppose $|F|\ge99$ and let $E$ be the graph of occupied $2/6$ pairs, $c=|E|$. We have $c\ge8$, with at most $c-8$ of the $91$ intermediate pairs unoccupied.
+
+For any $b$ chosen edges of $E$, count complementary pairs in which **each side contains a chosen edge**. An unoccupied such pair must be intermediate: both sides have size at least two, and a side of size two is itself one of the chosen edges. Every occupied such pair contributes a member missing some chosen edge. For each chosen edge, at most seven members lie inside its complement, so there are at most $7b$ occupied pairs of this kind. The total is thus at most $7b+c-8$.
+
+Here are the only counts needed. A cherry consists of two incident edges. Components in the table are vertex-disjoint.
+
+| Pattern | Pairs | Required $c$ |
+|---|---:|---:|
+| Four edges in a matching | 55 | At least 35 |
+| Three edges in a matching | 36 | At least 23 |
+| Edge and cherry | 24 | At least 11 |
+| Two cherries | 36 | At least 16 |
+
+Indeed, among the $256$ subsets subtract twice the number avoiding all chosen edges and add back the number splitting every chosen edge, then divide by two. The avoidance and splitting counts multiply over components: respectively $3,2$ for an edge, $5,2$ for a cherry and $2,2$ for an isolated point.
+
+No four-edge matching is possible since $c\le28$. For a maximum matching of size $m\le3$, the unmatched points form an independent set. The edges between a single matched pair and the unmatched points form a star if nonempty: two disjoint cross edges would enlarge the matching, and pairwise intersecting edges in a bipartite graph share a vertex. Thus there are at most $8-2m$ cross edges per matched pair. This gives
+
+$$
+c\le\binom{2m}{2}+m(8-2m),
+$$
+
+ruling out $m=3$ and $m=1$. So $m=2$, $c\le14$, and some cross edge exists. The resulting cherry and disjoint edge force $c\ge11$. Thus at least five cross edges exist, with at most four from each matched pair. We can attach the two matched pairs to distinct unmatched points: otherwise all cross edges would use the same unmatched point, allowing at most four. The resulting disjoint cherries force $c\ge16$, a contradiction.
