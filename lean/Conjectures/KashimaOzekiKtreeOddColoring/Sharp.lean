@@ -1,4 +1,4 @@
-import Conjectures.KashimaOzekiKtreeOddColoringGraph
+import Conjectures.KashimaOzekiKtreeOddColoring.Graph
 import Mathlib.Data.Fintype.Option
 
 /-! Kashima and Ozeki's lower-bound construction. -/
@@ -82,12 +82,5 @@ theorem not_colorable (hk : 0 < k) : ¬ OddColorable (exampleGraph k) (k+1) := b
       ext w; rw [mem_filter]; cases w <;> simp [exampleGraph,edge,eq,inj]; aesop] at ha
     simp at ha
 
-theorem sharp_four : KTree (exampleGraph 4) 4 ∧ ¬ OddColorable (exampleGraph 4) 5 :=
-  ⟨example_tree _, not_colorable (by decide)⟩
-
-theorem sharp_five : KTree (exampleGraph 5) 5 ∧ ¬ OddColorable (exampleGraph 5) 6 :=
-  ⟨example_tree _, not_colorable (by decide)⟩
-
 end Sharp
 end KashimaOzekiKtreeOddColoring
-

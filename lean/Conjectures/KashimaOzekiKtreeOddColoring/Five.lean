@@ -1,7 +1,7 @@
-import Conjectures.KashimaOzekiKtreeOddColoringFiveStrong
-import Conjectures.KashimaOzekiKtreeOddColoringFiveWeak
-import Conjectures.KashimaOzekiKtreeOddColoringFiveFans
-import Conjectures.KashimaOzekiKtreeOddColoringFiveSiblings
+import Conjectures.KashimaOzekiKtreeOddColoring.FiveStrong
+import Conjectures.KashimaOzekiKtreeOddColoring.FiveWeak
+import Conjectures.KashimaOzekiKtreeOddColoring.FiveFans
+import Conjectures.KashimaOzekiKtreeOddColoring.FiveSiblings
 
 /-! The 5-tree theorem, combining the kernel-reduced closure tests. -/
 
@@ -54,12 +54,3 @@ def proof : Closure 5 := by
       light_triples four_or_more F hF bare
 
 end KashimaOzekiKtreeOddColoring.Check.Five
-
-namespace KashimaOzekiKtreeOddColoring
-
-/-- Kashima–Ozeki, width five, with no bound on the number of vertices. -/
-theorem odd_seven {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
-    [DecidableRel G.Adj] (h : KTree G 5) : OddColorable G 7 :=
-  Check.Five.proof.color h
-
-end KashimaOzekiKtreeOddColoring

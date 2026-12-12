@@ -1,4 +1,4 @@
-import Conjectures.KashimaOzekiKtreeOddColoringRules
+import Conjectures.KashimaOzekiKtreeOddColoring.Rules
 
 namespace KashimaOzekiKtreeOddColoring.Check
 

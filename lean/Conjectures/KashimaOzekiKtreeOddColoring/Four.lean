@@ -1,4 +1,4 @@
-import Conjectures.KashimaOzekiKtreeOddColoringPins
+import Conjectures.KashimaOzekiKtreeOddColoring.Pins
 
 /-! Width 4. A label is a small menu of parity signatures in byte lanes.
 The first two signatures always differ by the two spare colors in every
@@ -207,12 +207,3 @@ def proof : Closure 4 :=
   certify geo4 L M E R act ends kill merge solo double armor (by simpa only [AllGood, P, A, D] using duo)
     (by simpa only [AllGood, B] using fans) small
 end KashimaOzekiKtreeOddColoring.Check.Four
-
-namespace KashimaOzekiKtreeOddColoring
-
-/-- Kashima–Ozeki, width four, with no bound on the number of vertices. -/
-theorem odd_six {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
-    [DecidableRel G.Adj] (h : KTree G 4) : OddColorable G 6 :=
-  Check.Four.proof.color h
-
-end KashimaOzekiKtreeOddColoring

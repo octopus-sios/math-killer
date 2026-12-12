@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Pi
-import Conjectures.KashimaOzekiKtreeOddColoring
+import Conjectures.KashimaOzekiKtreeOddColoring.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Data.Fintype.EquivFin
@@ -384,4 +384,3 @@ theorem Closure.color [Fintype V] (D : Closure k) (h : KTree G k) :
   omega
 
 end KashimaOzekiKtreeOddColoring
-

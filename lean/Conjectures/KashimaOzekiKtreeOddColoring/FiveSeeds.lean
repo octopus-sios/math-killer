@@ -1,4 +1,4 @@
-import Conjectures.KashimaOzekiKtreeOddColoringCanon
+import Conjectures.KashimaOzekiKtreeOddColoring.Canon
 
 /-! The 19 nonempty seed menus for width five. Each seed records the
 length of its interchangeable slot prefix followed by its parity options

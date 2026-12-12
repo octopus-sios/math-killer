@@ -1,4 +1,4 @@
-import Conjectures.KashimaOzekiKtreeOddColoringFiveSeeds
+import Conjectures.KashimaOzekiKtreeOddColoring.FiveSeeds
 import Mathlib.Logic.Equiv.Fintype
 
 namespace KashimaOzekiKtreeOddColoring.Check.Five

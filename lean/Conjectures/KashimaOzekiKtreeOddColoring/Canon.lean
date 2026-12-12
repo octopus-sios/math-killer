@@ -1,4 +1,4 @@
-import Conjectures.KashimaOzekiKtreeOddColoringRelabel
+import Conjectures.KashimaOzekiKtreeOddColoring.Relabel
 
 namespace KashimaOzekiKtreeOddColoring.Check
 
@@ -221,4 +221,3 @@ theorem solo_cons {r : Seed} {ids} (hk : k ≤ 5) (hd : [0] ∈ D) (ds : Stable 
   exact (List.mem_append.mp hs).elim (a _) (b _)
 
 end KashimaOzekiKtreeOddColoring.Check
-

@@ -1,4 +1,4 @@
-import Conjectures.KashimaOzekiKtreeOddColoringCheck
+import Conjectures.KashimaOzekiKtreeOddColoring.Check
 
 /-! Sufficient local tests. A translation of a set of bag signatures is just as
 useful as the set itself against *unrestricted* exterior tuples. This permits

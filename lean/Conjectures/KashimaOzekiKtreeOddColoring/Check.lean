@@ -1,5 +1,5 @@
 import Mathlib.Tactic.Positivity
-import Conjectures.KashimaOzekiKtreeOddColoringGraph
+import Conjectures.KashimaOzekiKtreeOddColoring.Graph
 
 /-! Compact reflection for the extension calculation.
 A word consists of byte-wide lanes, one per vertex; each lane is a parity mask.

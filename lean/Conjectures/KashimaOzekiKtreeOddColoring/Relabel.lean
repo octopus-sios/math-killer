@@ -1,4 +1,4 @@
-import Conjectures.KashimaOzekiKtreeOddColoringPins
+import Conjectures.KashimaOzekiKtreeOddColoring.Pins
 
 /-! Reduction by slot symmetries. The same relabeling acts on the slots and
 on their colors, but not on the two spare colors. -/
@@ -458,4 +458,3 @@ theorem allPairs_seed {X : Seeds} {Y : Menu} (hk : k ≤ 5)
   simpa using H
 
 end KashimaOzekiKtreeOddColoring.Check
-

@@ -1,5 +1,5 @@
-import Conjectures.KashimaOzekiKtreeOddColoringRules
-import Conjectures.KashimaOzekiKtreeOddColoringSweep
+import Conjectures.KashimaOzekiKtreeOddColoring.Rules
+import Conjectures.KashimaOzekiKtreeOddColoring.Sweep
 
 /-! The two-face test can avoid forming most products. For a face missing i,
 a shield P lists possible obstructions at the center when the k-1 overlapping
@@ -260,4 +260,3 @@ def certify {k : ℕ} (geo : Geometry k) (L M : Menu) (E R : Pins)
     simpa only [A,W,Y,List.mem_append,hz,false_or] using hs
 
 end KashimaOzekiKtreeOddColoring.Check
-
