@@ -1,0 +1,44 @@
+% A. Ilić, A sharp lower bound for line graphs and counterexamples to two
+% claw-free Randić conjectures, arXiv:2612.04870v1 (3 Dec 2026).
+% Verbatim excerpts: preamble, Introduction, Conjecture 1.2,
+% Remark 3.4(b) and Problem 3.5. Excerpts separated by comment lines.
+% Our convention: first question only, order at least 2 by the no-isolates
+% convention of the Introduction. We use d_v=d(v) and half the oriented sum.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Rp}{R'}
+\newcommand{\kzero}{545}
+\newcommand{\ratiofivesevensix}{0.24951}
+
+% Introduction
+All graphs are finite and simple unless stated otherwise. For a graph $G$ we write $n=|V(G)|$, $m=|E(G)|$, $d(v)$ for the degree of a vertex $v$, and $\delta(G)$, $\Delta(G)$ for the minimum and maximum degree. The \emph{line graph} $L(G)$ has vertex set $E(G)$, two edges being adjacent when they share an end. A graph is \emph{claw-free} if it has no induced $K_{1,3}$; every line graph is claw-free; see the survey~\cite{FFR}. For a graph $X$ without isolated vertices we use three degree-based indices,
+\begin{gather*}
+R(X)=\sum_{uv\in E(X)}\frac{1}{\sqrt{d(u)d(v)}},\qquad
+H(X)=\sum_{uv\in E(X)}\frac{2}{d(u)+d(v)},\\
+\Rp(X)=\sum_{uv\in E(X)}\frac{1}{\max\{d(u),d(v)\}}.
+\end{gather*}
+%
+\begin{conjecture}[{\cite[Conjecture~4]{ZhangWu}}]\label{conj:quarter}
+Every connected claw-free graph $G$ of order $n\ge2$ satisfies $R(G)>n/4$.
+\end{conjecture}
+
+% Remark 3.4(b)
+(b) Replacing $3k$ by $\lceil ck\rceil$ in Construction~\ref{constr}, for a real number $c>0$, and letting $s=k\to\infty$, the same computation gives
+\[
+\frac{R(G)}{|V(G)|}\ \longrightarrow\ \frac{c^2+c+1}{2(c+1)(2c+1)}.
+\]
+This limit is less than $\frac14$ exactly when $c>1$; it equals $\frac{13}{56}$ for $c=3$ and attains its minimum $\sqrt3-\frac32\approx0.2321$ at $c=1+\sqrt3$. Since $\Rp\le H\le R$, the graphs of Theorem~\ref{thm:counter} also satisfy $H(G)<|V(G)|/4$ and $\Rp(G)<|V(G)|/4$.
+
+%
+\begin{problem}\label{prob}
+Determine $\inf R(G)/|V(G)|$ over all connected claw-free graphs $G$; by Remark~\ref{rem:structure}(b) it is at most $\sqrt3-\frac32$. Does $R(L(F))>|E(F)|/4$ hold for every connected simple graph $F$ with at least two edges?
+\end{problem}
