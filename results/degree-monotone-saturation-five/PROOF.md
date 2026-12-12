@@ -15,9 +15,11 @@ $$
 
 The main point for exactness is a gap: for $n\ge5$, defect $6m-7n$ below five forces either defect zero or the exceptional size pair $(9,11)$. The graph need not be connected.
 
-**Verification scope.** Lean proves the two-sided bound, all displayed upper values for $n\ge6$, and the exact minima for $r=0,1$ there and at $n=9$. The sharper lower bounds needed for the other residues are proved in writing below.
+**Verification scope.** Lean proves the exact minimum at every order (including the exceptional values), and the gap for every admissible graph on at least five vertices.
 
-**Prior work.** The ladder upper construction and the leading upper coefficient are due to Caro, Lauri and Zarb (Theorem 2.5 and Proposition 2.8); see also their leaf obstruction (Lemma 2.2). We build directly on Zixuan He, [*Degree-monotone path saturation: linear edge bounds and explicit insertion obstructions*](https://doi.org/10.5281/zenodo.25122257), especially §§2.1–2.3 and Theorem 3. His stated lower bound (Theorem 1) specializes to $n+\lceil(n-3)/12\rceil$. His insertion tests and incidence count already give the ingredients for the coefficient $7/6$ in the leafless case with $mp=4$: runs have length at most two outside a possible triangle component, and at most one high vertex has only low neighbours. We give the arguments in full to cover smaller path orders, leaves and global constants, and then analyze the small defects. We do not claim the basic insertion method as new.
+**Prior work.** The ladder, the $K_4$ and $K_5-e$ fillers and the leading upper coefficient are due to Caro, Lauri and Zarb (Theorem 2.5 and Proposition 2.8); see also their leaf obstruction (Lemma 2.2). Our seven-vertex block is their $G_3$ after Lemma 2.2 (rim $1,4,2,6,3,5$, hub $0$). We use the construction, not the stated path order for this instance: $4,1,0,2$ is already nondecreasing. Saturation and compatibility with the ladder are checked below.
+
+We build directly on Zixuan He, [*Degree-monotone path saturation: linear edge bounds and explicit insertion obstructions*](https://doi.org/10.5281/zenodo.25122257), especially §§2.1–2.3 and Theorem 3. His stated lower bound (Theorem 1) specializes to $n+\lceil(n-3)/12\rceil$. His insertion tests and incidence count already give the ingredients for the coefficient $7/6$ in the leafless case with $mp=4$: runs have length at most two outside a possible triangle component, and at most one high vertex has only low neighbours. We give the arguments in full to cover smaller path orders, leaves and global constants, and then analyze the small defects. We do not claim the basic insertion method as new.
 
 ## Local restrictions
 
@@ -115,13 +117,10 @@ The checks are kernel proofs in Lean, also reproducible by the independent integ
 
 ## Reproduction and formal scope
 
-Run `python3 results/degree-monotone-saturation-five/verify.py` from the repository root for the finite blocks, bridge tests, and an edge-replacement mutation test.
+Run `python3 results/degree-monotone-saturation-five/verify.py` from the repository root for the finite blocks, bridge tests, independent order-five check and an edge-replacement mutation test.
 
-The Lean module [DegreeMonotoneSaturationFive](../../lean/Conjectures/DegreeMonotoneSaturationFive.lean) uses arbitrary finite vertex types with symmetric loopless Boolean adjacency. `Graph.after` tests the new adjacency and the two degree increments, without requiring the path to traverse the inserted edge. `Graph.Minimum` uses the least feasible edge count, including attainment. In namespace `DegreeMonotoneSaturationFive.Graph`:
+The Lean proofs are in [DegreeMonotoneSaturationFive](../../lean/Conjectures/DegreeMonotoneSaturationFive.lean) and [DegreeMonotoneSaturationFiveExact](../../lean/Conjectures/DegreeMonotoneSaturationFiveExact.lean). They use arbitrary finite vertex types with symmetric loopless Boolean adjacency. `Graph.after` tests the new adjacency and the two degree increments, without requiring the path to traverse the inserted edge. `Graph.Minimum` uses the least feasible edge count, including attainment. In namespace `DegreeMonotoneSaturationFive.Graph`:
 
-* `lower` gives $7n\le6m$ for every admissible graph on $n\ge5$ vertices.
-* `upper` gives the stated constructions at every $n\ge6$, using kernel-checked block and bridge lemmas and closure under adding ladders.
-* `bounds` gives $7n\le6h(n,5)\le7n+10$ for $n\ge6$, proving $h(n,5)=7n/6+O(1)$.
-* `progressions` gives $h(n,5)=\lceil7n/6\rceil$ for $n\ge6$ with $r=0,1$ or $n=9$.
-
-The full classification of small defects and the orders below six are not claimed as formalized.
+* `upper` gives the constructions at every $n\ge6$, using kernel-checked block and bridge lemmas and closure under adding ladders.
+* `defect_gap` proves that every admissible graph of order $n\ge5$ has $6m=7n$, $(n,m)=(9,11)$, or $6m\ge7n+5$. At order five Lean checks ten independent adjacency bits, reducing by degree sorting; the argument at larger orders is structural.
+* `exact_minimum` proves $h(n,5)$ at all orders; `exact_residues` gives the displayed six-residue formula including the exception. `atFive` and `atNine` specialize to the two small values.

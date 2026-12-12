@@ -95,7 +95,24 @@ def check(n, m, edges):
             adj[y].remove(x)
 
 
+def order_five():
+    """All 2^10 labeled graphs, without the Lean symmetry reduction."""
+    pairs = [(x, y) for x in range(5) for y in range(x + 1, 5)]
+    counts = [0] * 11
+    for mask in range(1 << len(pairs)):
+        edges = [pair for i, pair in enumerate(pairs) if mask & (1 << i)]
+        try:
+            check(5, len(edges), edges)
+        except ValueError:
+            continue
+        counts[len(edges)] += 1
+    if counts != [0] * 9 + [10, 0]:
+        raise RuntimeError(f"unexpected order-five counts: {counts}")
+    print("order five: exactly the ten labeled K5 minus one edge")
+
+
 def main():
+    order_five()
     a, b, ladder = BLOCKS['ladder']
     for name, (n, m, edges) in BLOCKS.items():
         check(n, m, edges)
