@@ -94,6 +94,7 @@ import Conjectures.PetrTemperateIntersecting
 import Conjectures.QFanoPacking.Basic
 import Conjectures.QFanoPacking.Design
 import Conjectures.QFanoPacking.Flat
+import Conjectures.QFanoPacking.Girth
 import Conjectures.QFanoPacking.Grid
 import Conjectures.QFanoPacking.Missing
 import Conjectures.QFanoPacking.Polarity
