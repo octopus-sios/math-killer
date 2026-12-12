@@ -96,6 +96,10 @@ import Conjectures.StanleyJackNearPieri
 import Conjectures.ThompsonCyclicMatrix
 import Conjectures.ThompsonPartition
 import Conjectures.ThompsonTernary
+import Conjectures.ThompsonLarge
+import Conjectures.ThompsonLow
+import Conjectures.ThompsonPeriod
+import Conjectures.ThompsonPacket
 import Conjectures.ThompsonFive
 import Conjectures.ThompsonDefects
 import Conjectures.ThompsonBlocks
