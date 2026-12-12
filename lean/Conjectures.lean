@@ -91,6 +91,7 @@ import Conjectures.NabergallChordalDiagrams.Split
 import Conjectures.NabergallChordalDiagrams.Triangulation
 import Conjectures.PattanayakTwoDegenerateLinearArboricity
 import Conjectures.PetrTemperateIntersecting
+import Conjectures.QFanoPacking
 import Conjectures.QFanoPacking.Basic
 import Conjectures.QFanoPacking.Design
 import Conjectures.QFanoPacking.Flat
@@ -101,6 +102,7 @@ import Conjectures.QFanoPacking.Polarity
 import Conjectures.QFanoPacking.Quad
 import Conjectures.QFanoPacking.Shadow
 import Conjectures.QFanoPacking.Spanning
+import Conjectures.QFanoPacking.Trade
 import Conjectures.ReinerStantonQBinomialUnimodality
 import Conjectures.StanleyJackNearPieri
 import Conjectures.ThompsonCyclicMatrix
