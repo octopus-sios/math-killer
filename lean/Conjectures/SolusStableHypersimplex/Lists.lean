@@ -1,5 +1,5 @@
 import Conjectures.SolusStableHypersimplex.Tokens
-import Conjectures.SolusStableHypersimplex
+import Conjectures.SolusStableHypersimplex.Windows
 import Mathlib.Data.Multiset.Sort
 import Mathlib.Data.Sym.Card
 import Mathlib.Order.Interval.Finset.Nat
