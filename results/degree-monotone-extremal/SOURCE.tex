@@ -1,0 +1,59 @@
+% Primary-source excerpts, from arXiv TeX (line endings normalized).
+% Caro, Lauri, Zarb, Degree Monotone Paths, arXiv:1405.1812v1.
+% https://arxiv.org/abs/1405.1812v1
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+% Sect. 1:
+A path $P=v_1\ldots v_k$ in a graph $G$ is said to be a \emph{degree monotone path} of length $k$ if $deg(v_1) \leq deg(v_2) \leq \ldots \leq deg(v_k)$ or $deg(v_1) \geq deg(v_2) \geq \ldots \geq deg(v_k)$.
+
+The paper \cite{updownhilldom} explicitly addresses the problem:  what can be said about the maximum length of a downhill, respectively uphill, path in a graph $G$.  In this paper we use the term degree monotone path to unify the idea of an uphill and downhill path.  We define the following parameter:  given a connected graph $G$, $mp(G)$ is the length of the largest degree monotone path in $G$.  The following natural problems concerning this parameter arise:
+
+% Sect. 3, introduction and Proposition 3.4:
+We now turn our attention to $f(n,k)$.  Recall that we define $ f(n,k) =\max\{ |E(G)|: |V(G)| = n, mp(G) < k\}$, that is the maximum number of edges in a graph on $n$ vertices with no degree monotone path of length $k$, and that  the Turan number $t(n,k)  = \max \{|E(G)|: |V(G)| = n, G \mbox{ contains no copy of } K_k\}$.  Trivially $t(n,2)=f(n,2)=0$, hence we assume $k \geq 3$.
+\begin{proposition}\label{A_n}
+Let $A_{n,k}$ be the family of sequences of integers  $1 \leq a_1 < a_2 < \ldots < a_{k-1}$ such that \[\sum_{i=1}^{i=k-1}a_i=n .\] Let \[g(n,k)=\max\{ \sum_{1 \leq i < j \leq k-1} a_i a_j:    \mbox{ over all sequences in  } A_{n,k}\}.\] Then $f(n,k) \geq g(n,k).$
+
+\end{proposition}
+
+% Sect. 5, p. 16:
+When we were investigating the relationship between $f(n,k)$ and the Turan numbers we defined the parameter $g(n,k)$ defined over all sequences of distinct $k-1$ integers summing to $n$, and we showed that $f(n,k) \geq g(n,k)$.  Although we have not been able to show that equality holds, we do conjecture that in fact, $f(n,k)=g(n,k)$ for $n \geq \frac{(k-1)(k+2)}{2}$.
+
+% Caro, Tuza, The Albertson--Turán problem and degree-monotone paths,
+% arXiv:2612.16388v1. https://arxiv.org/abs/2612.16388v1
+% Macros used below:
+\newtheorem{Theorem}{Theorem}
+\newtheorem{cor}[Theorem]{Corollary}
+\def \bcr {\begin{cor}}
+\def \ecr {\end{cor}}
+\def \rmmp {\mathrm{mp}}
+
+% Sect. 1:
+	Inspired by the Erd\H{o}s--Szekeres theorem on monotone subsequences, Caro, Lauri, and Zarb \cite{CLZ-a,CLZ-b} defined a path $v_1 v_2 \dots v_\ell$ in $G$ to be \emph{degree-monotone} if either $d_G(v_1) \leq \dots \leq d_G(v_\ell)$ or $d_G(v_1) \geq \dots \geq d_G(v_\ell)$, and denoted by $\rmmp (G)$ the maximum order (number of vertices) of such a path.
+	For $r \geq 2$, the corresponding Tur\'an-type extremal function is
+\[
+  g(n, r+1) = \max\{e(G) : |V(G)| = n,\, \rmmp (G) \leq r\} \,.
+\]
+
+	In order to avoid this triviality we will assume $r\geq 2$ throughout.
+
+	Using the parameter $r \in \mathbb{N}$ we define
+\[
+  Q_r(n) := \min \, \bigl\{ \, \sum_{i=1}^r \binom{a_i}{2} : 1 \leq a_1 < \dots < a_r,\; \sum_{i=1}^r a_i = n\bigr\}
+\]
+	and introduce its complementary function $f(n,r+1) := \binom{n}{2} - Q_r(n)$.
+
+% Sect. 4, Corollary 10:
+
+\bcr
+\label{cor:clz}
+	We have $g(n, r+1) = f(n, r+1)$ explicitly for all
+\[
+  n \geq \left\lceil r\left(\frac{r+1}{2} + \frac{r^3 + 3r^2 + 8r - 15}{24} + \sqrt{\frac{r^3 + 3r^2 + 11r - 15}{12}}\right) \right\rceil.
+\]
+
+\ecr
+
+% Sect. 6, p. 11, first question:
+	\item \textbf{Small values of $n$.} Corollary~\ref{cor:clz} establishes $g(n, r+1) = f(n, r+1)$ for all $n$ above an explicit $O(r^4)$ threshold.
+	It would be interesting to determine whether $g(n, r+1) = f(n, r+1)$ holds for all $n \geq \binom{r+1}{2}$, or to find the largest (or all) $n$ for which non-complete $r$-partite constructions can beat $f(n, r+1)$.
