@@ -839,6 +839,30 @@
       "proof_file": "results/sheehan-four-regular-second-hamiltonian-cycle/PROOF.md",
       "source_file": "results/sheehan-four-regular-second-hamiltonian-cycle/SOURCE.tex",
       "verify_script": "results/sheehan-four-regular-second-hamiltonian-cycle/verify.py"
+    },
+    {
+      "slug": "cubic-two-quasi-bisection",
+      "title": "Disproof of Hao–Luo–Máčajová's black-spectrum interval conjecture (Conjecture 4.1): 36-vertex counterexample and infinite 18m-vertex family",
+      "verdict": "disproved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Rong-Xia Hao, Yilun Luo, and Edita Máčajová",
+        "paper": "2-quasi-bisections of subcubic graphs",
+        "arxiv_id": "2612.10042v1",
+        "url": "https://arxiv.org/abs/2612.10042v1",
+        "target": "Conjecture 4.1 (interval assertion: the black spectrum of a connected cubic graph is an interval possibly with n/2 deleted)"
+      },
+      "summary": "Disproves the interval assertion of Hao–Luo–Máčajová Conjecture 4.1 end-to-end in Lean 4: for every m >= 2, constructs a connected simple cubic graph G_m on 18m vertices with a perfect matching whose valid 2-colouring black spectrum is {8m, ..., 10m} \\ {8m+1, 10m-1}, leaving two noncentral holes at distance m-1 from the midpoint (starting at 36 vertices with spectrum {16, 18, 20}). Formalized end-to-end on Mathlib's SimpleGraph (CubicTwoQuasiBisection.counterexamples, spectrum_iff, example36) and independently verified by exhaustive backtracking on G_2 in verify.py with a switched-matching negative control. Because the midpoint 9m is attained, the separate conditional in Conjecture 4.1 about graphs missing n/2 remains open.",
+      "proof_file": "results/cubic-two-quasi-bisection/PROOF.md",
+      "source_file": "results/cubic-two-quasi-bisection/SOURCE.tex",
+      "verify_script": "results/cubic-two-quasi-bisection/verify.py",
+      "lean_file": "lean/Conjectures/CubicTwoQuasiBisection.lean",
+      "lean_theorem": "CubicTwoQuasiBisection.counterexamples",
+      "lean_supporting_theorems": [
+        "CubicTwoQuasiBisection.spectrum_iff",
+        "CubicTwoQuasiBisection.example36"
+      ]
     }
   ]
 }

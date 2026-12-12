@@ -10,6 +10,7 @@ import Conjectures.Barranca.Trade
 import Conjectures.BarrancaInducedSubgraphSpectral
 import Conjectures.CardosoSubsetSynchronization
 import Conjectures.ConwayThrackleBound
+import Conjectures.CubicTwoQuasiBisection
 import Conjectures.EggertNilpotentAlgebraKourovka1752
 import Conjectures.Erdos86FlagAlgebra
 import Conjectures.Erdos86Obstructions
