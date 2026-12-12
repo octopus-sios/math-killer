@@ -1,0 +1,70 @@
+% Verbatim excerpts from Tong Niu, arXiv:2612.15582, introduction
+% (The game; Conjecture 1) and Cyclic groups: extension and obstructions.
+% Our results concern the p=29 case, reply-map obstruction and p=23 count,
+% not the entire conjecture. Additive convention: steps are differences.
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\Aut}{Aut}
+\subsection{The game}
+Let $G$ be a finite group of order $n$ with identity $e$. In the
+\emph{Gordon game} $\Gam(G)$, introduced by Isbell~\cite{Isbell1992}, a counter
+starts on $e$; White and Black move it alternately (White first), and the move
+to $x_{k+1}$ is legal iff
+\[
+x_{k+1}\notin\{e,x_1,\dots,x_k\}
+\quad\text{and}\quad
+x_k^{-1}x_{k+1}\notin\{x_1,\ x_1^{-1}x_2,\ \dots,\ x_{k-1}^{-1}x_k\}.
+\]
+So a play of length $k$ lists $k$ distinct nonidentity positions reached by $k$
+distinct \emph{steps} --- that is, it is a \emph{partial directed terrace} of
+$G$, and a play of the full length $n-1$ is a directed terrace, equivalently a
+\emph{sequencing} of $G$~\cite{Gordon1961}. The first player unable to move
+loses. Everything here is impartial, under the normal (last-player-wins)
+convention, so ``White wins'' means no more than that the start position is an
+$\mathcal N$-position; we write $W$ (resp.\ $B$) for a forced win for White
+(resp.\ Black).
+
+\begin{conjecture}[Isbell~\cite{Isbell1992}, as stated in DS10~\cite{DS10}]
+\label{conj:isbell}
+Black wins $\Gam(\Z_p)$ for every prime $p>5$.
+\end{conjecture}
+\subsection{One new prime}
+Pushing the cyclic solver past the tabulated range gives $\Gam(\Z_{21})=B$,
+$\Gam(\Z_{22})=W$ and $\Gam(\Z_{23})=B$. The last of these is the first test of
+Conjecture~\ref{conj:isbell} beyond the primes it was checked on, and the
+Conjecture survives it. These are complete-search values, each confirmed by two
+independent exhaustive solvers --- the bitmask engine
+\texttt{gordon\_group.c} (exact $64$-bit transposition keys) and the
+symmetry-reduced cyclic engine \texttt{gordon\_solve.c} (automorphism group
+$\Z_n^\times$) --- which between them also reproduce all nineteen published
+cyclic values. Of the three, $\Gam(\Z_{21})$ and $\Gam(\Z_{22})$ belong to the
+census and carry winning-strategy witnesses as well; $\Gam(\Z_{23})=B$ does
+not, and is the one value in this paper resting on solver agreement alone. We
+report them as such and claim nothing further.
+
+Why, then, has nobody written down a
+rule for cyclic play? We record three exact, finite obstructions to a rule-form
+strategy, each verified by exhaustive computation and \emph{not} extrapolated to
+all $n$:
+\begin{itemize}
+\item No affine reply map $d\mapsto ud+c$ $(u,c\in\Z_n)$ is a winning
+  strategy for the winner at any $n$ with $6\le n\le 13$: $756$ rules tested,
+  no survivor. The sweep is self-contained --- it decides the winner itself and
+  enumerates White's winning openings itself (they turn out to be the
+  involution and nothing else at $n=10$ and $n=12$), and then runs every pair
+  $(u,c)$ against every line of the opponent. In particular the
+  Tweedledum--Tweedledee pairing and its affine repairs fail in this range.
+% [Second item, on fat strategies, omitted.]
+\item For a prime $p$, White's opening is unique up to automorphism
+  (Isbell's reduction: $\Aut(\Z_p)=\Z_p^\times$ acts transitively on
+  $\Z_p\setminus\{0\}$), so the whole first exchange is a single number: how
+  many of the $p-3$ Black replies win. The counts are $2/4$, $7/8$, $7/10$,
+  $12/14$, $16/16$ for $p=7,11,13,17,19$. They do reach saturation inside that
+  range --- at $p=19$ \emph{every} reply wins --- but they do not climb
+  monotonically on the way there: the winning fraction falls from $7/8$ at
+  $p=11$ to $7/10$ at $p=13$. Black's difficulty, then, is not that good
+  replies are scarce. (We stop at $p=19$. The enumeration at $p=23$ is a
+  multi-hour run on the cyclic engine, and we report no count that both
+  engines have not produced and agreed on.)
+\end{itemize}

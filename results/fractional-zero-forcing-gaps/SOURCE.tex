@@ -1,0 +1,97 @@
+% Seyed Ahmad Mojallal, On two open problems concerning fractional zero forcing.
+% arXiv:2612.08785v1, https://arxiv.org/abs/2612.08785v1
+% Verbatim excerpts: preamble, definitions (§§1-2), block (§4), Question 6.3 (§6).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,microtype}
+\usepackage{tikz}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\mr}{\operatorname{mr}}
+\newcommand{\nullity}{\operatorname{null}}
+\newcommand{\nul}{\operatorname{null}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ft}{\operatorname{ft}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\epsbar}{\bar\epsilon}
+\newcommand{\Z}{Z}
+\newcommand{\Zs}{Z^*}
+\newcommand{\FG}{\mathcal F_G}
+\DeclareMathOperator{\col}{col}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={On two open problems concerning fractional zero forcing},pdfauthor={Seyed Ahmad Mojallal},pdfsubject={Counterexamples for fractional zero forcing}}
+\title{On two open problems concerning fractional zero forcing}
+\author{Seyed Ahmad Mojallal\\[2pt]
+\small Department of Mathematics, Simon Fraser University\\
+\small Burnaby, British Columbia, Canada}
+\date{}
+\begin{document}
+
+% Section 1
+In the zero forcing process, vertices are either filled or unfilled. Its rule is very simple: a filled vertex with exactly one unfilled neighbor can force that neighbor to become filled. A set of vertices is a zero forcing set if, starting with precisely those vertices filled, repeated application of this rule fills every vertex of $G$. The zero forcing number $Z(G)$ is the minimum cardinality of a zero forcing set. It was shown in \cite{AIM2008} that $M(G)\le Z(G)$.
+
+A fort of $G$ is a nonempty set $F\subseteq V(G)$ such that $|N_G(v)\cap F|\ne1$ for every $v\notin F$. A set is a zero forcing set if and only if it intersects every fort. Cameron, Hogben, Kenter, Mojallal, and Schuerger \cite{CameronEtAl2026} introduced the fort number $\ft(G)$, the maximum cardinality of a collection of pairwise disjoint forts, and the fractional zero forcing number $Z^*(G)$, the fractional transversal number of the hypergraph of minimal forts. For every graph $G$,
+\begin{equation}\label{eq:hierarchy}
+\ft(G)\le Z^*(G)\le Z(G)\quad\text{and}\quad M(G)\le Z(G).
+\end{equation}
+
+% Section 2
+All graphs are finite, simple, and undirected. The minimum rank of $G$ is $\mr(G)=\min\{\rank A:A\in\Sg(G)\}=|V(G)|-M(G)$.
+We take all four parameters to be zero on the empty graph. The vector $e_v$ denotes a standard basis vector.
+
+A set is zero forcing if and only if it meets every fort: a fort disjoint from the initial filled set cannot be entered by a first force, whereas the nonempty set of unfilled vertices at a stalled process is a fort.
+
+By linear programming duality, the fractional transversal and fractional matching numbers of the fort hypergraph coincide (see \cite{CameronEtAl2026}). The corresponding formulations, using all forts rather than only minimal forts, are
+\begin{equation}\label{eq:primal}
+Z^*(G)=\min\left\{\sum_{v\in V(G)}w_v:w_v\ge0,\quad\sum_{v\in F}w_v\ge1\text{ for every fort }F\right\}
+\end{equation}
+ and
+\begin{equation}\label{eq:dual}
+Z^*(G)=\max\left\{\sum_F y_F:y_F\ge0,\quad\sum_{F\ni v}y_F\le1\text{ for every }v\right\}.
+\end{equation}
+They give $\ft\le Z^*\le Z$. The inequality $M\le Z$ follows by propagating zeros in a null vector along a zero forcing sequence \cite{AIM2008}.
+
+
+% Section 4
+Fix integers $r,s\ge2$.  Define $G_{r,s}$ as follows.  Begin with a triangle
+on vertices $a,b,c$.  Add internally disjoint paths
+\[
+   a-x_1-x_2-\cdots-x_{2r-1}-c
+\]
+and
+\[
+   b-y_1-y_2-\cdots-y_{2s-1}-c,
+\]
+retain the triangle edges $ab,bc,ca$, and attach leaves $\alpha$ and $\beta$
+by the edges $a\alpha$ and $b\beta$, respectively.  Thus $ac$ together with
+the $x$-path is an odd cycle of order $2r+1$, and $bc$ together with the
+$y$-path is an odd cycle of order $2s+1$.  The order of $G_{r,s}$ is
+\begin{equation}\label{E:eq:Grs-order}
+   |V(G_{r,s})|=2r+2s+3.
+\end{equation}
+
+% Section 6, Question 6.3
+\setcounter{section}{6}\setcounter{theorem}{2}
+The examples in Section~\ref{sec:equality} satisfy $\ft(G)=Z(G)/2$.
+\begin{question}
+If $Z^*(G)=Z(G)$, must $\ft(G)\ge Z(G)/2$?
+\end{question}
+\end{document}

@@ -816,7 +816,7 @@
       "slug": "unique-maximum-colouring-open-neighbourhood-planar",
       "title": "Five colours do not suffice for unique maxima on open neighbourhoods of planar graphs",
       "verdict": "disproved",
-      "status": "🟢",
+      "status": "✅",
       "date": "2026-11-28",
       "source": {
         "authors": "Igor Fabrici, Borut Lužar, Simona Rindošová, and Roman Soták",
@@ -827,10 +827,19 @@
         "url": "https://arxiv.org/abs/2202.02570v2",
         "target": "Conjecture 9.1(c); restated by Sedlar–Škrekovski as Conjecture 1(ii), arXiv:2611.23478"
       },
-      "summary": "A connected simple planar graph on 394 vertices requires exactly six colours for a unique maximum on every open neighbourhood, even when adjacent vertices may share a colour. A separate proof gives seven colours for every isolate-free planar graph, leaving the class maximum at six or seven.",
+      "summary": "Disproves Fabrici–Lužar–Rindošová–Soták Conjecture 9.1(c) (restated as Sedlar–Škrekovski Conjecture 1(ii); only Fabrici et al. Conjecture 9.1(c) was checked against the primary source): a connected simple planar graph on 394 vertices requires exactly six colours for an improper open-neighbourhood unique-maximum colouring. The ✅ Lean 4 badge (7 modules, UniqueMaximumPlanar.counterexample) covers this 394-vertex disproof ONLY. A separate unbadged written supplement (not formalized in Lean 4, using Sedlar–Škrekovski Lemma 11 and Wendland's five-colour facial theorem) shows seven colours always suffice for isolate-free planar graphs, leaving the class maximum at six or seven.",
       "proof_file": "results/unique-maximum-colouring-open-neighbourhood-planar/PROOF.md",
       "source_file": "results/unique-maximum-colouring-open-neighbourhood-planar/SOURCE.tex",
-      "verify_script": "results/unique-maximum-colouring-open-neighbourhood-planar/verify.py"
+      "verify_script": "results/unique-maximum-colouring-open-neighbourhood-planar/verify.py",
+      "lean_file": "lean/Conjectures/UniqueMaximumPlanar.lean",
+      "lean_theorem": "UniqueMaximumPlanar.counterexample",
+      "lean_supporting_theorems": [
+        "UniqueMaximumPlanar.exact_six",
+        "UniqueMaximumPlanar.not_five",
+        "UniqueMaximumPlanar.has_six",
+        "UniqueMaximumPlanar.planar",
+        "UniqueMaximumPlanar.connected"
+      ]
     },
     {
       "slug": "q-fano-packing",
@@ -899,9 +908,9 @@
     },
     {
       "slug": "ramsey-pendant-hexagon-broom",
-      "title": "Exact diagonal Ramsey number of an even cycle with pendant edges at one vertex: R(C_n^k) = 2k + n - 1 (Om Shah, Question 6.1)",
+      "title": "Exact diagonal Ramsey number of an even cycle with pendant leaves at one vertex: R(C_n^k) = 2k + n - 1 for even n >= 8, k >= n/2, k + n/2 odd (Om Shah, Question 6.1)",
       "verdict": "proved",
-      "status": "⬜",
+      "status": "✅",
       "date": "2026-12-12",
       "source": {
         "authors": "Om Shah",
@@ -910,9 +919,14 @@
         "url": "https://arxiv.org/abs/2612.03131v1",
         "target": "Question 6.1: for even n >= 8 and k >= n/2 with k + n/2 odd, is R(C_n^k) = 2k + n - 1?"
       },
-      "summary": "Proves Om Shah's Question 6.1 affirmatively in full: for every even n >= 8 and every k >= n/2 with k + n/2 odd, the diagonal Ramsey number of the cycle C_n with k pendant leaves attached at a single centre vertex is R(C_n^k) = 2k + n - 1 — matching the broom Ramsey number R(B_{k,n}) of Yu and Li (2016) rather than the larger star value predicted by Low and Kapbasov's Conjecture 4.2 in this parity. The self-contained proof splits into balanced colourings (via longest-path extension and endpoint shifting inside a neighbourhood) and unbalanced colourings (via a unified three-case bipartite covering lemma proved inline from scratch). Independently audited; queued for Lean 4 formalization.",
+      "summary": "Proves Om Shah's Question 6.1 affirmatively in full: for every even n >= 8 and every k >= n/2 with k + n/2 odd, the diagonal Ramsey number of the cycle C_n with k pendant leaves attached at a single centre vertex is R(C_n^k) = 2k + n - 1 — matching the broom Ramsey number R(B_{k,n}) of Yu and Li (2016) rather than the larger star value predicted by Low and Kapbasov's Conjecture 4.2 in this parity. Formalized end-to-end in Lean 4 (PendantCycle.shah, both upper and lower bounds, via longest-path endpoint shifting in balanced colourings and a unified bipartite covering lemma in unbalanced colourings).",
       "proof_file": "results/ramsey-pendant-hexagon-broom/PROOF.md",
-      "source_file": "results/ramsey-pendant-hexagon-broom/SOURCE.tex"
+      "source_file": "results/ramsey-pendant-hexagon-broom/SOURCE.tex",
+      "lean_file": "lean/Conjectures/RamseyPendantHexagonBroom.lean",
+      "lean_theorem": "PendantCycle.shah",
+      "lean_supporting_theorems": [
+        "PendantCycle.upper"
+      ]
     },
     {
       "slug": "well-ve-covered-girth",
@@ -1102,7 +1116,7 @@
       "slug": "defant-dilated-tree-narayana",
       "title": "Colin Defant's dilated-tree Narayana question (ques:dilatedTrees): log-concavity with no internal zeros for all arbitrarily dilated tree zonotopes",
       "verdict": "partially_proved",
-      "status": "⬜",
+      "status": "✅",
       "date": "2026-12-12",
       "source": {
         "authors": "Colin Defant",
@@ -1111,9 +1125,15 @@
         "url": "https://arxiv.org/abs/2611.13479v2",
         "target": "Further Directions ('Beyond Binary Nestohedra', ques:dilatedTrees): log-concavity half proved in full; real-rootedness open"
       },
-      "summary": "Settles the log-concavity half of Colin Defant's question ques:dilatedTrees (arXiv:2611.13479v2): for any tree on [r] and any positive integer weights a_v, m_e, the Narayana transform over the arbitrarily dilated tree zonotope P = a + sum_e m_e Delta_e has log-concave coefficients with no internal zeros. Proved via Chebyshev-basis divided-difference matrices and Brändén–Huh Lorentzian polynomials. Real-rootedness remains open; independently audited and queued for Lean 4 formalization.",
+      "summary": "Settles the log-concavity half of Colin Defant's question ques:dilatedTrees (arXiv:2611.13479v2): for any tree on [r] and any positive integer weights a_v, m_e, the Narayana transform over the arbitrarily dilated tree zonotope P = a + sum_e m_e Delta_e has log-concave coefficients with no internal zeros. Formalized end-to-end in Lean 4 across 18 modules (TreeNarayana.Tree.log_concave and TreeNarayana.Tree.support) in the exact edge-allocation formulation via Chebyshev-basis divided-difference matrices and Lorentzian forms; the geometric zonotope-lattice-point bijection is on paper, and real-rootedness remains open.",
       "proof_file": "results/defant-dilated-tree-narayana/PROOF.md",
-      "source_file": "results/defant-dilated-tree-narayana/SOURCE.tex"
+      "source_file": "results/defant-dilated-tree-narayana/SOURCE.tex",
+      "lean_file": "lean/Conjectures/DefantDilatedTreeNarayana.lean",
+      "lean_theorem": "TreeNarayana.Tree.log_concave",
+      "lean_supporting_theorems": [
+        "TreeNarayana.Tree.support",
+        "TreeNarayana.Tree.polynomial_eq"
+      ]
     },
     {
       "slug": "randic-claw-free-infimum",
@@ -1174,6 +1194,135 @@
       "summary": "Proves sharp bounded O(1) remainders for the maximum Bapat–Sunder eigenvalue ratio over real and complex correlation matrices of order n: b_R(n) = (1/2) log n + O(1) (attained already at rank 3) and b_C(n) = log n + O(1) (attained already at rank 2), closing the O(log log n) lower-bound gap and settling Open Problem 1 of Evidence Press 0.1.0-candidate (DOI 10.5281/zenodo.24509057). Does not settle Open Problem 2 (the least order of a real counterexample, Chalmers §2).",
       "proof_file": "results/bapat-sunder-eigenvalue-ratio-remainder/PROOF.md",
       "source_file": "results/bapat-sunder-eigenvalue-ratio-remainder/SOURCE.tex"
+    },
+    {
+      "slug": "daykin-r-wise-union-degree",
+      "title": "Daykin's 3-wise union degree conjecture (Frankl–Wang Conj. 1.4): minimum degree <= 2^{n-4} whenever every pair leaves at least 26 points uncovered",
+      "verdict": "partially_proved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Peter Frankl and Jian Wang",
+        "paper": "The Minimum Degree of Four-wise Union Families",
+        "arxiv_id": "2612.09658v1",
+        "url": "https://arxiv.org/abs/2612.09658v1",
+        "target": "Conjecture 1.4 (r = 3) & §4: partial resolution under pair-gap hypothesis t_2 >= 26"
+      },
+      "summary": "Proves the r = 3 case of Daykin's union-degree conjecture (Frankl–Wang Conjecture 1.4, arXiv:2612.09658v1) whenever every pair of members leaves at least 26 points uncovered (t_2 >= 26): any covering family F on n >= 4 points with no three members covering X has a point of degree at most 2^{n-4}. More sharply, any counterexample must contain near-covering pairs on the high-influence coordinates. Formalized end-to-end in Lean 4 (DaykinRWiseUnionDegree.daykin_of_pair_gap) via Fourier trace splitting on the downward closure; the unrestricted r = 3 conjecture (small pair gaps) remains open.",
+      "proof_file": "results/daykin-r-wise-union-degree/PROOF.md",
+      "source_file": "results/daykin-r-wise-union-degree/SOURCE.tex",
+      "lean_file": "lean/Conjectures/DaykinRWiseUnionDegree.lean",
+      "lean_theorem": "DaykinRWiseUnionDegree.daykin_of_pair_gap",
+      "lean_supporting_theorems": [
+        "DaykinRWiseUnionDegree.localise",
+        "DaykinRWiseUnionDegree.localise25"
+      ]
+    },
+    {
+      "slug": "isbell-gordon-game-primes",
+      "title": "Isbell's Gordon game at p = 29 (Black wins via reply -2x), all 20 opening replies at p = 23, and a Lean-verified step-only reply obstruction for all primes p >= 11",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Tong Niu (citing John Isbell, 1992)",
+        "paper": "The Gordon game of a group of order at most 22",
+        "arxiv_id": "2612.15582v1",
+        "url": "https://arxiv.org/abs/2612.15582v1",
+        "target": "Conjecture 1 (Isbell's prime-order Gordon game conjecture) & §5 obstructions"
+      },
+      "summary": "Establishes the next open prime case of Isbell's Gordon game conjecture (Niu, arXiv:2612.15582v1, Conjecture 1): in Z_29, Black wins by answering any opening step x with -2x, certified by an explicit compressed strategy (data/strategy29.xz) replayed exactly across ~5 billion choices via C++/OpenMP in verify.py (with mutation checks). Also certifies that at p = 23 all 20/20 legal opening exchanges win for Black. Separately, formalizes in Lean 4 (IsbellGordonGamePrimes.noThreeReplies) that for every prime p >= 11, no fixed function of the last White step alone can prescribe even three legal Black replies uniformly over all plays. The general conjecture for all primes p > 5 remains open.",
+      "proof_file": "results/isbell-gordon-game-primes/PROOF.md",
+      "source_file": "results/isbell-gordon-game-primes/SOURCE.tex",
+      "verify_script": "results/isbell-gordon-game-primes/verify.py",
+      "lean_partial_file": "lean/Conjectures/IsbellGordonGamePrimes.lean",
+      "lean_partial_theorems": [
+        "IsbellGordonGamePrimes.noThreeReplies"
+      ]
+    },
+    {
+      "slug": "kourovka-20-21-verret-c12-a4-normal-subgroups",
+      "title": "Kourovka Notebook 20.21 (Verret): Every witness for C_12 and A_4 quotient compatibility requires a non-class-2 two-generator subgroup in L",
+      "verdict": "partially_proved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Gabriel Verret (contributed by Marston Conder)",
+        "paper": "The Kourovka Notebook: Unsolved Problems in Group Theory (21st edition)",
+        "arxiv_id": "1401.0300v51",
+        "url": "https://arxiv.org/abs/1401.0300v51",
+        "target": "Problem 20.21: necessary structural obstructions on finite groups with isomorphic normal K, L and G/K = C_12, G/L = A_4"
+      },
+      "summary": "Proves two structural obstructions for Kourovka Notebook Problem 20.21 (existence of a finite group G with isomorphic normal subgroups K, L such that G/K = C_12 and G/L = A_4). The ✅ Lean 4 badge covers the first headline theorem ONLY (Verret.required_pair): in every witness, some two elements of L generate a subgroup of nilpotency class > 2 (or non-nilpotent), via an explicit power-identity obstruction at a minimal 2-power order threshold. A second paper-only theorem proves that the intersection N = K cap L cannot have all squares central in N (with no exponent restriction). Existence of a witness remains unresolved.",
+      "proof_file": "results/kourovka-20-21-verret-c12-a4-normal-subgroups/PROOF.md",
+      "source_file": "results/kourovka-20-21-verret-c12-a4-normal-subgroups/SOURCE.tex",
+      "lean_file": "lean/Conjectures/Kourovka2021Verret.lean",
+      "lean_theorem": "Verret.required_pair"
+    },
+    {
+      "slug": "kourovka-21-130-sun-distinct-cyclic-sums",
+      "title": "Kourovka Notebook 21.130 (Z.-W. Sun): Distinct cyclic adjacent sums for every odd-size subset of a cyclic group, projection/even-gap criteria, and prime-order rainbow paths",
+      "verdict": "partially_proved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Zhi-Wei Sun",
+        "paper": "The Kourovka Notebook: Unsolved Problems in Group Theory (21st edition); arXiv:1309.1679 Conjecture 3.3(i)",
+        "arxiv_id": "1401.0300v51",
+        "url": "https://arxiv.org/abs/1401.0300v51",
+        "target": "Problem 21.130: cyclic orderings with all adjacent sums distinct in odd-order finite abelian groups"
+      },
+      "summary": "Proves density-free sufficient criteria for Z.-W. Sun's cyclic adjacent-sum conjecture (Kourovka Notebook 21.130) in finite odd-order abelian groups G, all formalized end-to-end in Lean 4: (1) every odd-size subset A (|A| > 2) admitting a homomorphism to Z/mZ with fibers of size <= 2 — in particular every odd-size subset of any cyclic group — has a cyclic ordering with all adjacent sums distinct, plus an orientation/short-fiber extension; (2) for even |A| = 2r separated by a cyclic projection, unequal opposite circular gaps across r - 1 pairs suffice; (3) in a prime cyclic group Z/pZ, any two distinct elements of an even-size subset can be prescribed as endpoints of a spanning path with distinct adjacent sums, so a single uniquely represented sum suffices for a cycle. The general conjecture remains open.",
+      "proof_file": "results/kourovka-21-130-sun-distinct-cyclic-sums/PROOF.md",
+      "source_file": "results/kourovka-21-130-sun-distinct-cyclic-sums/SOURCE.tex",
+      "lean_file": "lean/Conjectures/SunCyclicSums.lean",
+      "lean_theorem": "SunCyclicSums.cyclic_odd",
+      "lean_supporting_theorems": [
+        "SunCyclicSums.odd_of_at_most_two",
+        "SunCyclicSums.odd_of_orientation",
+        "SunCyclicSums.odd_of_short_fibers",
+        "SunCyclicSums.even_of_unequal_gaps",
+        "SunCyclicSums.prime_even_path",
+        "SunCyclicSums.prime_even_of_unique"
+      ]
+    },
+    {
+      "slug": "fractional-zero-forcing-gaps",
+      "title": "Disproof of Mojallal Question 6.3: A 131-vertex graph with fractional zero forcing number Z* = Z = 19 but fort number ft = 9 < Z*/2",
+      "verdict": "disproved",
+      "status": "✅",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Seyed Ahmad Mojallal",
+        "paper": "On two open problems concerning fractional zero forcing",
+        "arxiv_id": "2612.08785v1",
+        "url": "https://arxiv.org/abs/2612.08785v1",
+        "target": "Question 6.3: does ft(G) >= Z*(G)/2 hold for every graph?"
+      },
+      "summary": "Answers Mojallal's Question 6.3 (arXiv:2612.08785v1) in the negative via an explicit 131-vertex simple graph H_2 having fractional and integral zero forcing number Z*(H_2) = Z(H_2) = 19 yet maximum pairwise-disjoint fort packing ft(H_2) = 9 < 19/2. Formalized end-to-end in Lean 4 (FractionalZeroForcingGaps.counterexample, using the exact all-forts transversal formulation) and independently checked in verify.py. The infinite connected (64t + 3)-vertex family H_t with Z* = Z = 9t + 1 and ft = 4t + 1 (ratio approaching 4/9) and connectedness are presented as separate prose in PROOF.md.",
+      "proof_file": "results/fractional-zero-forcing-gaps/PROOF.md",
+      "source_file": "results/fractional-zero-forcing-gaps/SOURCE.tex",
+      "verify_script": "results/fractional-zero-forcing-gaps/verify.py",
+      "lean_file": "lean/Conjectures/FractionalZeroForcingGaps.lean",
+      "lean_theorem": "FractionalZeroForcingGaps.counterexample"
+    },
+    {
+      "slug": "distance-biregular-15-36",
+      "title": "Symmetry obstruction for the open (15, 36) distance-biregular array on 216 + 90 vertices (Fernández et al. §7)",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Blas Fernández, Ferdinand Ihringer, Sabrina Lato, and Akihiro Munemasa",
+        "paper": "New Constructions of Distance-Biregular Graphs",
+        "arxiv_id": "2504.21488v4",
+        "url": "https://arxiv.org/abs/2504.21488v4",
+        "target": "Section 7 yellow open array (15; 1, 3, 28, 15), (36; 1, 6, 14, 36) on 216 + 90 vertices"
+      },
+      "summary": "Proves a symmetry obstruction for the open distance-biregular array (15; 1, 3, 28, 15), (36; 1, 6, 14, 36) on 216 + 90 vertices (Fernández–Ihringer–Lato–Munemasa, arXiv:2504.21488v4, §7 yellow entry): no candidate graph can have an automorphism group transitive on the 216 degree-15 vertices or on the 90 degree-36 vertices (more strongly, no 3-group of automorphisms has all 216-side orbit lengths divisible by 27), and the only possible prime divisors of |Aut(G)| are 2, 3, and 5. Certified by exact integer finite-group action checks for orders 27, 180, and 360 in verify.py; general existence without vertex-transitivity remains unresolved.",
+      "proof_file": "results/distance-biregular-15-36/PROOF.md",
+      "source_file": "results/distance-biregular-15-36/SOURCE.tex",
+      "verify_script": "results/distance-biregular-15-36/verify.py"
     }
   ]
 }

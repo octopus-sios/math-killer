@@ -44,6 +44,25 @@ import Conjectures.BarrancaInducedSubgraphSpectral
 import Conjectures.CardosoSubsetSynchronization
 import Conjectures.ConwayThrackleBound
 import Conjectures.CubicTwoQuasiBisection
+import Conjectures.DaykinRWiseUnionDegree
+import Conjectures.DefantDilatedTreeNarayana
+import Conjectures.DefantDilatedTreeNarayana.Contract
+import Conjectures.DefantDilatedTreeNarayana.Edge
+import Conjectures.DefantDilatedTreeNarayana.Forms
+import Conjectures.DefantDilatedTreeNarayana.LC
+import Conjectures.DefantDilatedTreeNarayana.Link
+import Conjectures.DefantDilatedTreeNarayana.Merge
+import Conjectures.DefantDilatedTreeNarayana.Ops
+import Conjectures.DefantDilatedTreeNarayana.Pair
+import Conjectures.DefantDilatedTreeNarayana.Prod
+import Conjectures.DefantDilatedTreeNarayana.Reflection
+import Conjectures.DefantDilatedTreeNarayana.Seam
+import Conjectures.DefantDilatedTreeNarayana.Slices
+import Conjectures.DefantDilatedTreeNarayana.Support
+import Conjectures.DefantDilatedTreeNarayana.Symbol
+import Conjectures.DefantDilatedTreeNarayana.Tensor
+import Conjectures.DefantDilatedTreeNarayana.Tree
+import Conjectures.DefantDilatedTreeNarayana.Walk
 import Conjectures.DingLiRuzsaNumbersRMSix
 import Conjectures.EggertNilpotentAlgebraKourovka1752
 import Conjectures.EmcK3LpTightness
@@ -57,8 +76,10 @@ import Conjectures.FouliSylvesterMatroids.Key
 import Conjectures.FouliSylvesterMatroids.Poly
 import Conjectures.FouliSylvesterMatroids.Quadrics
 import Conjectures.FouliSylvesterMatroids.Syzygy
+import Conjectures.FractionalZeroForcingGaps
 import Conjectures.GuanTransversalAchievement
 import Conjectures.HerzogSchonheimNonSolvable
+import Conjectures.IsbellGordonGamePrimes
 import Conjectures.KashimaOzekiKtreeOddColoring
 import Conjectures.KashimaOzekiKtreeOddColoring.Basic
 import Conjectures.KashimaOzekiKtreeOddColoring.Canon
@@ -83,6 +104,7 @@ import Conjectures.Kourovka1846SquareOvergroup.Cosets
 import Conjectures.Kourovka1846SquareOvergroup.Reduction
 import Conjectures.Kourovka1846SquareOvergroup.Table
 import Conjectures.Kourovka1846SquareOvergroup.Upper
+import Conjectures.Kourovka2021Verret
 import Conjectures.LineAllEvenNonplanarMin
 import Conjectures.ManickamMiklosSinghi
 import Conjectures.ManickamMiklosSinghi.BernoulliOneSeventh
@@ -157,6 +179,7 @@ import Conjectures.QFanoPacking.Quad
 import Conjectures.QFanoPacking.Shadow
 import Conjectures.QFanoPacking.Spanning
 import Conjectures.QFanoPacking.Trade
+import Conjectures.RamseyPendantHexagonBroom
 import Conjectures.RandicClawFreeInfimum
 import Conjectures.ReinerStantonQBinomialUnimodality
 import Conjectures.SolusStableHypersimplex
@@ -171,6 +194,7 @@ import Conjectures.SolusStableHypersimplex.Series
 import Conjectures.SolusStableHypersimplex.Tokens
 import Conjectures.SolusStableHypersimplex.Windows
 import Conjectures.StanleyJackNearPieri
+import Conjectures.SunCyclicSums
 import Conjectures.SymmetricHadamard6484
 import Conjectures.ThompsonBatches
 import Conjectures.ThompsonBinary
@@ -252,6 +276,13 @@ import Conjectures.TuzaFive.Three
 import Conjectures.TuzaFive.Threshold
 import Conjectures.TuzaFive.Trip
 import Conjectures.TuzaFiveVertexBipartizer
+import Conjectures.UniqueMaximumPlanar
+import Conjectures.UniqueMaximumPlanar.Closure
+import Conjectures.UniqueMaximumPlanar.Euler
+import Conjectures.UniqueMaximumPlanar.Projection
+import Conjectures.UniqueMaximumPlanar.Reduction
+import Conjectures.UniqueMaximumPlanar.Subrotation
+import Conjectures.UniqueMaximumPlanar.Tight
 import Conjectures.WellVeCoveredGirth
 import Conjectures.WillemsBrauerCharacterSquares
 import Conjectures.YiboGaoCoxeterGeodesicHull
@@ -271,10 +302,3 @@ import Conjectures.YuanParriloRank
 import Conjectures.YuanParriloSmall
 import Conjectures.YuanParriloTrace
 import Conjectures.YuanParriloWick
-
-/-! Root module importing every verified conjecture module under `Conjectures/`.
-
-Keep this file in exact 1-to-1 sync with `lean/Conjectures/*.lean` (enforced by
-`scripts/check_catalog.py`), so `ProofAudit.lean` and CI audit every published
-theorem transitively.
--/

@@ -1,0 +1,136 @@
+% Verbatim excerpts, Fernández, Ihringer, Lato, Munemasa, New Constructions
+% of Distance-Biregular Graphs, arXiv:2504.21488v4 (10 July 2026).
+% Preamble macros and colour key:
+% AUTHORS COMMANDS
+% Enter here all commands you need (and no more) in this paper.
+% \newcommand{...}{...}
+
+\newcommand\pmat[1]{\begin{pmatrix} #1 \end{pmatrix}}
+\newcommand\vmat[1]{\begin{vmatrix} #1 \end{vmatrix}}
+
+\newcommand{\abs}[1]{\left | #1 \right |}
+% \newcommand{\lp}{\! \left (}
+\newcommand{\lp}{\left (}
+\newcommand{\rp}{\right )} \newcommand{\lb}{\left [}
+  \newcommand{\rb}{\right ]} \newcommand{\lsb}{\left \{ }
+\newcommand{\rsb}{\right \} }
+\newcommand{\noi}{\noindent}
+\newcommand{\psd}{\succcurlyeq}
+\newcommand{\rvline}{\hspace*{-\arraycolsep}\vline\hspace*{-\arraycolsep}}
+
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\tr}{tr}
+
+\newcommand{\ver}[1]{\mathbf{e}_{ #1}}
+\newcommand\ip[2]{\langle#1,#2\rangle}
+
+\newcommand{\verp}[1]{\mathbf{E}_{ #1}}
+\newcommand{\exc}[2]{\mathrm{exc}_{#1 } \lp #2 \rp}
+
+% Because naming vertices is hard.
+\newcommand{\vtxa}{u}
+\newcommand{\vtxb}{v}
+\newcommand{\vtxc}{w}
+\newcommand{\vtxd}{x}
+% And naming cells is harder.
+\newcommand{\bipartB}{Y}
+\newcommand{\bipartC}{Z}
+\newcommand{\bipartS}{X}
+
+\newcommand{\qbino}[2]{\left [ #1 \right ]_{#2}}
+
+% Commands FI
+\newcommand{\<}{\langle}
+\renewcommand{\>}{\rangle} % was: tabbing command
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+\newcommand{\qbinom}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+
+
+\newcommand{\nnexteqv}{\notag\displaybreak[0]\\ &\iff}
+\newcommand{\nexteqv}{\displaybreak[0]\\ &\iff}
+\newcommand{\nnexteq}{\notag\displaybreak[0]\\ &=}
+\newcommand{\nexteq}{\displaybreak[0]\\ &=}
+
+\newcommand{\refby}[1]{&&\text{(by (\ref{#1}))}}
+\newcommand{\refbyy}[2]{&&\text{(by (\ref{#1}),(\ref{#2}))}}
+
+\newcommand{\allone}{\mathbf{1}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\G}{\Gamma}
+
+\newcommand\mysqueeze[2]{%
+\newdimen\origspacing%
+\newdimen\newspacing%
+\origspacing=\fontdimen2\font%
+\setlength{\newspacing}{1\origspacing}%
+\addtolength{\newspacing}{-#1}%
+\fontdimen2\font=\newspacing%
+{#2}%
+\fontdimen2\font=\origspacing}
+
+
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\definecolor{cExist}{RGB}{176,255,176}
+\definecolor{cNot}{RGB}{255,176,176}
+\definecolor{cNew}{RGB}{176,176,255}
+\definecolor{cUnknown}{RGB}{255,255,176}
+% Section 2:
+\section{Distance-Biregular Graphs}\label{preliminaries}
+
+Distance-biregular graphs have similar algebraic and combinatorial properties to distance-regu\-lar graphs, and it will be convenient to set up common terminology for both.
+
+\subsection{Definitions}
+Let $G$ be a graph and let \( \pi = \lsb C_0, C_1, \ldots, C_d \rsb \) be a partition of the vertex set of \( G \). We say that \( \pi \) is \textit{equitable} if for all \( 0 \leq i, j \leq d\),  the number of edges from a vertex in \( C_i \) to vertices in \( C_j \) is independent of the choice of the vertex in \( C_i\).
+
+Let \( \vtxa \in V \lp G \rp \) be a vertex, and let the \textit{eccentricity} \( e \) be the maximum distance from \( \vtxa \) to any other vertex in the graph. For \( 0 \leq i \leq e\),  we let \( N_i \lp \vtxa \rp \) be the set of vertices at distance \( i \) from \( \vtxa\).  Note that \( \lsb N_0(\vtxa),N_1(\vtxa),\ldots,N_e(\vtxa) \rsb \) defines a partition of the vertex set of \( G \), called the \textit{distance partition} of \( \vtxa \). We say that \( \vtxa \) is \textit{locally distance-regular} if the distance partition is equitable.
+
+If \( \vtxb \in N_i \lp \vtxa \rp\), then \( \vtxb \) can only be adjacent to vertices in the cells \( N_{i-1}(\vtxa), N_i(\vtxa) \), and \( N_{i+1} \lp \vtxa \rp\).  In particular, a vertex \( \vtxa \) of eccentricity \( e \) is locally distance-regular if and only if for all \( 0 \leq i \leq e \) and all \( \vtxb \) at distance \( i \) from \( \vtxb\),  the numbers
+\[ c_i \lp \vtxa \rp = \abs{N_1(\vtxb) \cap N_{i-1}(\vtxa)}, \]
+\[ a_i \lp \vtxa \rp = \abs{N_1(\vtxb) \cap N_{i}(\vtxa)}, \]
+\[ b_i \lp \vtxa \rp = \abs{N_1(\vtxb) \cap N_{i+1}(\vtxa)} \]
+are well-defined independently of the choice of \( \vtxb\).  We refer to these numbers as the \textit{intersection numbers}.
+
+A graph is \textit{distance-regular} if the distance partition from every vertex is equitable and the intersection numbers \( c_i(\vtxa), a_i(\vtxa) \) and \( b_i \lp \vtxa \rp \) are independent of the choice of \( \vtxa\).  In other words, for every pair of vertices \( \vtxa, \vtxb \) at distance \( i \), we can define a global parameter
+\[ c_i := \abs{N_1(\vtxb) \cap N_{i-1}(\vtxa)} \]
+that depends only on the distance \( i \) between \( \vtxa \) and \( \vtxb\).  The numbers \( a_i \) and \( b_i \) can be similarly defined independent of the choice of specific vertices \( \vtxa \) and \( \vtxb\).  Distance-regular graphs are a well-studied class of graphs, and more information can be found in the monograph of Brouwer, Cohen, and Neumaier~\cite{bcn} or the more recent survey of Van Dam, Koolen, and Tanaka~\cite{vanDistance}.
+
+When we write a bipartite graph as \( ( Y\cup Z,E) \), it is understood that \( Y \) and \( Z \) are the cells of the partition.
+A bipartite graph is \textit{distance-biregular} if the distance partition from every vertex is equitable and the intersection numbers \( c_i \lp \vtxa \rp \) and \( b_i \lp \vtxa \rp \) depend only on which cell of the bipartition \( \vtxa \) lies in. If \( G = \lp \bipartB \cup \bipartC, E \rp \) is a bipartite graph, then \( a_i \lp \vtxa \rp = 0 \) for any vertex \( \vtxa\).  If \( G \) is distance-biregular, we can define global intersection numbers \( c_i^{\bipartB}, c_i^{\bipartC}, b_i^{\bipartB} \), and \( b_i^{\bipartC} \) that only depend on the bipartition.
+% [...]
+\subsection{Notation and Basic Properties}
+
+Let \( G = \lp \bipartB \cup \bipartC, E \rp \) be a bipartite graph.
+
+Let \( G_2 \) be the graph on the vertex set \( \bipartB \cup \bipartC \) where two vertices are adjacent in \( G_2 \) if and only if they are at distance two in \( G\).  Since \( G \) is bipartite, we see that \( G_2 \) is disconnected. Thus we may let \( H_{\bipartB} \) be the graph \( G_2 \) induced by vertex set \( \bipartB \), and similarly for \( H_{\bipartC}\).  We will refer to \( H_{\bipartB} \) and \( H_{\bipartC} \) as the \textit{halved graphs} induced by \( \bipartB \) and \( \bipartC\),  respectively. Delorme~\cite{delorme} and Mohar and Shawe-Taylor~\cite{biregularCage} observed that the halved graphs of a distance-biregular graph are distance-regular.
+
+The adjacency matrix of a bipartite graph \( G \) has the form
+\[ \pmat{\mathbf{0} & N \\ N^T & \mathbf{0}}, \]
+where \( N \) is the \( \abs{\bipartB} \times \abs{\bipartC} \) \textit{biadjacency matrix}.
+
+Now suppose that \( G = \lp \bipartB \cup \bipartC, E \rp \) is distance-biregular, with valencies \( k = b_0^{\bipartB} \) and \( \ell = b_0^{\bipartC} \).
+
+One consequence of every vertex in the same cell having the same intersection numbers is that the eccentricity of vertices only depends on the cell of the bipartition they lie in. For \( \bipartS \in \lsb \bipartB, \bipartC \rsb\),  we will denote the maximum eccentricity of vertices in \( \bipartS \) by \( d_{\bipartS}\),  and refer to it as the \textit{covering radius} of \( \bipartS\).  We denote the diameter by \( d\),  and note that at least one of \( d_{\bipartB} \) or \( d_{\bipartC} \) is \( d\).
+% [...]
+For \( 0 \leq 2i \leq d_{\bipartB} \) we have \( c_{2i}^{\bipartB} + b_{2i}^{\bipartB} = k\),  and for \( 1 \leq 2j+1 \leq d_{\bipartB}\),  we have \( c_{2i+1}^{\bipartB} + b_{2i+1}^{\bipartB} = \ell\).  Following the notation of Delorme~\cite{delorme}, we can compactly express the parameters of a distance-biregular graph in an \textit{intersection array} by
+\[ \vmat{k; & c_1^{\bipartB}, & c_2^{\bipartB}, & \ldots, & c_{d_{\bipartB}-1}^{\bipartB} & c_{d_{\bipartB}}^{\bipartB} \\ \ell; & c_1^{\bipartC}, & c_2^{\bipartC}, & \ldots, & c_{d_{\bipartC}-1}^{\bipartC} & c_{d_{\bipartC}}^{\bipartC}} \quad \text{ or } \quad \vmat{k; & c_1^{\bipartB}, & c_2^{\bipartB}, & \ldots, & c_{d_{\bipartB}-1}^{\bipartB} & c_{d_{\bipartB}}^{\bipartB} \\ \ell; & c_1^{\bipartC}, & c_2^{\bipartC}, & \ldots, & c_{d_{\bipartC}}^{\bipartC} &}. \]
+
+Note that \( c_1^{\bipartB} = 1 = c_1^{\bipartC} .\)
+% Section 7:
+\section{Feasible Parameters}\label{paramTable}
+
+In the following table, we list all the feasible parameters of non-regular distance-biregular graphs with \( d_{\bipartB} = d_{\bipartC} = 4 \), girth four, and at most 1300 vertices. We also list the parameters of the strongly regular halved graphs.
+
+Using the colour scheme of~\cite{srgDatabase}, green represents that the distance-biregular or strongly regular graph is known to exist, red indicates that it is known not to exist, and yellow represents that the existence is unknown. The new constructions from this paper are marked in blue.
+% [...] table header and the row at issue:
+  \hline Intersection Array & Halved Graph & Notes \\ \hline
+\cellcolor{cUnknown}
+ & \cellcolor{cExist} $(216, 175, 142, 140)$ & Only known SRG \cite{CRS2018} \\ \multirow{-2}*{$\vmat{15; & 1, & 3, & 28, & 15 \\ 36; &1, & 6, & 14, & 36}$} \cellcolor{cUnknown} & \cellcolor{cExist} $(90, 84, 78, 84)$ & does not work  \\ \hline
