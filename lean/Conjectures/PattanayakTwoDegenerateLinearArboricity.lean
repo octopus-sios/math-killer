@@ -2688,3 +2688,580 @@ theorem local_input (G : Graph α) (M : Max G 4) (c : Criterion G) : Colorable G
 termination_by G.mass
 
 end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+/-! Sharpness at unbounded deficit, including arbitrarily many twin
+caps at fixed deficit. Count defects in a whole leaf piece rather than
+assuming that cap extensions are reversible with the same cost. -/
+open scoped Classical in
+noncomputable def fee (C : Paint α) (z : α) : ℕ := if Def C z then 1 else 0
+noncomputable def fees (C : Paint α) := ∑ z, fee C z
+
+theorem fee_zero (g : Good G C) (h : G.d z ≠ 2) : fee C z = 0 := by
+  simp [fee,show ¬ Def C z from fun d => h (d.two g.cov)]
+
+theorem fee_two (g : Good G C) (h : G.d z = 2) :
+    fee C z = if (C true).d z = 1 then 0 else 1 := by
+  by_cases k : (C true).d z = 1
+  · simp [fee,k,noDef k]
+  have d : Def C z := by
+    have := g.cov.sum z true
+    simp only [Bool.not_true] at this
+    simp only [Def,Bool.exists_bool,Bool.not_false,Bool.not_true]
+    omega
+  simp [fee,d,k]
+
+theorem saturated (g : Good G C) (h : G.d z = 4) (i) : (C i).d z = 2 := by
+  have := g.cov.sum z i
+  have := g.cap i z
+  have := g.cap (!i) z
+  omega
+
+theorem split_some (g : Good G C) (h : G.d v = 2) : ∃ x, (C true).d x = 1 ∨ (C false).d x = 1 := by
+  have p (i) (d : (C i).d v ≠ 0) : ∃ x, (C i).d x = 1 := by
+    let S := univ.filter fun x => (C i).d x ≠ 0
+    have m (x) : x ∈ S ↔ (C i).d x ≠ 0 := by simp [S]
+    obtain ⟨x,hx,l⟩ := (peel_iff (g.cap i)).mp (g.ac i) S ⟨v,(m v).mpr d⟩
+    have s : (C i).N x ⊆ S := by
+      intro y e
+      exact (m y).mpr fun q => absent q _ ((C i).sym e)
+    rw [inter_eq_left.mpr s] at l
+    have : (C i).d x ≤ 1 := l
+    exact ⟨x,le_antisymm this (Nat.pos_of_ne_zero ((m x).mp hx))⟩
+  have := g.cov.sum v true
+  simp at this
+  by_cases a : (C true).d v = 0
+  · obtain ⟨x,e⟩ := p false (by omega)
+    exact ⟨x,.inr e⟩
+  obtain ⟨x,e⟩ := p true a
+  exact ⟨x,.inl e⟩
+
+structure Triad (G : Graph α) (v u w : α) : Prop where
+  vu : v ≠ u
+  vw : v ≠ w
+  uw : u ≠ w
+  dv : G.d v = 2
+  du : G.d u = 2
+  dw : G.d w = 2
+  rest : ∀ z, z ≠ v → z ≠ u → z ≠ w → G.d z = 0 ∨ G.d z = 4
+
+/-- On a piece with just three degree-two vertices and all other
+degrees zero or four, the red degree sum forces an even number of
+splits. At least one split is necessary since a nonempty forest has
+a leaf. -/
+theorem Triad.one (t : Triad G v u w) (g : Good G C) :
+    fee C v + fee C u + fee C w = 1 := by
+  let r := (C true).d
+  let f := fun z => if G.d z = 4 then 1 else (0 : ℕ)
+  have rest (z) (a : z ≠ v) (b : z ≠ u) (c : z ≠ w) (i) :
+      (C i).d z = f z + f z := by
+    rcases t.rest z a b c with h|h
+    · simp [f,h,zero g.cov h]
+    simp [f,h,saturated g h]
+  have q : r v = 1 ∨ r u = 1 ∨ r w = 1 := by
+    obtain ⟨z,e⟩ := split_some g t.dv
+    have a (h : G.d z = 2) : r z = 1 := by
+      have := g.cov.sum z true
+      simp only [Bool.not_true] at this
+      unfold r; omega
+    by_cases b : z = v
+    · subst z; exact .inl (a t.dv)
+    by_cases c : z = u
+    · subst z; exact .inr (.inl (a t.du))
+    by_cases d : z = w
+    · subst z; exact .inr (.inr (a t.dw))
+    have := rest z b c d true
+    have := rest z b c d false
+    omega
+  have e (z) : (C true).d z = f z + f z + (if v = z then r v else 0) +
+      (if u = z then r u else 0) + (if w = z then r w else 0) := by
+    by_cases b : z = v
+    · subst z; simp [f,t.dv,t.vu.symm,t.vw.symm,r]
+    by_cases c : z = u
+    · subst z; simp [f,t.du,t.vu,t.uw.symm,r]
+    by_cases d : z = w
+    · subst z; simp [f,t.dw,t.vw,t.uw,r]
+    simp [rest z b c d true,Ne.symm b,Ne.symm c,Ne.symm d]
+  obtain ⟨k,hk⟩ := handshake (C true) univ (fun _ _ => subset_univ _)
+  simp only [e,sum_add_distrib,sum_ite_eq,mem_univ,ite_true] at hk
+  rw [fee_two g t.dv,fee_two g t.du,fee_two g t.dw]
+  change (if r v = 1 then 0 else 1) + (if r u = 1 then 0 else 1) +
+    (if r w = 1 then 0 else 1) = 1
+  have m : ∀ x, r x ≤ 2 := g.cap true
+  have := m v; have := m u; have := m w
+  split_ifs <;> omega
+
+theorem Triad.total (t : Triad G v u w) (g : Good G C) : fees C = 1 := by
+  have e (z) : fee C z = (if v = z then fee C v else 0) +
+      (if u = z then fee C u else 0) + (if w = z then fee C w else 0) := by
+    by_cases b : z = v
+    · subst z; simp [t.vu.symm,t.vw.symm]
+    by_cases c : z = u
+    · subst z; simp [t.vu,t.uw.symm]
+    by_cases d : z = w
+    · subst z; simp [t.vw,t.uw]
+    have := t.rest z b c d
+    simp [fee_zero g (by omega : G.d z ≠ 2),Ne.symm b,Ne.symm c,Ne.symm d]
+  unfold fees
+  conv_lhs => arg 2; ext z; rw [e z]
+  simp only [sum_add_distrib,sum_ite_eq,mem_univ,ite_true,t.one g]
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+/-- Restrict each forest of an arbitrary coloring to a subgraph. -/
+def traceOn (C : Paint α) (G : Graph α) : Paint α := fun i =>
+  (C i).restrict (fun x y => y ∈ G.N x) (fun _ _ h => G.sym h)
+theorem traceN : y ∈ (traceOn C G i).N x ↔ y ∈ (C i).N x ∧ y ∈ G.N x := mem_filter
+theorem Good.cut (g : Good H C) (s : Sub G H) : Good G (traceOn C G) := by
+  have t (i) : Sub (traceOn C G i) (C i) := fun _ _ h => (traceN.mp h).1
+  have m (i) := (t i).max (g.cap i)
+  refine ⟨?_,m,fun i => (peel_iff (m i)).mpr ((t i).deg ((peel_iff (g.cap i)).mp (g.ac i)))⟩
+  intro x y
+  refine ⟨⟨?_,fun ⟨_,h⟩ => (traceN.mp h).2⟩,fun i a b =>
+    (g.cov x y).2 i (traceN.mp a).1 (traceN.mp b).1⟩
+  intro e
+  obtain ⟨i,h⟩ := (g.cov x y).1.mp (s x e)
+  exact ⟨i,traceN.mpr ⟨h,e⟩⟩
+
+theorem sub_minus (H G : Graph α) : Sub (minus H G) H := fun _ _ h => (mn.mp h).1
+theorem minus_sum (s : Sub G H) (x) : H.d x = G.d x + (minus H G).d x := by
+  have e : (minus H G).N x = H.N x \ G.N x := by ext; simp [mn]
+  unfold Graph.d
+  rw [e,card_sdiff_of_subset (s x),Nat.add_sub_of_le (card_le_card (s x))]
+
+theorem trace_sum (g : Good H D) (G : Graph α) (x i) :
+    (D i).d x = (traceOn D G i).d x + (traceOn D (minus H G) i).d x := by
+  have s : Sub (traceOn D G i) (D i) := fun _ _ h => (traceN.mp h).1
+  rw [minus_sum s]
+  congr 1
+  apply congrArg (fun A : Graph α => A.d x)
+  apply Graph.ext
+  intro y z
+  have t : z ∈ (D i).N y → z ∈ H.N y := fun e => g.cov.sub i y e
+  simp only [mn,traceN]; grind
+
+/-- A triangle at v followed by any number of twin caps. At the end,
+u,w are the two newest tips. We only need the degree data. -/
+structure Twig (G H : Graph α) (v u w : α) : Prop where
+  vu : v ≠ u
+  vw : v ≠ w
+  uw : u ≠ w
+  sub : Sub G H
+  dv : H.d v = G.d v + 2
+  ou : G.d u = 0
+  ow : G.d w = 0
+  du : H.d u = 2
+  dw : H.d w = 2
+  rest : ∀ z, z ≠ v → z ≠ u → z ≠ w → H.d z = G.d z ∨ G.d z = 0 ∧ H.d z = 4
+
+theorem Twig.triad (t : Twig G H v u w) : Triad (minus H G) v u w := by
+  refine ⟨t.vu,t.vw,t.uw,?_,?_,?_,?_⟩
+  · have := minus_sum t.sub v; have := t.dv; omega
+  · have := minus_sum t.sub u; have := t.du; have := t.ou; omega
+  · have := minus_sum t.sub w; have := t.dw; have := t.ow; omega
+  intro z a b c
+  have := t.rest z a b c; have := minus_sum t.sub z
+  omega
+
+/-- The defect indicator at the old anchor v plus the two new
+indicators at u,w totals one. Thus the global change is 1 − 2δ(v). -/
+theorem Twig.account (t : Twig G H v u w) (h : G.d v = 2) (g : Good H D) :
+    ∃ C, Good G C ∧ fee C v + fee D u + fee D w = 1 ∧
+      fees D + 2 * fee C v = fees C + 1 ∧
+      ∀ z, G.d z = 2 → z ≠ v → fee D z = fee C z := by
+  let C := traceOn D G
+  let B := traceOn D (minus H G)
+  have c : Good G C := g.cut t.sub
+  have p : Good (minus H G) B := g.cut (sub_minus H G)
+  have sum (x) : (D true).d x = (C true).d x + (B true).d x := trace_sum g G _ _
+  have f : H.d v = 4 := by rw [t.dv,h]
+  have e : fee B v = fee C v := by
+    rw [fee_two p t.triad.dv,fee_two c h]
+    have := saturated g f true
+    have := sum v
+    split_ifs <;> omega
+  have tip (x) (i : G.d x = 0) (j : H.d x = 2) (k : (minus H G).d x = 2) :
+      fee B x = fee D x := by
+    rw [fee_two p k,fee_two g j,sum x,zero c.cov i,zero_add]
+  have total := t.triad.one p
+  rw [e,tip u t.ou t.du t.triad.du,tip w t.ow t.dw t.triad.dw] at total
+  have away (x) (a : x ≠ v) (b : x ≠ u) (d : x ≠ w) : fee D x = fee C x := by
+    rcases t.rest x a b d with l|⟨r,s⟩
+    · have eq := t.sub.eq l.symm
+      have m (i) : (C i).N x = (D i).N x := by
+        ext y
+        change y ∈ (traceOn D G i).N x ↔ _
+        rw [traceN,eq]
+        exact and_iff_left_of_imp (fun z => g.cov.sub i x z)
+      have := sync (D := C) (C := D) (z := x) (fun i => congrArg Finset.card (m i))
+      classical
+      unfold fee; exact if_congr this.symm rfl rfl
+    rw [fee_zero c (by omega : G.d x ≠ 2),fee_zero g (by omega : H.d x ≠ 2)]
+  refine ⟨C,c,total,?_,?_⟩
+  · have eq (z) : fee D z + (if v = z then fee C v else 0) =
+        fee C z + (if u = z then fee D u else 0) + (if w = z then fee D w else 0) := by
+      by_cases a : z = v
+      · subst z; simp [t.vu.symm,t.vw.symm,fee_zero g (by omega : H.d v ≠ 2)]
+      by_cases b : z = u
+      · subst z; simp [t.vu,t.uw.symm,fee_zero c (by rw [t.ou]; decide : G.d u ≠ 2)]
+      by_cases d : z = w
+      · subst z; simp [t.vw,t.uw,fee_zero c (by rw [t.ow]; decide : G.d w ≠ 2)]
+      simp [away z a b d,Ne.symm a,Ne.symm b,Ne.symm d]
+    have q := sum_congr (rfl : (univ : Finset α) = univ) (fun z _ => eq z)
+    simp only [sum_add_distrib,sum_ite_eq,mem_univ,ite_true] at q
+    unfold fees; omega
+  intro z d a
+  exact away z a (by rintro rfl; have := t.ou; omega) (by rintro rfl; have := t.ow; omega)
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+variable {S T : Finset α} {m n : ℕ}
+
+theorem mass_add (e : x ≠ y) (a : y ∉ G.N x) : (G.add x y).mass = G.mass + 2 := by
+  have eq (z) : (G.add x y).d z = G.d z + (if x = z then 1 else 0) +
+      (if y = z then 1 else 0) := by
+    by_cases h : z = x
+    · subst z; simp [addL e a,e.symm]
+    by_cases k : z = y
+    · subst z; simp [addR e a,e]
+    simp [addO h k,Ne.symm h,Ne.symm k]
+  unfold Graph.mass
+  simp only [eq,sum_add_distrib,sum_ite_eq,mem_univ,ite_true]
+
+theorem Ready.last (r : Ready G v u w) : w ∉ (G.add v u).N v := by
+  simp [Edge,r.nw,r.uw.symm,r.vu]
+theorem Ready.mass (r : Ready G v u w) : (Arms G v u w).mass = G.mass + 4 := by
+  rw [Arms,mass_add r.vw r.last,mass_add r.vu r.nu]
+theorem Ready.head (r : Ready G v u w) : (Arms G v u w).d v = G.d v + 2 := by
+  rw [Arms,addL r.vw r.last,addL r.vu r.nu]
+theorem Ready.firstD (r : Ready G v u w) : (Arms G v u w).d u = G.d u + 1 := by
+  rw [Arms,addO r.vu.symm r.uw,addR r.vu r.nu]
+theorem Ready.secondD (r : Ready G v u w) : (Arms G v u w).d w = G.d w + 1 := by
+  rw [Arms,addR r.vw r.last,addO r.vw.symm r.uw.symm]
+theorem arms_away (xv : x ≠ v) (xu : x ≠ u) (xw : x ≠ w) :
+    (Arms G v u w).d x = G.d x := by rw [Arms,addO xv xw,addO xv xu]
+theorem subArms (G : Graph α) (v u w) : Sub G (Arms G v u w) :=
+  fun _ => Subset.trans (subAdd _ v u _) (subAdd _ v w _)
+theorem arms_back (xu : x ≠ u) (xw : x ≠ w) (yu : y ≠ u) (yw : y ≠ w)
+    (e : y ∈ (Arms G v u w).N x) : y ∈ G.N x := by
+  simp only [Arms,addN,Edge] at e; grind
+
+/-- Connectivity by the cut criterion, with S the vertices currently
+in use. The other vertices are isolated slots. -/
+def Joined (G : Graph α) (S : Finset α) :=
+  ∀ T, Closed G T → ∀ x ∈ S, x ∈ T → S ⊆ T
+
+structure Stage (G : Graph α) (S : Finset α) (m : ℕ) : Prop where
+  out : ∀ x ∉ S, G.d x = 0
+  join : Joined G S
+  maxD : Max G 4
+  deg : Deg G 2
+  flex : Flexible G
+  mass : G.mass = 2 * m
+
+theorem Stage.mem (p : Stage G S m) (d : G.d x = 2) : x ∈ S := by
+  by_contra e
+  have := p.out x e; omega
+
+theorem slots (h : S.card + 2 ≤ Fintype.card α) : ∃ u w, u ∉ S ∧ w ∉ S ∧ u ≠ w := by
+  obtain ⟨U,s,c⟩ := exists_subset_card_eq (show 2 ≤ Sᶜ.card by rw [card_compl]; omega)
+  obtain ⟨u,w,d,rfl⟩ := card_eq_two.mp c
+  exact ⟨u,w,mem_compl.mp (s (by simp)),mem_compl.mp (s (by simp)),d⟩
+
+theorem slots_card (a : u ∉ S) (b : w ∉ S) (e : u ≠ w) :
+    (insert u (insert w S)).card = S.card + 2 := by
+  rw [card_insert_of_notMem (by simp [e,a]),card_insert_of_notMem b]
+
+theorem Stage.attach (p : Stage G S m) (hv : v ∈ S)
+    (s : Sub G H) (r : Ready H v u w)
+    (back : ∀ x y, x ≠ u → x ≠ w → y ≠ u → y ≠ w → y ∈ H.N x → y ∈ G.N x)
+    (du : H.d u = 1) (dw : H.d w = 1) (dv : H.d v ≤ 2)
+    (bound : Max H 4) (out : ∀ x ∉ S, x ≠ u → x ≠ w → H.d x = 0)
+    (f : Flexible (Arms H v u w)) (mass : H.mass + 4 = 2 * n) :
+    Stage (Arms H v u w) (insert u (insert w S)) n := by
+  have uv : u ∈ (Arms H v u w).N v := by simp [Arms,Edge,r.vu]
+  have wv : w ∈ (Arms H v u w).N v := by simp [Arms,Edge,r.vw]
+  have l : (Arms H v u w).d u = 2 := by rw [r.firstD,du]
+  have k : (Arms H v u w).d w = 2 := by rw [r.secondD,dw]
+  refine ⟨?_,?_,?_,?_,f,r.mass.trans mass⟩
+  · intro x e
+    simp only [mem_insert,not_or] at e
+    rw [arms_away (show x ≠ v by rintro rfl; exact e.2.2 hv) e.1 e.2.1]
+    exact out x e.2.2 e.1 e.2.1
+  · intro T t x hx h
+    have c : Closed G T := fun _ hz => Subset.trans (s _)
+      (Subset.trans (subArms H v u w _) (t hz))
+    have z : v ∈ T := by
+      simp only [mem_insert] at hx
+      rcases hx with rfl|rfl|hx
+      · exact t h (Graph.sym _ uv)
+      · exact t h (Graph.sym _ wv)
+      exact p.join T c x hx h hv
+    intro y hy
+    simp only [mem_insert] at hy
+    rcases hy with rfl|rfl|hy
+    · exact t z uv
+    · exact t z wv
+    exact p.join T c v hv z hy
+  · intro x
+    by_cases e : x = v
+    · subst x; rw [r.head]; omega
+    by_cases d : x = u
+    · subst x; omega
+    by_cases q : x = w
+    · subst x; omega
+    rw [arms_away e d q]
+    exact bound x
+  intro T t
+  by_cases hu : u ∈ T
+  · exact ⟨u,hu,(card_le_card inter_subset_left).trans l.le⟩
+  by_cases hw : w ∈ T
+  · exact ⟨w,hw,(card_le_card inter_subset_left).trans k.le⟩
+  obtain ⟨x,hx,d⟩ := p.deg T t
+  refine ⟨x,hx,(card_le_card ?_).trans d⟩
+  intro y hy
+  obtain ⟨e,yy⟩ := mem_inter.mp hy
+  have ne {z} (h : z ∈ T) : z ≠ u ∧ z ≠ w :=
+    ⟨by rintro rfl; contradiction,by rintro rfl; contradiction⟩
+  exact mem_inter.mpr ⟨back x y (ne hx).1 (ne hx).2 (ne yy).1 (ne yy).2
+    (arms_back (ne hx).1 (ne hx).2 (ne yy).1 (ne yy).2 e),yy⟩
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+variable {S T : Finset α} {m n : ℕ}
+
+theorem Stage.bud (p : Stage G S m) (hv : v ∈ S) (d : G.d v ≤ 2)
+    (a : u ∉ S) (b : w ∉ S) (e : u ≠ w) :
+    Stage (Arms (G.add u w) v u w) (insert u (insert w S)) (m+3) ∧
+    Twig G (Arms (G.add u w) v u w) v u w := by
+  have vu : v ≠ u := by rintro rfl; contradiction
+  have vw : v ≠ w := by rintro rfl; contradiction
+  have l := p.out u a
+  have k := p.out w b
+  have n := absent l w
+  have du : (G.add u w).d u = 1 := by rw [addL e n,l]
+  have dw : (G.add u w).d w = 1 := by rw [addR e n,k]
+  have r : Ready (G.add u w) v u w := by
+    have q := ready vu vw e l k
+    exact ⟨vu,vw,e,by simp [Edge,q.nu,vu,vw],by simp [Edge,q.nw,vu,vw]⟩
+  refine ⟨p.attach hv (subAdd G u w) r ?_ du dw (by rw [addO vu vw]; exact d)
+    ?_ ?_ (pendant p.flex vu vw e l k d) (by rw [mass_add e n,p.mass]; omega),?_⟩
+  · intro x y i j _ _ h
+    simpa [Edge,i,j] using h
+  · intro x
+    by_cases h : x = u
+    · subst x; omega
+    by_cases i : x = w
+    · subst x; omega
+    rw [addO h i]
+    exact p.maxD x
+  · intro x h i j
+    rw [addO i j,p.out _ h]
+  refine ⟨vu,vw,e,fun x => Subset.trans (subAdd G u w x) (subArms _ v u w x),
+    by rw [r.head,addO vu vw],l,k,by rw [r.firstD,du],by rw [r.secondD,dw],?_⟩
+  intro z zv zu zw
+  exact .inl (by rw [arms_away zv zu zw,addO zu zw])
+
+theorem Stage.cap (p : Stage H S m) (t : Twig G H v x y) (hv : v ∈ S)
+    (a : u ∉ S) (b : w ∉ S) (e : u ≠ w) :
+    Stage (Twins H x y u w) (insert u (insert w S)) (m+4) ∧
+    Twig G (Twins H x y u w) v u w := by
+  have ne {z} (h : z ∈ S) : z ≠ u ∧ z ≠ w :=
+    ⟨by rintro rfl; contradiction,by rintro rfl; contradiction⟩
+  obtain ⟨xu,xw⟩ := ne (p.mem t.du)
+  obtain ⟨yu,yw⟩ := ne (p.mem t.dw)
+  obtain ⟨vu,vw⟩ := ne hv
+  have l := p.out u a
+  have k := p.out w b
+  have xy := t.uw
+  have q := ready yu yw e l k
+  have i := ready xu xw e l k
+  have r : Ready (Arms H y u w) x u w :=
+    ⟨xu,xw,e,by simp [Arms,Edge,xy,xu,xw,i.nu],by simp [Arms,Edge,xy,xu,xw,i.nw]⟩
+  have du : (Arms H y u w).d u = 1 := by rw [q.firstD,l]
+  have dw : (Arms H y u w).d w = 1 := by rw [q.secondD,k]
+  have dx : (Arms H y u w).d x = 2 := by rw [arms_away xy xu xw,t.du]
+  have dy : (Arms H y u w).d y = 4 := by rw [q.head,t.dw]
+  refine ⟨p.attach (p.mem t.du) (subArms H y u w) r ?_ du dw dx.le ?_ ?_
+    (twin_cap p.flex xu xw e yu yw xy l k t.du.le t.dw.le)
+    (by rw [q.mass,p.mass]; omega),?_⟩
+  · exact fun _ _ i j o f => arms_back i j o f
+  · intro z
+    by_cases h : z = y
+    · subst z; exact dy.le
+    by_cases i : z = u
+    · subst z; omega
+    by_cases j : z = w
+    · subst z; omega
+    rw [arms_away h i j]
+    exact p.maxD z
+  · intro z h i j
+    have zy : z ≠ y := by rintro rfl; exact h (p.mem t.dw)
+    rw [arms_away zy i j,p.out _ h]
+  unfold Twins
+  refine ⟨vu,vw,e,fun z => Subset.trans (t.sub z)
+      (Subset.trans (subArms H y u w z) (subArms _ x u w z)),
+    by rw [arms_away t.vu vu vw,arms_away t.vw vu vw,t.dv],
+    Nat.eq_zero_of_le_zero ((t.sub.le _).trans l.le),
+    Nat.eq_zero_of_le_zero ((t.sub.le _).trans k.le),
+    by rw [r.firstD,du],by rw [r.secondD,dw],?_⟩
+  intro z zv zu zw
+  by_cases h : z = x
+  · subst z; exact .inr ⟨t.ou,by rw [r.head,dx]⟩
+  rw [arms_away h zu zw]
+  by_cases j : z = y
+  · subst z; exact .inr ⟨t.ow,dy⟩
+  rw [arms_away j zu zw]
+  exact t.rest z zv h j
+
+theorem grow (p : Stage G S m) (hv : v ∈ S) (d : G.d v ≤ 2)
+    (n : ℕ) (room : S.card + 2 + 2*n ≤ Fintype.card α) :
+    ∃ H T u w, Stage H T (m+3+4*n) ∧ T.card = S.card + 2 + 2*n ∧
+      v ∈ T ∧ Twig G H v u w := by
+  induction n with
+  | zero =>
+    obtain ⟨u,w,a,b,e⟩ := slots (show S.card + 2 ≤ Fintype.card α by omega)
+    obtain ⟨h,t⟩ := p.bud hv d a b e
+    exact ⟨_,_,u,w,h,slots_card a b e,by simp [hv],t⟩
+  | succ n ih =>
+    obtain ⟨H,T,x,y,h,c,i,t⟩ := ih (by omega)
+    obtain ⟨u,w,a,b,e⟩ := slots (show T.card + 2 ≤ Fintype.card α by omega)
+    obtain ⟨q,r⟩ := h.cap t i a b e
+    rw [show m + 3 + 4*(n+1) = m+3+4*n+4 by omega]
+    exact ⟨_,_,u,w,q,by rw [slots_card a b e]; omega,by simp [i],r⟩
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+variable {S T : Finset α} {m n : ℕ}
+
+def blank (α : Type*) : Graph α where
+  N := fun _ => ∅
+  sym := by simp
+  irr := by simp
+
+theorem seed (v : α) : Stage (blank α) {v} 0 := by
+  have d : ∀ x, (blank α).d x = 0 := fun _ => rfl
+  refine ⟨fun x _ => d x,?_,fun x => (d x).le.trans (by decide),?_,?_,?_⟩
+  · intro T _ x hx h
+    obtain rfl := mem_singleton.mp hx
+    exact singleton_subset_iff.mpr h
+  · intro S s
+    obtain ⟨x,h⟩ := s
+    exact ⟨x,h,(card_le_card inter_subset_left).trans ((d x).le.trans (by decide))⟩
+  · exact fun _ _ => ⟨_,emptyGood d,fun _ _ _ a =>
+      False.elim (by have := a.two (emptyGood d).cov; rw [d] at this; omega)⟩
+  simp [Graph.mass,d]
+
+/-- At each step attach a central triangle, then a leaf at each new
+tip. The second leaf may have n extra caps. Adding the first leaf
+doesn't change the fee at the other tip. Summing the three fee laws
+therefore gives a net increment of exactly one. -/
+theorem expand (p : Stage G S m) (d : G.d v = 2)
+    (s : ℕ) (f : ∀ C, Good G C → fees C = s)
+    (n : ℕ) (room : S.card + 6 + 2*n ≤ Fintype.card α) :
+    ∃ H : Graph α, ∃ T, Stage H T (m+9+4*n) ∧ T.card = S.card + 6 + 2*n ∧
+      (∃ z, H.d z = 2) ∧ (∃ z, H.d z = 4) ∧ ∀ D, Good H D → fees D = s+1 := by
+  obtain ⟨A,R,x,y,h,c,_,t⟩ := grow p (p.mem d) d.le 0 (by omega)
+  obtain ⟨B,U,_,_,i,k,_,a⟩ := grow h (h.mem t.du) t.du.le 0 (by omega)
+  have dy : B.d y = 2 := by
+    have r := t.dw
+    have e : y ≠ x := t.uw.symm
+    rw [show B.d y = A.d y from
+      (a.rest y e (by rintro rfl; have := a.ou; omega)
+        (by rintro rfl; have := a.ow; omega)).resolve_right (by omega)]
+    exact r
+  obtain ⟨H,T,u,w,j,l,_,b⟩ := grow i (i.mem dy) dy.le n (by omega)
+  refine ⟨H,T,?_,by omega,⟨u,b.du⟩,⟨y,by rw [b.dv,dy]⟩,?_⟩
+  · rw [show m+9+4*n = m+3+4*0+3+4*0+3+4*n by omega]; exact j
+  intro D g
+  obtain ⟨L,gl,_,bl,_⟩ := b.account dy g
+  obtain ⟨K,gk,_,ak,o⟩ := a.account t.du gl
+  obtain ⟨C,gc,r,tc,_⟩ := t.account d gk
+  have := o y t.dw t.uw.symm
+  have := f C gc
+  omega
+
+theorem family_stage (s n : ℕ) (room : 6*s + 3 + 2*n ≤ Fintype.card α) :
+    ∃ G : Graph α, ∃ S, Stage G S (9*s + 3 + 4*n) ∧ S.card = 6*s + 3 + 2*n ∧
+      (∃ v, G.d v = 2) ∧ (0 < s → ∃ z, G.d z = 4) ∧
+      ∀ C, Good G C → fees C = s+1 := by
+  induction s generalizing n with
+  | zero =>
+    obtain ⟨v⟩ := Fintype.card_pos_iff.mp (show 0 < Fintype.card α by omega)
+    have d : (blank α).d v = 0 := rfl
+    obtain ⟨G,S,u,w,p,c,_,t⟩ := grow (seed v) (mem_singleton_self v)
+      (by rw [d]; decide) n (by rw [card_singleton]; omega)
+    rw [card_singleton] at c
+    refine ⟨G,S,p,by omega,⟨u,t.du⟩,by omega,?_⟩
+    have a : Triad G v u w := by
+      refine ⟨t.vu,t.vw,t.uw,by rw [t.dv,d],t.du,t.dw,?_⟩
+      intro z i j k
+      rcases t.rest z i j k with h|h
+      · exact .inl h
+      exact .inr h.2
+    exact fun _ h => a.total h
+  | succ s ih =>
+    obtain ⟨G,S,p,c,⟨v,d⟩,_,f⟩ := ih 0 (by omega)
+    obtain ⟨H,T,q,k,l,r,b⟩ := expand p d _ f n (by omega)
+    refine ⟨H,T,?_,by omega,l,fun _ => r,b⟩
+    rw [show 9*(s+1)+3+4*n = 9*s+3+4*0+9+4*n by omega]; exact q
+
+open scoped Classical in
+/-- Count defects, not pairs or occurrences. -/
+theorem fee_count (C : Paint α) : fees C = (univ.filter (Def C)).card := by
+  simp [fees,fee]
+
+/-- Connected sharp examples. The vertex type has no unused slots.
+For each s ≥ 1 and every n ≥ 0 the edge count is 9s + 3 + 4n and
+the deficit is 3(s+1). The parameter n adds twin caps. -/
+theorem sharp_family (s n : ℕ) (hs : 1 ≤ s) :
+    ∃ G : Graph (Fin (6*s + 3 + 2*n)),
+      Joined G univ ∧ Deg G 2 ∧ Max G 4 ∧ (∃ z, G.d z = 4) ∧
+      G.mass / 2 = 9*s + 3 + 4*n ∧
+      2 * Fintype.card (Fin (6*s + 3 + 2*n)) - G.mass / 2 = 3*(s+1) ∧
+      Colorable G ∧ ∀ C, Good G C → fees C = s+1 := by
+  obtain ⟨G,S,p,c,_,h,f⟩ := family_stage (α := Fin (6*s + 3 + 2*n)) s n
+    (by rw [Fintype.card_fin])
+  have e : S = univ := eq_of_subset_of_card_le (subset_univ _)
+    (by rw [card_univ,Fintype.card_fin,c])
+  subst S
+  obtain ⟨C,g,_⟩ := p.flex (fun _ _ => False)
+    ⟨fun h => h,fun h => h.elim,fun h => h.elim⟩
+  exact ⟨G,p.join,p.deg,p.maxD,h hs,by rw [p.mass]; omega,
+    by rw [Fintype.card_fin,p.mass]; omega,⟨C,g⟩,f⟩
+end PattanayakTwoDegenerateLinearArboricity.General
