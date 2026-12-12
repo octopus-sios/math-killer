@@ -1,0 +1,49 @@
+% Y. Caro, J. Lauri, C. Zarb, Degree Monotone Paths, arXiv:1405.1812v1.
+% https://arxiv.org/abs/1405.1812v1 — excerpts, in source order.
+% The theorem environments used below are declared in the source as follows:
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+% Section 1
+A path $P=v_1\ldots v_k$ in a graph $G$ is said to be a \emph{degree monotone path} of length $k$ if $deg(v_1) \leq deg(v_2) \leq \ldots \leq deg(v_k)$ or $deg(v_1) \geq deg(v_2) \geq \ldots \geq deg(v_k)$.
+The paper \cite{updownhilldom} explicitly addresses the problem:  what can be said about the maximum length of a downhill, respectively uphill, path in a graph $G$.  In this paper we use the term degree monotone path to unify the idea of an uphill and downhill path.  We define the following parameter:  given a connected graph $G$, $mp(G)$ is the length of the largest degree monotone path in $G$.  The following natural problems concerning this parameter arise:
+\item{Estimating $\min\{mp(G) + mp(\overline{G})\}$ and $\max\{mp(G) + mp(\overline{G})\}$ over all graphs on $n$ vertices.  This is a Nordhaus-Gaddum type of problem for the parameter $mp(G)$.  An excellent survey of such results is found in \cite{NGsurvey1}}
+% Section 4, Proposition 4.1
+\section{Nordhaus-Gaddum results for $mp(G)$}
+
+We now turn our attention to the value of $mp(G)$ and $mp(\overline{G})$, and present a Nordhaus-Gaddum type of result.
+
+\begin{proposition}
+
+Let $G$ be a graph on $n$ vertices.
+\begin{enumerate}
+\item{For every such graph, $2\sqrt{n} \leq mp(G) + mp(\overline{G}) \leq 2n$.}
+\item{There exist such graphs for which $mp(G) + mp(\overline{G}) =2n$.}
+\item{There exist such graphs for which $mp(G) + mp(\overline{G}) =\frac{5\sqrt{n}}{2}$.}
+\end{enumerate}
+\end{proposition}
+% Section 5, third open problem
+We have also obtained bounds on $mp(G)$ of Norhaus-Gaddum type, but while we were able to show that the upper bound is attained, we do not know whether the lower bound of $2\sqrt{n}$ for $mp(G) + mp(\overline{G})$ is sharp.
+
+% Related two-color application: Y. Caro, R. Yuster, C. Zarb,
+% Ramsey numbers for degree monotone paths, https://arxiv.org/abs/1503.07891v1
+% Preamble and Section 1
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+A path $v_1,v_2,\ldots,v_m$ in a graph $G$ is \emph{degree-monotone} if  $deg(v_1) \leq deg(v_2) \leq \cdots \leq deg(v_m)$ where $deg(v_i)$ is the degree of $v_i$
+in $G$. The maximum order over all degree-monotone paths in $G$ is denoted by $mp(G)$.
+Our goal here is to study the Ramsey type problem for degree-monotone paths.
+Denote by $M = M(m_1,m_2,\ldots,m_k)$ the minimum number $M$ such that for all $n \geq M$, in any $k$-edge coloring of $K_n$,  for some $j$ where $1\leq j \leq k$,  the spanning monochromatic graph
+$G_ j$ formed by the edges colored $j$ satisfies $mp(G_j) \geq m_j$.
+In the diagonal case $m=m_1= \cdots=m_k$, we write $M_k(m)$.  We refer to a monochromatic degree-monotone path in this context as an \emph{mdm-path} for short.
+We will always assume that $k \ge 2$ and $m \ge 3$ to avoid the trivial cases.
+\begin{theorem}\label{t:1}
+$$
+\frac{ (m-1)^k}{2}  +\frac{m-1}{2 }+1  \le M_k(m) \le (m-1)^k +1\;.
+$$
+In fact, more generally, $M(m_1,\ldots,m_k)  \leq \prod_{i=1}^{k}(m_i -1) +1$.
+\end{theorem}
+% Section 5, Conjecture 5.3 (not decided here)
+The diagonal case with two colors, namely $M_2(m)$, may be the most accessible. By Theorem \ref{t:1} we know that $M_2(m) \le (m-1)^2+1$.
+\begin{conjecture}
+For every constant $C$, if $m$ is sufficiently large, then $M_2(m) \le (m-1)^2-C$.
+\end{conjecture}
