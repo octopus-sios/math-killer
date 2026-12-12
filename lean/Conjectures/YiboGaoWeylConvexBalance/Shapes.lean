@@ -57,7 +57,7 @@ def SameHeap {X Y : Type} (E : Edges X) (G : Edges Y) : Prop :=
 private instance {n : ℕ} (E : Edges (Fin n)) (f : Fin n → Bool) : Decidable (Closed E f) := by
   unfold Closed; infer_instance
 
-private def isoIdeals {X Y : Type} {E : Edges X} {G : Edges Y} (e : X ≃ Y)
+def isoIdeals {X Y : Type} {E : Edges X} {G : Edges Y} (e : X ≃ Y)
     (h : ∀ I : Y → Bool, Closed G I ↔ Closed E (I ∘ e)) : Ideal G ≃ Ideal E where
   toFun I := ⟨I.val ∘ e, (h _).mp I.property⟩
   invFun I := ⟨I.val ∘ e.symm, (h _).mpr (by simpa [Function.comp_def,Closed] using I.property)⟩

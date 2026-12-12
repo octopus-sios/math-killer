@@ -89,7 +89,7 @@ def union {X Y : Type} (E : Edges X) (G : Edges Y) : Edges (X ⊕ Y)
   | .inr x, .inr y => G x y
   | _, _ => false
 
-private def splitIdeal {X Y : Type} (E : Edges X) (G : Edges Y) :
+def splitIdeal {X Y : Type} (E : Edges X) (G : Edges Y) :
     Ideal (union E G) ≃ (Ideal E × Ideal G) where
   toFun I := (⟨fun x => I.val (.inl x),fun x y => I.property (.inl x) (.inl y)⟩,
               ⟨fun x => I.val (.inr x),fun x y => I.property (.inr x) (.inr y)⟩)
@@ -111,13 +111,13 @@ private theorem min_scale (a b k : ℕ) : min (a*k) (b*k) = (min a b)*k := by
   · rw [min_eq_left h, min_eq_left (Nat.mul_le_mul_right _ h)]
   · rw [min_eq_right h, min_eq_right (Nat.mul_le_mul_right _ h)]
 
-private theorem score_union_left {X Y : Type} (E : Edges X) (G : Edges Y) (x : X) :
+theorem score_union_left {X Y : Type} (E : Edges X) (G : Edges Y) (x : X) :
     score (union E G) (.inl x) = score E x * total G := by
   have h (b : Bool) : side (union E G) (.inl x) b = side E x b * total G :=
     (Nat.card_congr (restrictFst (splitIdeal E G) (fun I => I.val x = b))).trans (Nat.card_prod _ _)
   simp only [score,h,min_scale, Nat.mul_assoc]
 
-private theorem score_union_right {X Y : Type} (E : Edges X) (G : Edges Y) (y : Y) :
+theorem score_union_right {X Y : Type} (E : Edges X) (G : Edges Y) (y : Y) :
     score (union E G) (.inr y) = score G y * total E := by
   have h (b : Bool) : side (union E G) (.inr y) b = side G y b * total E :=
     (Nat.card_congr (restrictFst ((splitIdeal E G).trans (Equiv.prodComm ..))
