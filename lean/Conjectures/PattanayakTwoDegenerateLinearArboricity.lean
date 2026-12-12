@@ -1950,3 +1950,741 @@ theorem claw_free (d : Deg G 2) (h : ClawFree G) : Flexible G := by
   omega
 
 end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+/-- Flip colors on a union of components, without affecting path structure. -/
+theorem flip (h : Good G C) {S : Finset α} (s : Closed G S) :
+    ∃ B, Good G B ∧ (∀ x ∈ S, ∀ i, (B i).d x = (C (!i)).d x) ∧
+      (∀ x ∉ S, ∀ i, (B i).d x = (C i).d x) ∧ (∀ x, Def B x ↔ Def C x) := by
+  let f := fun (x : α) (i : Bool) => if x ∈ S then !i else i
+  have t {x y} (e : y ∈ G.N x) : f x = f y := by
+    have q : x ∈ S ↔ y ∈ S := ⟨fun a => s a e,fun a => s a (G.sym e)⟩
+    simp [f,q]
+  let B : Paint α := fun i =>
+    { N := fun x => (C (f x i)).N x
+      sym := by
+        intro x y e
+        have a := h.cov.sub _ _ e
+        rw [← t a]
+        exact (C _).sym e
+      irr := fun x => (C _).irr x }
+  have eq (x i) : (B i).d x = (C (f x i)).d x := rfl
+  have b : Covers G B := by
+    intro x y
+    change (y ∈ G.N x ↔ ∃ i, y ∈ (C (f x i)).N x) ∧ ∀ i,
+      y ∈ (C (f x i)).N x → y ∉ (C (f x (!i))).N x
+    have p := h.cov x y
+    by_cases q : x ∈ S
+    · simp [f,q,Bool.exists_bool,Bool.forall_bool] at *; grind
+    simpa [f,q] using p
+  refine ⟨B,⟨b,fun i x => h.cap (f x i) x,?_⟩,fun x a i => by simp [eq,f,a],
+    fun x a i => by simp [eq,f,a],?_⟩
+  · intro i T ht c d
+    obtain ⟨x,hx⟩ := ht
+    let U := T.filter fun y => f y i = f x i
+    apply h.ac (f x i) U ⟨x,mem_filter.mpr ⟨hx,rfl⟩⟩
+    · intro y hy z e
+      obtain ⟨a,p⟩ := mem_filter.mp hy
+      rw [← p] at e
+      exact mem_filter.mpr ⟨c a e, (congrFun (t (h.cov.sub _ _ e)) i).symm.trans p⟩
+    intro y hy
+    obtain ⟨a,p⟩ := mem_filter.mp hy
+    rw [← p]; exact d y a
+  intro x
+  by_cases a : x ∈ S <;> simp [Def,eq,f,a,Bool.exists_bool,or_comm]
+
+/-- Every monochromatic degree-two vertex in the subcubic kernel
+comes with a private 2-regular region. -/
+def Private (G : Graph α) (C : Paint α) :=
+  ∀ x, Def C x → ∃ U : Finset α, x ∈ U ∧ Closed G U ∧
+    ∀ y ∈ U, G.d y = 2 ∧ (Def C y → y = x)
+
+def Reserve (G : Graph α) (S : Finset α) :=
+  ∀ T : Finset α, T.Nonempty → Closed G T → (∀ x ∈ T, G.d x = 2) → T ⊆ S → False
+
+def SubGoal (G : Graph α) :=
+  ∀ S, Reserve G S → ∃ C, Good G C ∧ (∀ x ∈ S, ¬Def C x) ∧ Private G C
+
+theorem maximize (h : ∀ S, Reserve G S → ∃ C, Good G C ∧ ∀ x ∈ S, ¬Def C x) :
+    SubGoal G := by
+  classical
+  intro S s
+  let F := (univ : Finset α).powerset.filter fun T => S ⊆ T ∧ Reserve G T
+  have m (T) : T ∈ F ↔ S ⊆ T ∧ Reserve G T := by simp [F]
+  obtain ⟨A,a,p⟩ := F.exists_max_image Finset.card ⟨S,(m S).mpr ⟨Subset.refl _,s⟩⟩
+  obtain ⟨l,r⟩ := (m A).mp a
+  obtain ⟨C,g,f⟩ := h A r
+  refine ⟨C,g,fun x hx => f x (l hx),?_⟩
+  intro x dx
+  have n : x ∉ A := fun t => f x t dx
+  have q : ¬Reserve G (insert x A) := by
+    intro o
+    have := p _ ((m _).mpr ⟨Subset.trans l (subset_insert _ _),o⟩)
+    rw [card_insert_of_notMem n] at this; omega
+  unfold Reserve at q; push Not at q
+  obtain ⟨U,u,c,d,w,_⟩ := q
+  have k : x ∈ U := by
+    by_contra e
+    exact r U u c d (fun y hy => (mem_insert.mp (w hy)).resolve_left (fun eq => e (eq ▸ hy)))
+  exact ⟨U,k,c,fun y hy => ⟨d _ hy,fun dy => (mem_insert.mp (w hy)).resolve_right
+    (fun p => f y p dy)⟩⟩
+
+
+theorem held {S : Finset α} (r : Reserve G S) (x y : α) :
+    Reserve (G.del x y) ((S.erase x).erase y) := by
+  intro T t c d f
+  have b (z) (h : z ∈ T) := mem_erase.mp (f h)
+  have a (z) (h : z ∈ T) := mem_erase.mp (b z h).2
+  apply r T t
+  · intro z hz w hw
+    exact c hz (delN.mpr ⟨hw,by simp [Edge,(a z hz).1,(b z hz).1]⟩)
+  · intro z hz; rw [← delO (a z hz).1 (b z hz).1]; exact d z hz
+  exact fun z hz => (a z hz).2
+
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+def Done (G : Graph α) (S : Finset α) :=
+  ∃ C, Good G C ∧ ∀ x ∈ S, ¬Def C x
+
+theorem near_low {S : Finset α} (e : y ∈ G.N x)
+    (dx : G.d x ≤ 3) (a : x ∈ S → G.d x ≠ 2) (dy : G.d y = 2)
+    (s : Reserve G S) (ih : SubGoal (G.del x y)) : Done G S := by
+  let H := G.del x y
+  have n : y ∉ H.N x := by simp [H,Edge]
+  have hx : H.d x ≤ 2 := by have := delL e; unfold H; omega
+  have hy : H.d y = 1 := by have := delR e; unfold H; omega
+  obtain ⟨C,g,f,p⟩ := ih _ (held s x y)
+  obtain ⟨i,_,t⟩ := spare g.cov (x := y) (by change H.d y ≤ 3; omega)
+  have z := t hy
+  have get : ∃ B, Good H B ∧ (B i).d y = 0 ∧ (B i).d x ≤ 1 ∧ ∀ v, Def B v ↔ Def C v := by
+    by_cases q : (C i).d x ≤ 1
+    · exact ⟨C,g,z,q,fun _ => Iff.rfl⟩
+    have h : Def C x := by
+      by_contra o
+      exact q (free g.cov hx o i)
+    obtain ⟨U,u,c,d⟩ := p _ h
+    obtain ⟨B,hb,l,r,k⟩ := flip g c
+    have o : y ∉ U := by intro m; have : H.d y = 2 := (d _ m).1; omega
+    refine ⟨B,hb,(r y o i).trans z,?_,k⟩
+    have j : H.d x = _ := g.cov.sum x i
+    rw [l x u i]; omega
+  obtain ⟨B,b,r,k,o⟩ := get
+  have l := b.step (Graph.ne e) n k (by omega) (.inr (.inl r))
+  have no : ¬Def (put B x y i) y :=
+    noDef (i := i) (by rw [rightD b.cov (Graph.ne e) n,r,ite_eq_left rfl])
+  unfold H at l
+  rw [restore e] at l
+  refine ⟨_,l,?_⟩
+  intro v hv d
+  have vx : v ≠ x := by rintro rfl; exact a hv (d.two l.cov)
+  have vy : v ≠ y := by rintro rfl; exact no d
+  exact f _ (mem_erase.mpr ⟨vy,mem_erase.mpr ⟨vx,hv⟩⟩) ((o v).mp ((away vx vy).mp d))
+
+/-- If both colors would close paths between x and y, recolor the
+first edge of the red path blue. Its far end is internal to that
+red path and cannot be the far end of the blue path too. -/
+theorem cubic_repair (h : Good G C) (e : x ≠ y) (n : y ∉ G.N x)
+    (l : ∀ i, (C i).d x = 1) (r : ∀ i, (C i).d y = 1)
+    (t : ∀ z ∈ G.N x, G.d z = 3) : ∃ D, Good (G.add x y) D := by
+  by_cases a : ∀ i, Linked (C i) x y
+  · obtain ⟨z,hz⟩ := card_eq_one.mp (l true)
+    have k : z ∈ (C true).N x := by simp [hz]
+    have xz := Graph.ne k
+    have g := h.cov.sub true x k
+    have yz : y ≠ z := by rintro rfl; exact n g
+    obtain ⟨U,u,_,c,d⟩ := a true
+    have red := d z (c u k) xz.symm yz.symm
+    have blue : (C false).d z = 1 := by
+      have := t z g; have q := h.cov.sum z true; simp at q; omega
+    have b : ¬Linked (C false) x z := fun j => yz (unique_end (l false) (r false) blue (a false) j)
+    have q := h.trim x z
+    have o : trim C x z false = C false := by
+      have ne : z ∉ (C false).N x := (h.cov x z).2 true k
+      have ne' : x ∉ (C false).N z := fun t => ne ((C false).sym t)
+      apply Graph.ext; intro u v; simp only [trim,delN,Edge]; grind
+    have f := q.step xz (by simp [Edge]) (i := false) (by rw [o,l]) (by rw [o,blue])
+      (.inr (.inr (by rw [o]; exact b)))
+    rw [restore g] at f
+    let B := put (trim C x z) x z false
+    have eq : B true = (C true).del x z := rfl
+    have zero : (B true).d x = 0 := by
+      rw [eq]; have := delL k; rw [l] at this; omega
+    have one : (B true).d y = 1 := by rw [eq,delO e.symm yz,r]
+    exact ⟨_,f.step e n (show (B true).d x ≤ 1 by omega)
+      (show (B true).d y ≤ 1 by omega) (.inl zero)⟩
+  push Not at a
+  obtain ⟨i,p⟩ := a
+  exact ⟨_,h.step e n (l i).le (r i).le (.inr (.inr p))⟩
+
+theorem subcubic (G : Graph α) (m : Max G 3) : SubGoal G := by
+  apply maximize
+  intro S s
+  change Done G S
+  have ih (x y) (e : y ∈ G.N x) : SubGoal (G.del x y) := by
+    have lt : (G.del x y).mass < G.mass :=
+      lighter (subDel G x y) (x := x) (by have := delL e; omega)
+    exact subcubic _ ((subDel G x y).max m)
+  by_cases u : ∃ y, G.d y = 1
+  · obtain ⟨y,d⟩ := u
+    obtain ⟨x,p⟩ := card_eq_one.mp d
+    have e : y ∈ G.N x := G.sym (by simp [p])
+    obtain ⟨C,h,f,_⟩ := ih _ _ e _ (held s x y)
+    have x' := delL e; have y' := delR e; have q := m x
+    obtain ⟨D,g,k,_⟩ := leaf h (Graph.ne e) (by omega) (by omega)
+    rw [restore e] at g
+    refine ⟨D,g,?_⟩
+    intro z hz t
+    have o := (k _ t).two h.cov
+    have a := t.two g.cov
+    have zx : z ≠ x := by rintro rfl; omega
+    have zy : z ≠ y := by rintro rfl; omega
+    exact f _ (mem_erase.mpr ⟨zy,mem_erase.mpr ⟨zx,hz⟩⟩) (k _ t)
+  push Not at u
+  by_cases q : ∃ x y, y ∈ G.N x ∧ G.d y = 2 ∧ (x ∈ S → G.d x ≠ 2)
+  · obtain ⟨x,y,e,d,f⟩ := q
+    exact near_low e (m _) f d s (ih x y e)
+  have same {y x} (d : G.d y = 2) (e : x ∈ G.N y) : x ∈ S ∧ G.d x = 2 := by
+    by_contra t; exact q ⟨x,y,G.sym e,d,fun a b => t ⟨a,b⟩⟩
+  have no2 (y) : G.d y ≠ 2 := by
+    intro d
+    let T := univ.filter fun z => G.d z = 2
+    have a (z) : z ∈ T ↔ G.d z = 2 := by simp [T]
+    apply s T ⟨y,(a y).mpr d⟩ (fun z hz x h => (a x).mpr (same ((a z).mp hz) h).2)
+      (fun z hz => (a z).mp hz)
+    intro z hz
+    have l := (a z).mp hz
+    obtain ⟨x,r⟩ := card_pos.mp (show 0 < G.d z by omega)
+    exact (same (same l r).2 (G.sym r)).1
+  have three (x y) (e : y ∈ G.N x) : G.d x = 3 := by
+    have := m x; have := u x; have := no2 x; have := delL e; omega
+  by_cases z : ∀ x, G.d x = 0
+  · exact ⟨_,emptyGood z,fun x _ d => by have := d.two (emptyGood z).cov; rw [z] at this; omega⟩
+  push Not at z
+  obtain ⟨x,k⟩ := z
+  obtain ⟨y,e⟩ := card_pos.mp (Nat.pos_of_ne_zero k)
+  have dx := three x y e; have dy := three y x (G.sym e)
+  have a : Reserve (G.del x y) univ := by
+    intro U p c d _
+    obtain ⟨v,hv⟩ := p
+    have all (v) (hv : v ∈ U) : v = x ∨ v = y := by
+      by_contra! h
+      have := d v hv; rw [delO h.1 h.2] at this; exact no2 v this
+    obtain ⟨a,b,ab,f⟩ := card_eq_two.mp (d v hv)
+    have l : a ∈ (G.del x y).N v := by simp [f]
+    have r : b ∈ (G.del x y).N v := by simp [f]
+    have := all v hv; have := all a (c hv l); have := all b (c hv r)
+    have := Graph.ne l; have := Graph.ne r; grind
+  obtain ⟨C,h,f,_⟩ := ih _ _ e _ a
+  have both (v) (d : (G.del x y).d v = 2) (i) : (C i).d v = 1 := by
+    have := h.cov.sum v i
+    have := free h.cov d.le (f v (mem_univ _)) i
+    have := free h.cov d.le (f v (mem_univ _)) (!i)
+    omega
+  obtain ⟨D,g⟩ := cubic_repair h (Graph.ne e) (by simp [Edge])
+    (both x (by have := delL e; omega)) (both y (by have := delR e; omega)) (by
+      intro z hz
+      have p := delN.mp hz
+      have yz : z ≠ y := by intro t; exact p.2 (.inl ⟨rfl,t⟩)
+      rw [delO (Graph.ne p.1).symm yz]; exact three z x (G.sym p.1))
+  rw [restore e] at g
+  exact ⟨D,g,fun x _ d => no2 x (d.two g.cov)⟩
+termination_by G.mass
+
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+def Colorable (G : Graph α) := ∃ C, Good G C
+
+theorem tipOne (c : Covers G C) (h : G.d u = 1) : ∃ i, Tip C u i := by
+  have t := c.sum u true
+  simp at t
+  by_cases k : (C true).d u = 1
+  · exact ⟨true,k,by simp; omega⟩
+  exact ⟨false,by omega,by simp; omega⟩
+
+theorem splitTwo (c : Good G C) (r : Ready G v u w) (a : G.d u ≤ 1) (b : G.d w ≤ 1)
+    (d : G.d v = 2) (t : ¬Def C v) :
+    ∃ B, Good (Arms G v u w) B ∧
+      ∀ z, z ≠ v → z ≠ u → z ≠ w → (Def B z → Def C z) := by
+  have simple {u w : α} (r : Ready G v u w) (a : G.d u ≤ 1) (b : G.d w ≤ 1)
+      (z : G.d w = 0) :
+      ∃ B, Good (Arms G v u w) B ∧ ∀ x, x ≠ v → x ≠ u → x ≠ w → (Def B x ↔ Def C x) := by
+    obtain ⟨i,p,q⟩ := spare c.cov (show G.d u ≤ 3 by omega)
+    have o : (C i).d u = 0 := by
+      by_cases k : G.d u = 1
+      · exact q k
+      exact zero c.cov (by omega : G.d u = 0) _
+    have f := c.step r.vu r.nu (free c.cov d.le t i) p (.inr (.inl o))
+    have n : w ∉ (G.add v u).N v := by simp [Edge,r.nw,r.uw.symm,r.vu]
+    have e : (put C v u i (!i)).d w = 0 := by rw [far r.vw.symm r.uw.symm,zero c.cov z]
+    have h := f.step r.vw n (show (put C v u i (!i)).d v ≤ 1 by
+      rw [leftD c.cov r.vu r.nu]; simpa using free c.cov d.le t (!i)) (by omega) (.inr (.inl e))
+    exact ⟨_,h,fun _ l m n => (away l n).trans (away l m)⟩
+  by_cases h : G.d w = 0
+  · obtain ⟨B,hb,o⟩ := simple r a b h
+    exact ⟨B,hb,fun _ l m n => (o _ l m n).mp⟩
+  by_cases k : G.d u = 0
+  · obtain ⟨B,hb,o⟩ := simple r.rev b a k
+    rw [armSwap] at hb
+    exact ⟨B,hb,fun _ l m n => (o _ l n m).mp⟩
+  obtain ⟨i,l⟩ := tipOne c.cov (by omega : G.d u = 1)
+  obtain ⟨j,m⟩ := tipOne c.cov (by omega : G.d w = 1)
+  by_cases e : i = j
+  · subst j
+    obtain ⟨B,g,f,_⟩ := arms_same c r l m d.le t
+    exact ⟨B,g,fun _ _ a b h => (f _ h a b).1⟩
+  obtain ⟨B,g,f,_⟩ := arms_split c r l m d.le e
+  exact ⟨B,g,fun _ _ a b h => (f _ h a b).1⟩
+
+theorem markedTwo (c : Good G C) (r : Ready G v u w) (a : G.d u ≤ 1) (b : G.d w ≤ 1)
+    (t : Def C v) {S : Finset α} (hv : v ∈ S) (s : Closed G S) (nw : w ∉ S) :
+    ∃ B, Good (Arms G v u w) B ∧
+      ∀ z, z ≠ v → z ≠ u → z ≠ w → (Def B z ↔ Def C z) := by
+  obtain ⟨i,p,q⟩ := spare c.cov (show G.d w ≤ 3 by omega)
+  obtain ⟨D,g,o,f,keep⟩ : ∃ D, Good G D ∧ (D i).d v = 0 ∧ (∀ z, Def D z ↔ Def C z) ∧ (D i).d w = (C i).d w := by
+    obtain ⟨k,x,y⟩ := t
+    rcases bool_alt i k with e|e
+    · obtain ⟨B,h,l,m,r⟩ := flip c s
+      exact ⟨B,h,by rw [e,l v hv,y],r,m w nw i⟩
+    exact ⟨C,c,by rw [e,y],fun _ => Iff.rfl,rfl⟩
+  have z : (D i).d w = 0 := by
+    rw [keep]; by_cases k : G.d w = 1
+    · exact q k
+    exact zero c.cov (by omega : G.d w = 0) _
+  have h := g.step r.vu r.nu (show (D i).d v ≤ 1 by omega)
+    (((g.cov.sub i).le u).trans a) (.inl o)
+  have no : w ∉ (G.add v u).N v := by simp [Edge,r.nw,r.uw.symm,r.vu]
+  have z' : (put D v u i i).d w = 0 := by rw [far r.vw.symm r.uw.symm,z]
+  have H := h.step r.vw no (show (put D v u i i).d v ≤ 1 by
+    rw [leftD g.cov r.vu r.nu,o]; simp) (by omega) (.inr (.inl z'))
+  exact ⟨_,H,fun _ l m n => (away l n).trans ((away l m).trans (f _))⟩
+
+/-- In a three-arm move, first create a split center by one safe
+attachment. Then the two-arm lift applies with no assumptions about
+how the remaining two tips are connected. -/
+theorem three (c : Good G C) (r : Ready G v u w) (e : v ≠ x) (xu : x ≠ u)
+    (xw : x ≠ w) (n : x ∉ G.N v) (a : G.d u = 1) (b : G.d w = 1)
+    (d : G.d x = 1) (p : G.d v = 1) :
+    Colorable (Arms (G.add v x) v u w) := by
+  obtain ⟨i,l,q⟩ := tipOne c.cov p
+  have h := c.step e n (show (C (!i)).d v ≤ 1 by omega)
+    (((c.cov.sub (!i)).le x).trans d.le) (.inl q)
+  have o : Ready (G.add v x) v u w :=
+    ⟨r.vu,r.vw,r.uw,by simp [Edge,r.nu,r.vu.symm,xu.symm],by simp [Edge,r.nw,r.vw.symm,xw.symm]⟩
+  obtain ⟨D,g,_⟩ := splitTwo h o (by rw [addO r.vu.symm xu.symm,a])
+    (by rw [addO r.vw.symm xw.symm,b]) (by rw [addL e n,p])
+    (noDef (i := !i) (by rw [leftD c.cov e n,q,ite_eq_left rfl]))
+  exact ⟨D,g⟩
+
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+def lows (G : Graph α) (v : α) := (G.N v).filter fun u => G.d u = 2
+def highs (G : Graph α) := univ.filter fun v => G.d v = 4
+
+structure Local (G : Graph α) : Prop where
+  bound : Max G 4
+  neighbors : ∀ {u v}, G.d u = 2 → v ∈ G.N u → G.d v = 4
+  arms : ∀ v, G.d v = 4 → 1 ≤ (lows G v).card ∧ (lows G v).card ≤ 2
+  ends : ∀ {v x u}, G.d v = 4 → G.d x = 4 → lows G v = {u} → lows G x = {u} → v = x
+
+def part (G : Graph α) (S : Finset α) :=
+  G.restrict (fun x y => (x ∉ S ∨ G.d y ≠ 2) ∧ (y ∉ S ∨ G.d x ≠ 2))
+    (fun _ _ h => h.symm)
+
+variable {S : Finset α}
+@[simp] theorem high : x ∈ highs G ↔ G.d x = 4 := by simp [highs]
+@[simp] theorem low : y ∈ lows G x ↔ y ∈ G.N x ∧ G.d y = 2 := mem_filter
+@[simp] theorem partN : y ∈ (part G S).N x ↔ y ∈ G.N x ∧
+    (x ∉ S ∨ G.d y ≠ 2) ∧ (y ∉ S ∨ G.d x ≠ 2) := mem_filter
+theorem partD (s : S ⊆ highs G) (a : v ∈ S) :
+    (part G S).d v + (lows G v).card = 4 := by
+  have t := high.mp (s a)
+  have e : (part G S).N v = (G.N v).filter fun z => ¬G.d z = 2 := by
+    ext z; simp [a,t]
+  unfold Graph.d lows
+  rw [e,Nat.add_comm,card_filter_add_card_filter_not]; exact t
+theorem partLow (a : v ∈ S) (e : u ∈ lows G v) :
+    (part G S).d u ≤ 1 ∧ u ∉ (part G S).N v := by
+  obtain ⟨i,j⟩ := low.mp e
+  have s : (part G S).N u ⊆ (G.N u).erase v := by
+    intro x h
+    obtain ⟨t,_,p⟩ := partN.mp h
+    exact mem_erase.mpr ⟨by grind,t⟩
+  have := card_erase_add_one (G.sym i)
+  unfold Graph.d at *
+  exact ⟨(card_le_card s).trans (by omega),by simp [a,Graph.d,j]⟩
+theorem partAway (_s : S ⊆ highs G) (xv : x ≠ v) (dx : G.d x = 4) :
+    (part G (S.erase v)).N x = (part G S).N x := by
+  ext; simp [xv,dx]
+theorem partErase (_a : v ∈ S) (dx : G.d v = 4) (x y) :
+    y ∈ (part G (S.erase v)).N x ↔ y ∈ (part G S).N x ∨
+      x = v ∧ y ∈ lows G v ∨ y = v ∧ x ∈ lows G v := by
+  have t : y ∈ G.N x ↔ x ∈ G.N y := ⟨fun h => G.sym h,fun h => G.sym h⟩
+  simp only [partN,mem_erase,low]; grind
+
+def Still (G : Graph α) (S : Finset α) (C : Paint α) :=
+  ∀ x ∈ S, Def C x → ∃ U : Finset α, x ∈ U ∧ Closed (part G S) U ∧
+    ∀ z ∈ U, z ∈ S ∧ (part G S).d z = 2 ∧ (Def C z → z = x)
+
+theorem partNext (s : S ⊆ highs G) (p : Still G S C)
+    (keep : ∀ x ∈ S, x ≠ v → Def D x → Def C x)
+    (order : (part G S).d v ≠ 2 ∨ Def C v ∨ ∀ z ∈ S, ¬Def C z) :
+    Still G (S.erase v) D := by
+  intro x hx dx
+  obtain ⟨xv,t⟩ := mem_erase.mp hx
+  have e := keep x t xv dx
+  obtain ⟨U,u,c,d⟩ := p _ t e
+  have n (z) (hz : z ∈ U) : z ≠ v := by
+    rintro rfl
+    obtain ⟨y,h,f⟩ := d z hz
+    rcases order with k|k|k
+    · exact k h
+    · exact xv (f k).symm
+    exact k x t e
+  have eq (z) (hz : z ∈ U) := partAway s (n z hz) (high.mp (s (d z hz).1))
+  refine ⟨U,u,?_,?_⟩
+  · intro z hz; rw [eq z hz]; exact c hz
+  intro z hz
+  obtain ⟨y,h,f⟩ := d z hz
+  exact ⟨mem_erase.mpr ⟨n z hz,y⟩,by unfold Graph.d; rw [eq z hz]; exact h,
+    fun k => f (keep z y (n z hz) k)⟩
+
+theorem overlay (L : Local G) (S : Finset α) (s : S ⊆ highs G)
+    {C : Paint α} (k : ∀ x ∈ S, (lows G x).card = 1 → ∀ y, G.d y = 4 → (lows G y).card = 2 → y ∈ S)
+    (c : Good (part G S) C) (p : Still G S C) : Colorable G := by
+  by_cases z : S.Nonempty
+  · have pick : ∃ v ∈ S, ((lows G v).card = 1 ∨
+        (∀ x ∈ S, (lows G x).card ≠ 1) ∧ (Def C v ∨ ∀ x ∈ S, ¬Def C x)) := by
+      by_cases h : ∃ v ∈ S, (lows G v).card = 1
+      · obtain ⟨v,e,q⟩ := h; exact ⟨v,e,.inl q⟩
+      push Not at h
+      by_cases d : ∃ v ∈ S, Def C v
+      · obtain ⟨v,e,q⟩ := d; exact ⟨v,e,.inr ⟨h,.inl q⟩⟩
+      push Not at d
+      obtain ⟨v,e⟩ := z
+      exact ⟨v,e,.inr ⟨h,.inr d⟩⟩
+    obtain ⟨v,hv,o⟩ := pick
+    have d := high.mp (s hv)
+    have m := L.arms v d
+    have r := partD s hv
+    have K : ∀ x ∈ S.erase v, (lows G x).card = 1 →
+        ∀ y, G.d y = 4 → (lows G y).card = 2 → y ∈ S.erase v := by
+      intro x hx a y dy b
+      have xt := (mem_erase.mp hx).2
+      have e : y ≠ v := by
+        intro q; subst y
+        rcases o with l|⟨l,_⟩
+        · omega
+        exact l _ xt a
+      exact mem_erase.mpr ⟨e,k _ xt a y dy b⟩
+    have lt := card_erase_lt_of_mem hv
+    have step : ∃ D, Good (part G (S.erase v)) D ∧
+        ∀ x ∈ S, x ≠ v → Def D x → Def C x := by
+      rcases o with one|⟨t,first⟩
+      · obtain ⟨u,q⟩ := card_eq_one.mp one
+        have a := low.mp (show u ∈ lows G v by simp [q])
+        have e := Graph.ne a.1
+        have i : (part G S).d u = 0 := by
+          apply card_eq_zero.mpr; rw [eq_empty_iff_forall_notMem]
+          intro x hx
+          obtain ⟨y,_,b⟩ := partN.mp hx
+          have dx := L.neighbors a.2 y
+          have n : x ∉ S := b.resolve_right (not_not.mpr a.2)
+          have t := L.arms x dx
+          have tx : (lows G x).card = 1 := by have := mt (k v hv one x dx) n; omega
+          obtain ⟨w,r⟩ := card_eq_one.mp tx
+          have uw : u = w := by
+            have := low.mpr ⟨G.sym y,a.2⟩; simpa [r] using this
+          subst w
+          exact n (L.ends d dx q r ▸ hv)
+        obtain ⟨B,h,f,_⟩ := leaf c e (by omega) i
+        have eq : (part G S).add v u = part G (S.erase v) := by
+          apply Graph.ext; intro x y; rw [addN,partErase hv d,q]; simp [Edge,e]; grind
+        rw [eq] at h
+        exact ⟨B,h,fun x _ _ => f x⟩
+      have l := t v hv
+      have two : (lows G v).card = 2 := by omega
+      obtain ⟨u,w,uw,q⟩ := card_eq_two.mp two
+      have a : u ∈ lows G v := by simp [q]
+      have b : w ∈ lows G v := by simp [q]
+      have e := low.mp a; have f := low.mp b
+      have vu := Graph.ne e.1; have vw := Graph.ne f.1
+      have A := partLow hv a; have B := partLow hv b
+      have R : Ready (part G S) v u w := ⟨vu,vw,uw,A.2,B.2⟩
+      have eq : Arms (part G S) v u w = part G (S.erase v) := by
+        apply Graph.ext; intro x y; rw [Arms,addN,addN,partErase hv d,q]
+        simp only [mem_insert,mem_singleton,Edge]; grind
+      have get : ∃ D, Good (Arms (part G S) v u w) D ∧
+          ∀ z, z ≠ v → z ≠ u → z ≠ w → Def D z → Def C z := by
+        rcases first with y|y
+        · obtain ⟨U,h,c',p'⟩ := p _ hv y
+          have nw : w ∉ U := by
+            intro i; have := high.mp (s (p' _ i).1); have := f.2; omega
+          obtain ⟨D,g,o⟩ := markedTwo c R A.1 B.1 y h c' nw
+          exact ⟨D,g,fun z i j k => (o z i j k).mp⟩
+        exact splitTwo c R A.1 B.1 (by omega) (y v hv)
+      obtain ⟨D,g,o⟩ := get
+      rw [eq] at g
+      refine ⟨D,g,?_⟩
+      intro x hx xv
+      have := high.mp (s hx); have := e.2; have := f.2
+      exact o x xv (by grind) (by grind)
+    obtain ⟨D,g,q⟩ := step
+    have pp := partNext s p q (v := v) (by
+      rcases o with i|i
+      · exact .inl (by omega)
+      exact .inr i.2)
+    exact overlay L (S.erase v) (Subset.trans (erase_subset _ _) s) K g pp
+  have a : S = ∅ := not_nonempty_iff_eq_empty.mp z
+  have eq : part G S = G := by apply Graph.ext; intro x y; simp [a]
+  rw [eq] at c
+  exact ⟨C,c⟩
+termination_by S.card
+
+theorem local_condition (L : Local G) : Colorable G := by
+  let S := highs G
+  let J := part G S
+  have eq (z) (e : z ∉ S) : J.d z = 0 ∨ J.d z = G.d z ∧ G.d z ≠ 2 := by
+    by_cases h : G.d z = 2
+    · left; apply card_eq_zero.mpr; rw [eq_empty_iff_forall_notMem]
+      intro x hx
+      obtain ⟨k,_,t⟩ := partN.mp hx
+      exact (t.resolve_right (not_not.mpr h)) (high.mpr (L.neighbors h k))
+    have p : J.N z = G.N z := by ext; simp [J,e,h]
+    exact .inr ⟨congrArg Finset.card p,h⟩
+  have m : Max J 3 := by
+    intro z; by_cases e : z ∈ S
+    · have h : J.d z + (lows G z).card = 4 := partD (Subset.refl _) e
+      have := L.arms _ (high.mp e); omega
+    have t : G.d z ≠ 4 := fun p => e (high.mpr p)
+    have := eq z e; have := L.bound z; omega
+  obtain ⟨C,c,_,p⟩ := subcubic J m ∅ (by
+    intro T h _ _ s; obtain ⟨z,e⟩ := h; exact notMem_empty _ (s e))
+  apply overlay L S (Subset.refl _) (by intro x hx r y dy _; exact high.mpr dy) c
+  intro x _ d
+  obtain ⟨U,u,f,r⟩ := p _ d
+  refine ⟨U,u,f,?_⟩
+  intro z hz
+  have y := r _ hz
+  exact ⟨by by_contra e; have := eq z e; omega,y⟩
+
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+def Minimal (G : Graph α) :=
+  ¬Colorable G ∧ ∀ H, Sub H G → H.mass < G.mass → Colorable H
+
+theorem Minimal.noLeaf (m : Minimal G) (M : Max G 4) (v) : G.d v ≠ 1 := by
+  intro d
+  obtain ⟨x,hx⟩ := card_eq_one.mp d
+  have e : v ∈ G.N x := G.sym (by simp [hx])
+  have q := hide1 e
+  obtain ⟨C,c⟩ := m.2 _ (subHide G {v}) (lighter (subHide G _) (x := x) (by omega))
+  obtain ⟨D,s,_⟩ := leaf c (Graph.ne e) (by have := M x; omega) (isolate _ (by simp) _)
+  rw [restore1 e d] at s
+  exact m.1 ⟨D,s⟩
+
+theorem Minimal.neighbors (m : Minimal G) (M : Max G 4) (d : G.d u = 2)
+    (e : v ∈ G.N u) : G.d v = 4 := by
+  by_cases t : G.d v = 3
+  · obtain ⟨x,l⟩ := light (G.sym e) d
+    obtain ⟨C,g⟩ := m.2 _ (subHide G {u}) (small (u := u) (by simp) d)
+    obtain ⟨D,s,_⟩ := pivot3 g (Graph.ne l.2.1).symm (Graph.ne l.1) l.2.2.1
+      (by have := hide1 (G.sym l.2.1); have := M x; omega) (isolate _ (by simp) _)
+      (by have := hide1 l.1; omega)
+    rw [l.restore] at s
+    exact (m.1 ⟨D,s⟩).elim
+  have a := delL e; have b := delR e
+  have dv := M v; have := m.noLeaf M v
+  by_contra q
+  obtain ⟨C,c⟩ := m.2 _ (subDel G u v) (lighter (subDel G _ _) (x := u) (by omega))
+  obtain ⟨i,p,z⟩ := spare c.cov (x := u) (by omega)
+  have f := c.step (Graph.ne e) (by simp [Edge]) p
+    (((c.cov.sub i).le v).trans (by omega)) (.inl (z (by omega)))
+  rw [restore e] at f
+  exact m.1 ⟨_,f⟩
+
+theorem Minimal.few (m : Minimal G) (d : G.d v = 4) : (lows G v).card ≤ 2 := by
+  by_contra! h
+  obtain ⟨S,s,ce⟩ := exists_subset_card_eq (show 3 ≤ (lows G v).card from h)
+  obtain ⟨u,w,x,uw,ux,wx,rfl⟩ := card_eq_three.mp ce
+  obtain ⟨a,du⟩ := low.mp (s (show u ∈ ({u,w,x} : Finset α) by simp))
+  obtain ⟨b,dw⟩ := low.mp (s (show w ∈ ({u,w,x} : Finset α) by simp))
+  obtain ⟨e,dx⟩ := low.mp (s (show x ∈ ({u,w,x} : Finset α) by simp))
+  have vu := Graph.ne a; have vw := Graph.ne b; have vx := Graph.ne e
+  have A : u ∈ (G.del v w).N v := by simp [a,Edge,uw,vw]
+  have E : x ∈ ((G.del v w).del v u).N v := by simp [e,Edge,wx.symm,ux.symm,vw,vu]
+  let H := ((G.del v w).del v u).del v x
+  have sub : Sub H G := fun z => Subset.trans (subDel _ v x z)
+    (Subset.trans (subDel _ v u z) (subDel _ v w z))
+  have dv : H.d v = 1 := by
+    have := delL b; have := delL A; have := delL E; unfold H; omega
+  obtain ⟨C,g⟩ := m.2 H sub (lighter sub (x := v) (by omega))
+  have u' : H.d u = 1 := by
+    rw [show H = ((G.del v w).del v u).del v x from rfl,delO vu.symm ux]
+    have := delR A; rw [delO vu.symm uw] at this; omega
+  have w' : H.d w = 1 := by
+    unfold H; rw [delO vw.symm wx,delO vw.symm uw.symm]; have := delR b; omega
+  have x' : H.d x = 1 := by
+    have := delR E; rw [delO vx.symm ux.symm,delO vx.symm wx.symm] at this
+    unfold H; omega
+  have r : Ready H v u w :=
+    ⟨vu,vw,uw,by simp [H,Edge],by simp [H,Edge]⟩
+  have f := three g r vx ux.symm wx.symm (by simp [H,Edge]) u' w' x' dv
+  unfold H Arms at f
+  rw [restore E,restore A,restore b] at f
+  exact m.1 f
+
+/-- Either there are no low neighbors at some four, or there is a
+common sole low neighbor of two fours. -/
+theorem obstruction (m : Minimal G) (M : Max G 4) :
+    (∃ x, G.d x = 4 ∧ lows G x = ∅) ∨
+    ∃ v x u, G.d v = 4 ∧ G.d x = 4 ∧ lows G v = {u} ∧ lows G x = {u} ∧ v ≠ x := by
+  by_contra! t
+  apply m.1; apply local_condition
+  refine ⟨M,fun d e => m.neighbors M d e,?_,?_⟩
+  · intro v d
+    exact ⟨card_pos.mpr (t.1 v d),m.few d⟩
+  intro v x u a b c e
+  exact t.2 v x u a b c e
+
+theorem lowCount (G : Graph α) :
+    (∑ x, (lows G x).card) = ∑ x, if G.d x = 2 then G.d x else 0 := by
+  have a (x) : (lows G x).card =
+      ∑ y, if y ∈ G.N x ∧ G.d y = 2 then (1:ℕ) else 0 := by
+    rw [sum_boole,Nat.cast_id]; congr 1; ext; simp
+  simp_rw [a]; rw [sum_comm]
+  apply sum_congr rfl
+  intro y _
+  rw [sum_boole,Nat.cast_id]
+  by_cases t : G.d y = 2
+  · rw [ite_eq_left t]; unfold Graph.d; congr 1; ext x
+    have : y ∈ G.N x ↔ x ∈ G.N y := ⟨fun h => G.sym h,fun h => G.sym h⟩
+    simp [this,show (G.N y).card = 2 from t]
+  simp [t]
+
+/-- Every subgraph has average degree at most three. Isolated
+vertices are omitted in the denominator (one may always drop them).
+The empty sum for an edgeless subgraph causes no exception. -/
+def MadThree (G : Graph α) :=
+  ∀ H, Sub H G → H.mass ≤ ∑ v, if H.d v = 0 then 0 else 3
+
+theorem density (m : Minimal G) (M : Max G 4) :
+    (∑ v, if G.d v = 0 then 0 else 3) < G.mass := by
+  let L := fun v => 2 * (if G.d v = 0 then 0 else 3) + (lows G v).card
+  let R := fun v => 2 * G.d v + (if G.d v = 2 then G.d v else 0)
+  have le (v) : L v ≤ R v := by
+    have z := m.noLeaf M v; have := M v
+    unfold L R
+    by_cases q : G.d v = 4
+    · have := m.few q; simp [q]; omega
+    have e : lows G v = ∅ := by
+      rw [eq_empty_iff_forall_notMem]
+      intro u h
+      obtain ⟨t,d⟩ := low.mp h
+      exact q (m.neighbors M d (G.sym t))
+    rw [e,card_empty]; split_ifs <;> omega
+  have t : ∃ v ∈ (univ : Finset α), L v < R v := by
+    rcases obstruction m M with ⟨x,d,h⟩|⟨x,y,u,d,_,h,_⟩
+    · exact ⟨x,mem_univ _,by simp [L,R,d,h]⟩
+    exact ⟨x,mem_univ _,by simp [L,R,d,h]⟩
+  have q := sum_lt_sum (fun v _ => le v) t
+  unfold L R at q
+  rw [sum_add_distrib,sum_add_distrib,lowCount,← mul_sum,← mul_sum] at q
+  unfold Graph.mass; omega
+
+/-- The non-strict mad endpoint; no degeneracy or connectivity assumption. -/
+theorem mad_three (G : Graph α) (M : Max G 4) (p : MadThree G) : Colorable G := by
+  by_contra h
+  apply not_lt_of_ge (p G (fun _ => Subset.refl _))
+  apply density _ M
+  refine ⟨h,?_⟩
+  intro H s lt
+  exact mad_three H (s.max M) (fun K r => p K (fun x => Subset.trans (r x) (s x)))
+termination_by G.mass
+end PattanayakTwoDegenerateLinearArboricity.General
+
+namespace PattanayakTwoDegenerateLinearArboricity.General
+open Finset
+variable {α : Type*} [DecidableEq α] [Fintype α]
+set_option linter.unusedSectionVars false
+variable {G H : Graph α} {x y z u v w a b : α}
+variable {C D : Paint α} {i j : Bool}
+set_option maxHeartbeats 800000
+
+/-- The density-independent local criterion, stated on the input
+graph (including its degree-one neighbors). -/
+def lowSet (G : Graph α) (v : α) := (G.N v).filter fun u => G.d u ≤ 2
+def Criterion (G : Graph α) :=
+  (∀ v, G.d v = 4 → (lowSet G v).Nonempty) ∧
+  ∀ v w u, G.d v = 4 → G.d w = 4 → G.d u = 2 →
+    lowSet G v = {u} → lowSet G w = {u} → v = w
+theorem Criterion.sub (c : Criterion G) (M : Max G 4) (s : Sub H G) : Criterion H := by
+  have up {v} (h : H.d v = 4) : G.d v = 4 := le_antisymm (M v) (h ▸ s.le v)
+  have f {v} (h : H.d v = 4) : lowSet G v ⊆ lowSet H v := by
+    intro x hx
+    obtain ⟨a,b⟩ := mem_filter.mp hx
+    exact mem_filter.mpr ⟨by rw [s.eq (h.trans (up h).symm)]; exact a,(s.le x).trans b⟩
+  have t {v u} (h : H.d v = 4) (e : lowSet H v = {u}) : lowSet G v = {u} := by
+    have d := f h
+    rw [e] at d
+    exact eq_of_subset_of_card_le d (by rw [card_singleton]; exact card_pos.mpr (c.1 v (up h)))
+  refine ⟨fun _ h => (c.1 _ (up h)).mono (f h),?_⟩
+  intro v w u a b d e g
+  have z : u ∈ lowSet G v := by simp [t a e]
+  exact c.2 v w u (up a) (up b) (le_antisymm (mem_filter.mp z).2 (d ▸ s.le u)) (t a e) (t b g)
+
+theorem local_input (G : Graph α) (M : Max G 4) (c : Criterion G) : Colorable G := by
+  by_contra n
+  have m : Minimal G := by
+    refine ⟨n,?_⟩
+    intro H s lt
+    exact local_input H (s.max M) (c.sub M s)
+  have f (v) : lowSet G v = lows G v := by
+    ext x; simp [lowSet]
+    intro e
+    have := m.noLeaf M x; have := delR e; omega
+  rcases obstruction m M with ⟨v,h,e⟩|⟨v,w,u,a,b,e,g,t⟩
+  · have := c.1 _ h; simp [f,e] at this
+  have d := (low.mp (show u ∈ lows G v by simp [e])).2
+  exact t (c.2 v w u a b d (by rw [f,e]) (by rw [f,g]))
+termination_by G.mass
+
+end PattanayakTwoDegenerateLinearArboricity.General
