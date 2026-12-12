@@ -1,0 +1,158 @@
+% Xinping Su, arXiv:2612.02493v1, preamble, abstract and section 1
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{A rank-cut bound for the four-state rendezvous time}
+\author{xinping su}
+\date{}
+\hypersetup{hidelinks,pdftitle={A rank-cut bound for the four-state rendezvous time},pdfauthor={xinping su}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a synchronizing automaton on $n\ge4$ states, let $T_4$ be the minimum length of a word that merges some four distinct starting states. We prove $T_4\le (81/242)n^2+3n+1$ for arbitrary finite alphabets. This lowers the quadratic coefficient from the bound of approximately $0.459$ obtained by Behague and Johnson to less than $0.335$. The argument cuts a low-rank word just before a triple fibre can first occur. A rank bound on the remaining suffix then forces the prefix to contain many fibres of size two. Compressing two of these gives a four-state rendezvous.
+\end{abstract}
+
+\section{The rendezvous problem}
+Let $A$ be a complete deterministic automaton on $Q$, $|Q|=n$, with an
+arbitrary finite alphabet. Words act from left to right. Its $k$-set
+rendezvous time $T_k$ is the least length of a word merging some $k$
+distinct states; the starting set and endpoint are both free. The rank
+of a word $u$ is $|Qu|$. Throughout, $A$ is assumed synchronizing.
+
+\begin{theorem}\label{main}
+For every synchronizing complete deterministic automaton on $n\ge4$
+states, with any finite alphabet,
+\[
+                  T_4\le \frac{81}{242}\,n^2+3n+1.
+\]
+The coefficient is $81/242=0.3347107438\ldots$.
+\end{theorem}
+
+Behague and Johnson~\cite{BJ} use ranks, heavy fibres and a graph of pairs to bound rendezvous times. Their Claim~5.1 (arXiv version) already produces four merging states in one branch of the argument for triples. Here that branch terminates the construction. A second opportunity arises by cutting a word at a time when every fibre is known to have size at most two (Lemma~\ref{cut}). A conjectured linear bound is $T_4\le2n+1$; see Zhang~\cite{Zhang}, supplementary Conjecture~S1.2.
+
+We use the classical Frankl--Pin compression theorem in its standard
+form (also stated as Theorem~1 of~\cite{BJ}): in a synchronizing
+$n$-state automaton, any set of $h\ge2$ states
+can be strictly compressed by a word of length at most
+$\binom{n-h+2}{2}$. This compression bound will be applied to image points selected by the sizes of their fibres.
+
+% Enkai Zhang, arXiv:2609.19173v2, preamble, definitions and supplementary question (excerpts)
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,array,microtype,tikz,needspace}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Enkai Zhang},pdftitle={The triple rendezvous time of a synchronizing automaton can be floor(4n/3)}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[lemma]{Remark}
+\newtheorem{conjecture}[lemma]{Conjecture}
+\theoremstyle{plain}\newtheorem*{theoremA}{Theorem A}
+\newcommand{\Tthree}{T_3}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\act}{\mathbin{\cdot}}
+\title[Triple rendezvous time]{The triple rendezvous time of a synchronizing automaton can be $\lfloor4n/3\rfloor$}
+\author{Enkai Zhang}
+\address{University of Toronto Scarborough, Toronto, Ontario, Canada}
+\email{ek.zhang@mail.utoronto.ca}
+\subjclass[2020]{68Q45, 68R15, 20M20}
+\keywords{synchronizing automaton, triple rendezvous time, state merging, constructive lower bound}
+\date{}
+
+\providecommand{\Q}{Q}
+\providecommand{\Tr}{T_3}
+\providecommand{\G}[2]{G_{#1,#2}}
+\providecommand{\dep}{d}
+\providecommand{\lab}{\lambda}
+\providecommand{\cC}{C}
+\providecommand{\cD}{D}
+\providecommand{\cE}{E}
+\providecommand{\orb}[1]{O_{#1}}
+\providecommand{\pr}[1]{#1'}
+\providecommand{\CWA}{\operatorname{CWA}}
+\providecommand{\MainPrefix}{}
+\providecommand{\SuppPrefix}{}
+\theoremstyle{plain}
+\newtheorem{Stheorem}{Theorem}[section]
+\theoremstyle{plain}
+\newtheorem{Slemma}[Stheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{Scorollary}[Stheorem]{Corollary}
+\theoremstyle{plain}
+\newtheorem{Sproposition}[Stheorem]{Proposition}
+\theoremstyle{plain}
+\newtheorem*{StheoremA}{Theorem A}
+\theoremstyle{plain}
+\newtheorem*{StheoremB}{Theorem B}
+\theoremstyle{definition}
+\newtheorem{Sremark}[Stheorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{Sconjecture}[Stheorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{Squestion}[Stheorem]{Question}
+\theoremstyle{definition}
+\newtheorem{Sdefinition}[Stheorem]{Definition}
+\providecommand{\MainPrefix}{}
+\providecommand{\SuppPrefix}{}
+\hypersetup{hypertexnames=false}
+\begin{document}
+\hypertarget{article-start}{}
+\renewcommand{\SuppPrefix}{Supplement }
+
+% Zhang v2, Introduction
+A complete deterministic automaton consists of a finite state set $Q$ and a
+map $Q\to Q$ for each input letter. We use the two letters $a,b$, and write
+$q\act w$ for the image of a state under a word, read from left to right.
+For $S\subseteq Q$, put $S\act w=\{q\act w:q\in S\}$. A word \emph{merges}
+$S$ if $|S\act w|=1$. A word merging $Q$ is a \emph{reset word}, and an
+automaton having such a word is \emph{synchronizing}. It is \emph{strongly
+connected} if every state is reachable from every other state. The
+\emph{rank} of a letter or word is the size of its image on $Q$.
+
+For an automaton with at least three states, Gonze and Jungers
+\cite{M-GJ15,M-GJ16} introduced the \emph{triple rendezvous time}
+\[
+ T_3(A)=\min\{|w|:S\subseteq Q,\ |S|=3,\ |S\act w|=1\}.
+\]
+Both $S$ and $w$ are chosen in this minimum. Thus $T_3$ concerns the easiest
+triple to merge, rather than a prescribed triple or a word resetting the entire state set.
+
+% Zhang v2, supplement
+\subsection{Larger subsets}\label{S-sec:largerk}
+Let $T_k$ denote the shortest length of a word synchronizing some $k$-subset, so that
+$\operatorname{rdv}(k,n)$ of \cite{S-BJ22} is the maximum of $T_k$ over all synchronizing $n$-state
+automata, with no restriction on the alphabet. Our enumeration covers the class of strongly
+connected synchronizing \emph{binary} automata, and we write $\operatorname{rdv}_{2,\mathrm{sc}}(k,n)$
+for the maximum of $T_k$ over that class; the reduction of Lemma~\ref{S-lem:sink} of this document to strongly
+connected automata is not applied here, since for $T_k$ it would require a separate treatment of
+sinks with fewer than $k$ states. We computed $T_k$ for all $4\le k\le n\le 8$ over all strongly
+connected synchronizing binary automata by a breadth-first search over the subsets of size at most
+$k$ (one automaton per GPU thread). In every case the maximum is
+\[
+  \operatorname{rdv}_{2,\mathrm{sc}}(k,n)=(k-2)n+1\qquad(4\le k\le n\le 8),
+\]
+that is, exactly \v{C}ern\'y's lower bound of \cite{S-BJ22}; for $k=n$ it is the maximal reset threshold
+$(n-1)^2$ of strongly connected binary automata with $n\le8$ states. For $6\le n\le 8$ the
+\v{C}ern\'y automaton is the only automaton attaining the maximum, except for $(n,k)=(6,6)$, where a
+second automaton with reset threshold $25$ is known; for $n=5$, $k=4$ there are four extremal
+classes. For $n=9$ and $k=4$ the enumeration of all $7.05\cdot10^{11}$ canonical tables gives the
+maximum $19=2n+1$, attained by one class. The histograms are gapped: for $n=8$ and $k=4$ no
+automaton has $T_4=16$. In \v{C}ern\'y's automaton $C_n$ ($a$ a cyclic permutation, $b$ fixing all
+states but one) we verified $T_k(C_n)=(k-2)n+1$ for all $3\le k\le n\le 12$. Thus the triple case is exceptional: \v{C}ern\'y's automaton gives $n+1$,
+whereas Main Theorem~A supplies the lower construction $\floor{4n/3}$ for
+every $n\ge6$. A matching general upper bound remains open.
+
+\begin{Squestion}\label{S-conj:k}
+For all $4\le k\le n$, is
+$\operatorname{rdv}_{2,\mathrm{sc}}(k,n)=(k-2)n+1$?
+\end{Squestion}
+At $k=n$ this is the strongly connected binary instance of the
+\v{C}ern\'y conjecture. For $k=4,5$ the general upper estimates
+of \cite{S-BJ22} are quadratic.
