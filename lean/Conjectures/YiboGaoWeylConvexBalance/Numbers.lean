@@ -59,7 +59,7 @@ lemma c_comm {i j : B} (h : M i j = 2) : c M i j = 0 := by
 
 variable [Fintype B] [DecidableEq B]
 
-private def fire (i : B) : Function.End (B → ℝ) := fun x k =>
+def fire (i : B) : Function.End (B → ℝ) := fun x k =>
   if k = i then 1 + (∑ j, c M i j * x j) - x i else x k
 
 private lemma fire_same (i : B) (x : B → ℝ) :
@@ -92,7 +92,7 @@ private lemma twice (i : B) (x : B → ℝ) : fire M i (fire M i x) = x := by
     ring
   rw [off M _ e,off M _ e]
 
-private lemma rel (i j : B) : (fire M i * fire M j) ^ M i j = 1 := by
+lemma rel (i j : B) : (fire M i * fire M j) ^ M i j = 1 := by
   by_cases e : i = j
   · subst j
     rw [M.diagonal,pow_one]
