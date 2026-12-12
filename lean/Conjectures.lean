@@ -110,6 +110,7 @@ import Conjectures.TuzaFive.Hub
 import Conjectures.TuzaFive.Isolate
 import Conjectures.TuzaFive.LastIso
 import Conjectures.TuzaFive.Leaf
+import Conjectures.TuzaFive.Lower
 import Conjectures.TuzaFive.Near
 import Conjectures.TuzaFive.Padding
 import Conjectures.TuzaFive.Paint3
