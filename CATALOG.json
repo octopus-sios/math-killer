@@ -1135,6 +1135,25 @@
         "RandicClawFree.lower",
         "RandicClawFree.Layers.construction"
       ]
+    },
+    {
+      "slug": "bell-skandera-real-rooted-f-vector",
+      "title": "Bell–Skandera Question 1.1: Every real-rooted positive integer polynomial with constant term 1 is a simplicial face polynomial",
+      "verdict": "proved",
+      "status": "🟢",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Jordan Bell and Mark Skandera (restated by Lili Mu and Volkmar Welker)",
+        "paper": "Real-rootedness of f-polynomials and the Bell–Skandera question",
+        "doi": "10.1016/j.disc.2006.07.020",
+        "arxiv_id": "2503.24076v2",
+        "url": "https://arxiv.org/abs/2503.24076v2",
+        "target": "Question 1.1 (Bell–Skandera Question 1.1)"
+      },
+      "summary": "Proves affirmatively in all degrees that every real-rooted polynomial Q(t) = 1 + q_1 t + ... + q_d t^d with positive integer coefficients (no monicity or symmetry assumed) is the f-polynomial of a finite simplicial complex, settling Bell–Skandera Question 1.1 (as restated by Mu–Welker, arXiv:2503.24076v2). After peeling (1+t) factors by coning, arithmetic integrality forces Q(1) >= 5^{d/2}; combining a Newton-inequality supporting geometric progression, Siegel's trace theorem, the rounding/trace framework of Shing–Xie (Thm 3.1), and exact rational/integer verification of 139,835 finite colex rows across 76 (p, l) pairs plus Newton forward-difference certificates and mutation rejection in verify.py establishes Kruskal–Katona realizability at every rank.",
+      "proof_file": "results/bell-skandera-real-rooted-f-vector/PROOF.md",
+      "source_file": "results/bell-skandera-real-rooted-f-vector/SOURCE.tex",
+      "verify_script": "results/bell-skandera-real-rooted-f-vector/verify.py"
     }
   ]
 }
