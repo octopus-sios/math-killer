@@ -1154,6 +1154,24 @@
       "proof_file": "results/bell-skandera-real-rooted-f-vector/PROOF.md",
       "source_file": "results/bell-skandera-real-rooted-f-vector/SOURCE.tex",
       "verify_script": "results/bell-skandera-real-rooted-f-vector/verify.py"
+    },
+    {
+      "slug": "bapat-sunder-eigenvalue-ratio-remainder",
+      "title": "Sharp O(1) remainder for the Bapat–Sunder eigenvalue ratio: b_R(n) = (1/2) log n + O(1) and b_C(n) = log n + O(1)",
+      "verdict": "proved",
+      "status": "⬜",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "Anonymous (Evidence Press 0.1.0-candidate, 2026) and Logan R. Chalmers",
+        "paper": "Sharp logarithmic growth of the Bapat–Sunder eigenvalue ratio",
+        "doi": "10.5281/zenodo.24509057",
+        "arxiv_id": "2611.23269v2",
+        "url": "https://doi.org/10.5281/zenodo.24509057",
+        "target": "Open Problems, Problem 1 (second-order term)"
+      },
+      "summary": "Proves sharp bounded O(1) remainders for the maximum Bapat–Sunder eigenvalue ratio over real and complex correlation matrices of order n: b_R(n) = (1/2) log n + O(1) (attained already at rank 3) and b_C(n) = log n + O(1) (attained already at rank 2), closing the O(log log n) lower-bound gap and settling Open Problem 1 of Evidence Press 0.1.0-candidate (DOI 10.5281/zenodo.24509057). Does not settle Open Problem 2 (the least order of a real counterexample, Chalmers §2).",
+      "proof_file": "results/bapat-sunder-eigenvalue-ratio-remainder/PROOF.md",
+      "source_file": "results/bapat-sunder-eigenvalue-ratio-remainder/SOURCE.tex"
     }
   ]
 }
