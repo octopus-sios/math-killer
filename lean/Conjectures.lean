@@ -93,6 +93,7 @@ import Conjectures.PattanayakTwoDegenerateLinearArboricity
 import Conjectures.PetrTemperateIntersecting
 import Conjectures.QFanoPacking.Basic
 import Conjectures.QFanoPacking.Design
+import Conjectures.QFanoPacking.Flat
 import Conjectures.QFanoPacking.Grid
 import Conjectures.QFanoPacking.Polarity
 import Conjectures.QFanoPacking.Quad
