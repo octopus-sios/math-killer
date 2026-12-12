@@ -1,0 +1,41 @@
+% Jared Kettinger and Grant Moles, arXiv:2605.17595v2, excerpts from §§1–2.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\gen}[1]{\langle#1\rangle}
+\newcommand{\term}[1]{\textbf{\textup{#1}}}
+\newcommand{\quot}[2]{\large\sfrac{#1}{#2}\normalsize}
+\title[Elasticity of Orders from the $S$-Relative Davenport Constant]{Elasticity of Orders from the $S$-relative Davenport Constant: an Arithmetic Application of a Number-Theoretic Investigation}
+\author{Jared Kettinger \and Grant Moles}
+
+Let $G$ be a finite abelian group. A $G$\term{-sequence} $\{g_1,g_2,\dots,g_n\}$ of (not necessarily distinct) elements of $G$ is called a \term{zero-sum sequence} if $g_1 + g_2 +\dotsm +g_n = 0$. We use $D(G)$ to denote the smallest positive integer $m$ such that any $G$-sequence of length $m$ must have a zero-sum subsequence. Equivalently, we may define $D(G)$ as the largest positive integer $m$ such that there exists a zero-sum sequence of length $m$ with no proper zero-sum subsequence. This group invariant is known as the \term{Davenport constant} of $G$.
+
+\begin{definition}
+    Let $G$ be a finite abelian group and $S$ a nonempty subset of $G$. We call the sequence of elements $\{g_1,\dots,g_n\}$ an \term{$S$-sum sequence} in $G$ if $g_1+\dots+g_n\in S$. If $S$ is the singleton set $S=\{g\}$ for some $g\in G$, we may use the term \term{$g$-sum sequence} rather than $\{g\}$-sum sequence for convenience. Note that this agrees with the existing definition of a zero-sum sequence.
+\end{definition}
+
+\begin{definition}\label{small}
+    Let $G$ be a finite abelian group and $S$ a nonempty subset of $G$. We define the \term{small $S$-relative Davenport constant}, denoted $d_S(G)$, to be the largest whole number $n$ such that there exists an $S$-sum sequence in $G$ of length $n$ which has no zero-sum subsequence. If every $S$-sum sequence in $G$ has a zero-sum subsequence, we define $d_S(G)=0$.
+\end{definition}
+
+\begin{corollary}\label{larger relative dav for cyclic generator}
+    Let $G$ be a finite cyclic group and $H\leq G$. For any $\alpha,\beta\in \quot{G}{H}$ such that $\beta\in \gen{\alpha}$, $d_\alpha(G)\geq d_\beta(G)$.
+\end{corollary}
+
+\begin{corollary}\label{S-relative beta minus alpha}
+    Let $G$ be a finite cyclic group and $H_1<H_2\leq G$. For some $g\in G$, we denote $\alpha=g+H_1$ and $\beta=g+H_2$; in particular, note that $\alpha\subsetneq \beta$. Then $d_\beta(G)=d_{\beta\backslash\alpha}(G)$. Equivalently, there exists a $\beta$-sequence $\{g_1,\dots,g_d\}$ of length $d=d_\beta(G)$ with no $0$-subsequence in $G$ whose sum does not lie in the proper subset $\alpha$.
+\end{corollary}
+
+The previous two corollaries seem as if they should naturally hold for any abelian group $G$, but the more general results defy simple proof. We include them here as conjectures; we will see later that in cases where these conjectures hold, the main results of this paper may actually be stated much more simply.
+
+\begin{conjecture}
+    \label{larger d for generator}
+    Let $G$ be a finite abelian group and $H\leq G$. For any $\alpha,\beta\in \quot{G}{H}$ such that $\beta\in\gen{\alpha}$, $d_\alpha(G)\geq d_\beta(G)$.
+\end{conjecture}
+
+\begin{conjecture}
+    \label{d in subgroups}
+    Let $G$ be a finite abelian group and $H_1<H_2\leq G$. For some $g\in G$, we denote $\alpha=g+H_1$ and $\beta=g+H_2$; in particular, note that $\alpha\subsetneq \beta$. Then $d_\beta(G)=d_{\beta\backslash\alpha}(G)$. Equivalently, there exists a $\beta$-sequence $\{g_1,\dots,g_d\}$ of length $d=d_\beta(G)$ with no zero-sum subsequence in $G$ whose sum does not lie in the proper subset $\alpha$.
+\end{conjecture}
