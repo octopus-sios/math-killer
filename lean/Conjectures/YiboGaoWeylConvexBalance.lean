@@ -778,7 +778,7 @@ theorem read_trace {S : Walls} {q : ℕ} (v : S.Valid q) {t : ℕ} (ht : t ≤ q
         simpa only [Walls.trace, List.getElem?_cons_succ] using ih (by omega) k (by omega)
   simp only [wallsOf, trace_length, read q (le_refl _) t ht, and_self]
 
-private theorem front_ext {S T : Walls} {q : ℕ}
+theorem front_ext {S T : Walls} {q : ℕ}
     (h : ∀ t ≤ q, T.lo t=S.lo t ∧ T.hi t=S.hi t) {t : ℕ} (ht : t ≤ q) (w : Row) :
     T.front t w = S.front t w := by
   induction t generalizing w with
@@ -788,7 +788,7 @@ private theorem front_ext {S T : Walls} {q : ℕ}
       funext i; simp [clip,(h _ ht).1,(h _ ht).2]
     rw [front, front, e, ih (by omega)]
 
-private theorem suffix_ext {S T : Walls} {q : ℕ}
+theorem suffix_ext {S T : Walls} {q : ℕ}
     (h : ∀ t ≤ q, T.lo t=S.lo t ∧ T.hi t=S.hi t) {t : ℕ} (ht : t ≤ q) (w : Row) :
     T.suffix q w t = S.suffix q w t := by
   induction d : q-t generalizing t with
