@@ -4,7 +4,7 @@
 
 **Density corollary.** For every fixed real $c<3$, all sufficiently large $n$-vertex graphs with at least $n^2/4-cn$ edges satisfy $\tau(G)\le 2\nu(G)$.
 
-Here $\nu$ is the maximum number of pairwise **edge**-disjoint triangles and $\tau$ the minimum number of **edges** meeting every triangle. The structural theorem below is the new input. It does not assume any density or codegree condition. Section 3 adapts Liu and Zeng's density argument, with the dependence on $c$ made explicit. Section 5 sharpens the corollary to within an additive constant of the endpoint. Neither result is a universal solution to Tuza's conjecture. Section 6 records the Lean proof of the full structural theorem, the endpoint and upper quantization bound outside the dense-packing regime, and the padding lower bound.
+Here $\nu$ is the maximum number of pairwise **edge**-disjoint triangles and $\tau$ the minimum number of **edges** meeting every triangle. The structural theorem below is the new input. It does not assume any density or codegree condition. Section 3 adapts Liu and Zeng's density argument, with the dependence on $c$ made explicit. Section 5 sharpens the corollary to within an additive constant of the endpoint. Neither result is a universal solution to Tuza's conjecture. Section 6 records Lean proofs of the structural theorem, the density corollary and endpoint, and the conditional quantization law, including alternate arguments for all three packing regimes.
 
 ## 1. A minimum counterexample and its links
 
@@ -225,11 +225,13 @@ The padding construction of Section 4 gives the lower bound from a fixed witness
 
 [TuzaFiveVertexBipartizer.lean](../../lean/Conjectures/TuzaFiveVertexBipartizer.lean) proves **the full structural theorem**, `tuza_five_vertex_bipartizer`, using the [same graph parameters](../../lean/Conjectures/TuzaConjecture.lean) as the general Tuza bound. The hypothesis gives a set $S$ of size at most five and a Boolean coloring required to be proper only on edges with both endpoints outside $S$. This is precisely bipartiteness after deleting $S$: a coloring of the remainder extends arbitrarily over $S$. There is no assumption on order, density, packing number, or codegrees. All packings use edge sets of triangles, not vertex-disjointness.
 
-The [supporting modules](../../lean/Conjectures/TuzaFive/) also prove the following parts of the density argument. **The unrestricted density and quantization conclusions still use the written proof for Case 1.** Here $k=\nu(G)$.
+[Endpoint.lean](../../lean/Conjectures/TuzaFive/Endpoint.lean) completes **the unrestricted density and quantization results** in Lean:
 
-* [Density.lean](../../lean/Conjectures/TuzaFive/Density.lean), `TuzaFive.near_mantel_sparse`: for all sufficiently large $n$, if $100000k\le n^2$, the endpoint $e(G)\ge n^2/4-3n+240540133549$ suffices. The numeral is exactly $\binom{693600}{2}+349$. The explicit sufficient order `endpointOrder` is absolute and very large.
-* In the same file, `TuzaFive.quantization_sparse` proves $4e(G)+2jn\le n^2+O_j(1)$ for sufficiently large counterexamples with $100000k\le n^2$. The statement uses finite sets of unordered edges, with no loops. Its hypothesis `Threshold G j` says every counterexample among the spanning edge-subgraphs of $G$ needs at least $j$ deletions to become bipartite. This holds in particular for the global minimum in §5. The error and sufficient order are explicit functions of $j$.
-* [Lower.lean](../../lean/Conjectures/TuzaFive/Lower.lean), `TuzaFive.padding_lower`: from any counterexample of order $n_0$ with a $j$-vertex bipartizer, obtain one of order $n=n_0+a+b$ with $4e+2jn+(n_0+1)^2\ge n^2$ for every $a\le b\le a+1$. There is no packing restriction here.
+* `TuzaFive.near_mantel` gives the endpoint for all sufficiently large $n$. The integer hypothesis multiplies through by four without truncated subtraction. `TuzaFive.endpoint_constant` checks that $\binom{693600}{2}+349=240540133549$.
+* `TuzaFive.near_mantel_coefficient` gives the density corollary for every real $c<3$.
+* `TuzaFive.quantization` assumes that a counterexample exists. It finds the least size $j$ of a bipartizer among counterexamples, proves $j\ge6$, and gives, for every sufficiently large order $n$, the existence of a greatest counterexample edge count $m$ and the two inequalities $n^2\le4m+2jn+C$ and $4m+2jn\le n^2+C$ for a fixed $C$. Here $C$ denotes the error bound in the quantization law, not the numerical constant in the endpoint.
+
+The proof combines [Dense.lean](../../lean/Conjectures/TuzaFive/Dense.lean) for $100000k\ge n^2$ with [Density.lean](../../lean/Conjectures/TuzaFive/Density.lean) for $100000k\le n^2$, where $k=\nu(G)$. There is **no packing restriction** in the combined statements. [Lower.lean](../../lean/Conjectures/TuzaFive/Lower.lean) gives the padding lower bound for both parities.
 
 ### Avoiding the small-order citation
 
@@ -240,6 +242,64 @@ Here are some features of the remaining finite arguments, all carried out on arb
 * For a remainder with two degree-four vertices on the same side and only eight edges, color one star completely. The four lists on the other have size at least two after removing conflicts. Their union has size at least three: otherwise the four distinct removed colors would all be outside the same pair in a five-element palette. This suffices to color three further edges.
 * With exactly three edges and no isolate one can use two nonadjacent leaves. Choose colors on their incident edges so their unused palettes differ; the third edge still has a color. The two leaves supply extra triangles on core edges, using the five-vertex estimates also when two edges have to be reserved.
 * At order at most nine, if an active degree-five vertex exists, take its own neighborhood as the exceptional set. It is now isolated in the remainder. The other at most three vertices need not be bipartite: the degree-five link property gives distinct representatives even for the three edges of a triangle. Otherwise the minimum active degree is at least six. A six-vertex link now misses only a matching: each vertex there sees at least three others, and a vertex missing two others would allow a three-edge matching reduction. In the four-cycle remainder case one can reserve a core edge before coloring from lists of size at least four. A useful packing for very small remainders is the six triples off one line of the Fano plane, with losses charged for missing edges.
+
+### An alternative proof of Case 1
+
+The dense-packing part of the formalization uses **neither fractional packing duality nor Haxell–Rödl**. We give the argument in more detail because the same potential provides both the rounding estimate and the prices used in the cover argument.
+
+**Prices.** Set $d=10^{-40}$, $\lambda_0=10^{81}$, $m=10^{81}$ and consider $\lambda=2^j\lambda_0$, $0\le j\le m$. These enormous numbers are absolute constants. On any graph $H$ choose a weight $w_T\in[0,1]$ for each triangle. Write $b_e=\sum_{T\ni e}w_T$, $W=\sum_T w_T$ and $U=\lambda\sum_T w_T^2$. Maximize the continuous function
+
+$$
+ P=W-U-\sum_e\phi(b_e),\qquad \phi(b)=\frac{(b-1)_+^2}{2d}.
+$$
+
+Put $f_e=(b_e-1)_+/d$. Varying one coordinate gives
+
+$$
+ 2\lambda w_T+\sum_{e\in T} f_e\ \ge\ 1,
+$$
+
+with equality whenever $w_T>0$ (the upper endpoint cannot maximize since $\lambda\ge1$). The [formal argument](../../lean/Conjectures/TuzaFive/Stationary.lean) uses the quadratic upper bound for increments of $\phi$ in place of differentiating. Consequently $w_T\le1/(2\lambda)$, $f_e\le1$ and $b_e\le1+d$. Multiplying by $w_T$ and summing gives $W=2U+\sum_e b_e f_e$. Since $b_e f_e\ge f_e+\phi(b_e)$, we have $\sum_e f_e\le P\le W\le e(H)$.
+
+**The cost of deleting one triangle.** At fixed $\lambda$, maximize $Z=(1-30d)P-\nu(H)$ over the spanning subgraphs $H\subseteq G$ and their weights. Delete the edges of any triangle $A$ of the maximizing graph and keep all surviving weights unchanged. Since the packing number drops by at least one, the loss of $P$ multiplied by $1-30d$ must be at least one.
+
+For $e\notin A$, at most three lost triangles use $e$: two distinct edges determine at most one triangle. Thus the loss $r_e$ of load there is at most $3/(2\lambda)\le2d^2$. The refund $\phi(b_e)-\phi(b_e-r_e)$ is at least $(f_e-d)r_e$. Ignore the nonnegative refund on $A$. For each lost triangle $T$, the remaining loss is at most
+
+$$
+ w_T-\lambda w_T^2-w_T\sum_{e\in T\setminus A}(f_e-d)
+ \le\sum_{e\in T\cap A}w_T(\lambda w_T+f_e+3d),
+$$
+
+by the coordinate equality for positive weights. Set $B_e=\sum_{T\ni e}w_T(\lambda w_T+f_e+3d)$. Thus $1\le(1-30d)\sum_{e\in A} B_e$. Multiply by $w_A$ and sum over $A$. Using $\sum_e B_e=(1+9d)W+U$ gives
+
+$$
+ W\le(1-30d)(1+d)\big((1+9d)W+U\big),
+$$
+
+hence $dW\le U$. This is the [deletion estimate](../../lean/Conjectures/TuzaFive/Drift.lean).
+
+**Choice of scale.** Now maximize $Z+j d^2 e(G)/8$ jointly over the scale and the preceding choices. We may assume $e(G)>0$. The winning $j$ is positive: at $j=0$ the value is at most $e(G)$, while the empty graph at $j=m$ beats this. Decrease $j$ by one while holding the graph and all weights fixed. This halves $U$, so $(1-30d)U/2\le d^2 e(G)/8$. The deletion estimate gives $W\le d e(G)$, hence $Z\le d e(G)$. In particular this bound on $Z$ applies to the **original graph** at this same scale. Maximizing $P$ on $G$ gives $\sum_e f_e\le k+31d e(G)$, since $P\le e(G)$. See [Prices.lean](../../lean/Conjectures/TuzaFive/Prices.lean).
+
+**Repairing rounded covers.** Inflate the prices to $g_e=(1+2d)f_e$, and put $E=d n^2$. Their total is at most $k+40E$. Every triangle of $g$-weight below one has $2\lambda w_T\ge d$. There are at most $2\lambda n^2/d$ such triangles, and at most $4\lambda n/d$ through any one vertex, by the load bound. For sufficiently large $n$ the latter is at most $E$. Moreover any subgraph whose triangles all have weight below one can be made triangle-free by deleting at most $E$ edges: apply [Mathlib's triangle removal lemma](../../lean/Conjectures/TuzaFive/Removal.lean) directly to that subgraph. The sufficient order is uniform since $\lambda\le2^m\lambda_0$.
+
+For $0<t\le1$ take the edges with price below $t/3$ together with a maximum cut on edges with prices in $[t/3,(3-t)/6)$. Every triangle retained has weight below one. Counting the deletion cost, then averaging in $t$, gives
+
+$$
+ 2(\tau-E)\le\sum_e p(g_e),\qquad
+ p(x)=\min(1,3x)+\max(0,\min(1,6x-2)).
+$$
+
+Indeed before averaging the two counts on the right are of prices at least $t/3$ and at least $(3-t)/6$. [Averages.lean](../../lean/Conjectures/TuzaFive/Averages.lean) proves the averaging step by finite breakpoints. Since $p(x)\le4x$ for $x\ge0$, a counterexample has $\sum_e(4g_e-p(g_e))\le162E$. Let $L$ be the edges below $1/10$ and $M$ those in $[1/10,3/5)$. For $x\ge1/10$, $2x+10(4x-p(x))\ge1$, so $e(G)-|L|\le\tau+2000E$. Also $10(4x-p(x))\ge1$ for $x\ge3/5$ and $\tau\le e(G)-|L|+E$ by triangle removal on $L$. Hence $|M|\ge2k-2000E$.
+
+**A deterministic saving.** For disjoint sets $A,B$ keep $M[A,B]$ and all $L$ except internal edges of $A$ and $B$. Every triangle has at most one medium edge, so removal gives
+
+$$
+ e_M(A,B)\le e_L(A)+|B|^2+2001E.
+$$
+
+Taking instead a maximum cut inside $M[A]$ and omitting only $L[A]$ gives $e_M(A)\le2e_L(A)+4002E$. Finally, $e_L(A)\le E$ whenever $A$ is contained in an $L$-neighborhood, by the local bound through its center.
+
+Put $z=\lfloor n/10^{14}\rfloor\ge1$. Then $10^9E\le z^2$, $n\le2\cdot10^{14}z$ and $|M|\ge10^{23}z^2$ since $100000k\ge n^2$. Let $U$ consist of vertices of $M$-degree at least $10^8z$. At most $n\cdot10^8z$ medium edges are lost outside $U$. The one-set bound forces a vertex with at least $10^8z$ neighbors in $L[U]$; take these neighbors as $A$. Now $e_L(A)\le z^2$ and $e_M(A)\le3z^2$, so at least $5\cdot10^{15}z^2$ medium edges leave $A$. At least $z$ vertices outside $A$ must each see at least $4z$ medium edges into $A$, since otherwise at most $zn+4zn$ would leave. Taking $z$ such vertices as $B$ contradicts the two-set bound. This proves [the dense case](../../lean/Conjectures/TuzaFive/Dense.lean).
 
 ### An alternative to the exchanges in Case 2
 
