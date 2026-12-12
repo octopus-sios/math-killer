@@ -1049,6 +1049,24 @@
       "proof_file": "results/symmetric-hadamard-order-6484/PROOF.md",
       "source_file": "results/symmetric-hadamard-order-6484/SOURCE.tex",
       "verify_script": "results/symmetric-hadamard-order-6484/verify.py"
+    },
+    {
+      "slug": "dyson-regular-induced-six",
+      "title": "Dyson's regular induced order-6 Ramsey number: upper bound improved from N_6 <= 52 to N_6 <= 47",
+      "verdict": "partially_proved",
+      "status": "🟢",
+      "date": "2026-12-12",
+      "source": {
+        "authors": "P. W. Dyson",
+        "paper": "Upper bounds for Ramsey numbers for regular induced subgraphs of order six",
+        "arxiv_id": "2612.14762v1",
+        "url": "https://arxiv.org/abs/2612.14762v1",
+        "target": "Upper bound for N_6 (regular induced subgraph of exact order 6; improved from 52 to 47)"
+      },
+      "summary": "Proves that every finite simple graph on 47 vertices contains an induced regular subgraph on exactly 6 vertices, lowering P. W. Dyson's upper bound (arXiv:2612.14762v1) from N_6 <= 52 to N_6 <= 47 (so 28 <= N_6 <= 47). Certified by an exact integer finite-window sum-of-squares witness (data/forms.json) checked across all 5,240 complement-representative 8-vertex windows with a corruption test in verify.py. Concerns exact order 6 only (not N_{>=6}); exact threshold N_6 remains open.",
+      "proof_file": "results/dyson-regular-induced-six/PROOF.md",
+      "source_file": "results/dyson-regular-induced-six/SOURCE.tex",
+      "verify_script": "results/dyson-regular-induced-six/verify.py"
     }
   ]
 }

@@ -1,0 +1,23 @@
+% P. W. Dyson, Upper bounds for Ramsey numbers for regular induced
+% subgraphs of order six, arXiv:2612.14762v1 (9 December 2026).
+% Verbatim excerpts: preamble macros, Section 1 (opening), Section 13
+% (first two sentences). The citation DM25 is Dyson and McKay,
+% Ramsey numbers for regular induced subgraphs, arXiv:2604.08215.
+% Our result improves the upper bound for N_6 (exactly six).
+\newcommand{\st}{\mathrel{:}}
+\newcommand{\Neq}[1]{N_{#1}}
+\newcommand{\Nge}[1]{N_{\ge#1}}
+\newcommand{\Req}[1]{\mathcal{R}_{#1}}
+\newcommand{\Rge}[1]{\mathcal{R}_{\ge#1}}
+
+All graphs are finite, undirected and simple. Following~\cite{DM25}, for positive integers $k,n$ let $\Req k(n)$ be the
+set of graphs on $n$ vertices with no regular induced subgraph of order~$k$, and $\Rge k(n)$ the set of graphs on $n$
+vertices with no regular induced subgraph of order at least~$k$. Both properties are inherited by induced subgraphs (the classes are \emph{hereditary}), and
+both sets are empty for large $n$ by Ramsey's theorem, so we may define
+\begin{align*}
+ \Neq k &= \min \bigl\{ n\ge 1 \st \Req k(n)=\emptyset\bigr\}, &
+ \Nge k &= \min \bigl\{ n\ge 1 \st \Rge k(n)=\emptyset\bigr\}.
+\end{align*}
+
+The bounds now stand at $21\le\Nge6\le29$ and $28\le\Neq6\le52$. The lower bound for $\Nge6$ comes from a large but
+incomplete collection of order-$20$ graphs~\cite{DM25}, and it is not known whether $\Rge6(21)$ is empty.
